@@ -53,6 +53,7 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             user-select: none;
+            -webkit-user-select: none;
             transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
         }
 
@@ -64,6 +65,57 @@
             min-height: 100vh;
             background: var(--bg-color);
             gap: 20px;
+            overflow: hidden;
+        }
+
+        /* دوگمەی بچووکی rover لە سەرەوەی لای چەپ */
+        .rover-badge-btn {
+            position: fixed;
+            top: 14px;
+            left: 16px;
+            z-index: 30;
+            background: var(--container-bg);
+            color: var(--main-text);
+            border: 1px solid var(--container-border);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: lowercase;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            height: auto;
+        }
+
+        .rover-badge-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+        }
+
+        .rover-badge-btn:active {
+            transform: scale(0.94);
+        }
+
+        .rover-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--brand-color);
+            display: inline-block;
+        }
+
+        #calculator-view {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
         }
 
         .header-wrapper {
@@ -243,7 +295,7 @@
             gap: 12px;
         }
 
-        button {
+        .buttons button {
             border: none;
             outline: none;
             height: 56px;
@@ -259,23 +311,23 @@
             transition: transform 0.1s, background 0.3s, color 0.3s;
         }
 
-        button:active {
+        .buttons button:active {
             background: var(--btn-hover);
             transform: scale(0.94);
         }
 
-        .operator {
+        .buttons .operator {
             color: var(--operator-text);
             font-weight: bold;
             background: var(--operator-bg);
             font-size: 16px;
         }
 
-        .operator:active {
+        .buttons .operator:active {
             background: var(--operator-hover);
         }
 
-        .logo-btn {
+        .buttons .logo-btn {
             background: var(--operator-bg);
             color: var(--brand-color);
             font-size: 24px;
@@ -283,12 +335,12 @@
             cursor: pointer;
         }
 
-        .logo-btn:active {
+        .buttons .logo-btn:active {
             transform: scale(0.94);
             background: var(--operator-hover);
         }
 
-        .discount-btn {
+        .buttons .discount-btn {
             color: var(--discount-text);
             background: var(--discount-bg);
             border: 1px solid var(--discount-border);
@@ -299,19 +351,72 @@
             width: 100% !important;
         }
 
-        .discount-btn:active {
+        .buttons .discount-btn:active {
             opacity: 0.85;
         }
 
-        .equal {
+        .buttons .equal {
             background: #ff9f0a;
             color: #121212;
             font-weight: bold;
             font-size: 22px;
         }
 
-        .equal:active {
+        .buttons .equal:active {
             background: #ffb340;
+        }
+
+        /* بەشی دووەم: دیمەنی زستان و سەری ساڵی rover */
+        #rover-view {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #050816;
+            color: #fff8eb;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        #rover-view .hud {
+            position: fixed;
+            top: 12px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            color: rgba(255, 240, 210, 0.88);
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        .back-calc-btn {
+            pointer-events: auto;
+            background: rgba(18, 26, 54, 0.78);
+            color: #fff8eb;
+            border: 1px solid rgba(255, 224, 140, 0.4);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+        }
+
+        .back-calc-btn:hover {
+            background: rgba(255, 209, 102, 0.22);
+            border-color: #ffd166;
+        }
+
+        #scene {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            touch-action: manipulation;
         }
 
         /* لە کاتی Ctrl + P هەموو شتێکی شاشە دەشاردرێتەوە بۆ ئەوەی وەسڵ دەرنەچێت، بەڵام پرینتەکە دەڕوات و چەکمەجە دەکاتەوە */
@@ -327,8 +432,9 @@
                 height: 1px !important;
                 overflow: hidden !important;
             }
-            .header-wrapper,
-            .lexus-led-wrapper {
+            #calculator-view,
+            #rover-view,
+            .rover-badge-btn {
                 display: none !important;
                 visibility: hidden !important;
             }
@@ -337,65 +443,115 @@
 </head>
 <body data-theme="dark">
 
-    <div class="header-wrapper">
-        <div class="brand-title" id="brandTitle"></div>
-        <button type="button" class="theme-toggle" id="themeToggleBtn" tabindex="-1" onclick="toggleTheme(this)">☀️</button>
-    </div>
+    <!-- دوگمەی بچووکی rover لە سەرەوەی لای چەپ -->
+    <button type="button" class="rover-badge-btn" id="openRoverBtn" tabindex="-1" onclick="openRoverScene()">
+        <span class="rover-dot"></span>
+        <span>rover</span>
+    </button>
 
-    <div class="lexus-led-wrapper">
-        <div class="container">
-            <div class="display">
-                <div id="sub-display"></div>
-                <div id="main-display">0</div>
-            </div>
-            <div class="buttons">
-                <!-- Row 0: Discount Buttons -->
-                <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(5); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %5 </button>
-                <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(10); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %10 </button>
+    <!-- بەشی یەکەم: حاسیبە -->
+    <div id="calculator-view">
+        <div class="header-wrapper">
+            <div class="brand-title" id="brandTitle"></div>
+            <button type="button" class="theme-toggle" id="themeToggleBtn" tabindex="-1" onclick="toggleTheme(this)">☀️</button>
+        </div>
 
-                <!-- Row 1: AC, Delete, %, Multiply -->
-                <button type="button" class="operator" tabindex="-1" data-action="clear" id="clear">AC</button>
-                <button type="button" class="operator" tabindex="-1" data-action="delete">⌫</button>
-                <button type="button" class="operator" tabindex="-1" data-action="percent">%</button>
-                <button type="button" class="operator" tabindex="-1" data-action="multiply">×</button>
+        <div class="lexus-led-wrapper">
+            <div class="container">
+                <div class="display">
+                    <div id="sub-display"></div>
+                    <div id="main-display">0</div>
+                </div>
+                <div class="buttons">
+                    <!-- Row 0: Discount Buttons -->
+                    <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(5); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %5 </button>
+                    <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(10); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %10 </button>
 
-                <!-- Row 2 -->
-                <button type="button" class="num" tabindex="-1" data-num="7">7</button>
-                <button type="button" class="num" tabindex="-1" data-num="8">8</button>
-                <button type="button" class="num" tabindex="-1" data-num="9">9</button>
-                <button type="button" class="operator" tabindex="-1" data-action="divide">دابەش</button>
+                    <!-- Row 1: AC, Delete, %, Multiply -->
+                    <button type="button" class="operator" tabindex="-1" data-action="clear" id="clear">AC</button>
+                    <button type="button" class="operator" tabindex="-1" data-action="delete">⌫</button>
+                    <button type="button" class="operator" tabindex="-1" data-action="percent">%</button>
+                    <button type="button" class="operator" tabindex="-1" data-action="multiply">×</button>
 
-                <!-- Row 3 -->
-                <button type="button" class="num" tabindex="-1" data-num="4">4</button>
-                <button type="button" class="num" tabindex="-1" data-num="5">5</button>
-                <button type="button" class="num" tabindex="-1" data-num="6">6</button>
-                <button type="button" class="operator" tabindex="-1" data-action="subtract">-</button>
+                    <!-- Row 2 -->
+                    <button type="button" class="num" tabindex="-1" data-num="7">7</button>
+                    <button type="button" class="num" tabindex="-1" data-num="8">8</button>
+                    <button type="button" class="num" tabindex="-1" data-num="9">9</button>
+                    <button type="button" class="operator" tabindex="-1" data-action="divide">دابەش</button>
 
-                <!-- Row 4 -->
-                <button type="button" class="num" tabindex="-1" data-num="1">1</button>
-                <button type="button" class="num" tabindex="-1" data-num="2">2</button>
-                <button type="button" class="num" tabindex="-1" data-num="3">3</button>
-                <button type="button" class="operator" tabindex="-1" data-action="add">+</button>
+                    <!-- Row 3 -->
+                    <button type="button" class="num" tabindex="-1" data-num="4">4</button>
+                    <button type="button" class="num" tabindex="-1" data-num="5">5</button>
+                    <button type="button" class="num" tabindex="-1" data-num="6">6</button>
+                    <button type="button" class="operator" tabindex="-1" data-action="subtract">-</button>
 
-                <!-- Row 5 -->
-                <button type="button" class="logo-btn" tabindex="-1" id="logoBtn">ē</button>
-                <button type="button" class="num" tabindex="-1" data-num="00">00</button>
-                <button type="button" class="num" tabindex="-1" data-num="0">0</button>
-                <button type="button" class="equal" tabindex="-1" data-action="calculate">=</button>
+                    <!-- Row 4 -->
+                    <button type="button" class="num" tabindex="-1" data-num="1">1</button>
+                    <button type="button" class="num" tabindex="-1" data-num="2">2</button>
+                    <button type="button" class="num" tabindex="-1" data-num="3">3</button>
+                    <button type="button" class="operator" tabindex="-1" data-action="add">+</button>
+
+                    <!-- Row 5 -->
+                    <button type="button" class="logo-btn" tabindex="-1" id="logoBtn">ē</button>
+                    <button type="button" class="num" tabindex="-1" data-num="00">00</button>
+                    <button type="button" class="num" tabindex="-1" data-num="0">0</button>
+                    <button type="button" class="equal" tabindex="-1" data-action="calculate">=</button>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- بەشی دووەم: دیمەنی زستان و سەری ساڵی rover -->
+    <div id="rover-view">
+        <div class="hud">
+            <span>❄ ērest grocery • Winter Wonderland</span>
+            <button type="button" class="back-calc-btn" tabindex="-1" onclick="closeRoverScene()">← حاسیبە</button>
+        </div>
+        <canvas id="scene"></canvas>
+    </div>
+
     <script>
+        let isRoverOpen = false;
+        let roverInitialized = false;
+        let roverAnimId = null;
+
+        const calculatorView = document.getElementById('calculator-view');
+        const roverView = document.getElementById('rover-view');
+        const openRoverBtn = document.getElementById('openRoverBtn');
+
+        function openRoverScene() {
+            isRoverOpen = true;
+            calculatorView.style.display = 'none';
+            openRoverBtn.style.display = 'none';
+            roverView.style.display = 'block';
+            openRoverBtn.blur();
+
+            init();
+            if (!roverAnimId) {
+                roverAnimId = requestAnimationFrame(animate);
+            }
+        }
+
+        function closeRoverScene() {
+            isRoverOpen = false;
+            roverView.style.display = 'none';
+            calculatorView.style.display = 'flex';
+            openRoverBtn.style.display = 'flex';
+            if (roverAnimId) {
+                cancelAnimationFrame(roverAnimId);
+                roverAnimId = null;
+            }
+        }
+
+        /* ==================== بەشی کۆدی حاسیبە ==================== */
         const mainDisplay = document.getElementById('main-display');
         const subDisplay = document.getElementById('sub-display');
-        const buttons = document.querySelectorAll('button:not(.discount-btn):not(.logo-btn):not(.theme-toggle)');
+        const buttons = document.querySelectorAll('.buttons button:not(.discount-btn):not(.logo-btn)');
         const logoBtn = document.getElementById('logoBtn');
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const bodyElement = document.body;
         const brandTitle = document.getElementById('brandTitle');
 
-        // ئەنیمەیشنی پیت پیت بۆ Ērest grocery بە نەرمی
         const brandText = "Ērest grocery";
         function initSmoothBrandAnimation() {
             brandTitle.innerHTML = '';
@@ -447,7 +603,7 @@
                 bodyElement.setAttribute('data-theme', 'dark');
                 themeToggleBtn.innerText = '☀️';
             }
-            if (btn) btn.blur(); // لابردنی Focus بۆ ئەوەی Enter ڕەنگ نەگۆڕێت
+            if (btn) btn.blur();
         }
 
         function formatNumber(numStr) {
@@ -573,14 +729,949 @@
                 const action = button.getAttribute('data-action');
                 if (num !== null) handleNumber(num);
                 if (action !== null) handleAction(action);
-                button.blur(); // لابردنی Focus لەسەر هەموو دوگمەکان
+                button.blur();
             });
         });
 
-        // پشتگیریکردنی تەواوی کیبۆرد (ژمارەکان، کردارەکان، و Enter بۆ یەکسانە)
+        function applyDiscount(percentage) {
+            if (showingCredits) {
+                subDisplay.innerText = '';
+                mainDisplay.innerText = '0';
+                mainDisplay.style.fontSize = '32px';
+                currentInput = '0';
+                showingCredits = false;
+            }
+
+            let amount = parseFloat(currentInput.replace(/,/g, ''));
+            if (isNaN(amount)) return;
+
+            let discountAmount = (amount * percentage) / 100;
+            let finalTotal = amount - discountAmount;
+
+            subDisplay.innerText = `داشکان (${percentage}%): ${discountAmount.toLocaleString('en')}`;
+            mainDisplay.style.fontSize = '32px';
+            mainDisplay.innerText = finalTotal.toLocaleString('en');
+            currentInput = finalTotal.toString();
+        }
+
+        /* ==================== بەشی کۆدی rover (Winter Wonderland) ==================== */
+        const canvas = document.getElementById("scene");
+        const ctx = canvas.getContext("2d");
+
+        let W = 0, H = 0, dpr = 1;
+        let stars = [];
+        let snow = [];
+        let fireflies = [];
+        let bursts = [];
+        let rockets = [];
+        let people = [];
+        let cars = [];
+        let snowMounds = [];
+
+        let newYearBannerAlpha = 0;
+        let newYearBannerTimer = 0;
+
+        const stalls = [
+            { rx: 0.11, name: "HOT COCOA", roof1: "#b8334a", roof2: "#fff2df", glow: "#ffbe6b" },
+            { rx: 0.27, name: "SWEETS",    roof1: "#2a7a52", roof2: "#fff2df", glow: "#ffd479" },
+            { rx: 0.73, name: "GIFTS",     roof1: "#365f9e", roof2: "#fff2df", glow: "#ffcf70" },
+            { rx: 0.89, name: "ērest",     roof1: "#c81d25", roof2: "#ffffff", glow: "#ffdf85" }
+        ];
+
+        function init() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            stars = Array.from({ length: 110 }, () => ({
+                x: Math.random() * W,
+                y: Math.random() * H * 0.58,
+                size: Math.random() < 0.25 ? 2.2 : 1.3,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.002 + Math.random() * 0.004,
+                cross: Math.random() < 0.24
+            }));
+
+            snow = Array.from({ length: 85 }, () => ({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: 1.0 + Math.random() * 2.2,
+                vy: 0.35 + Math.random() * 0.75,
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.01 + Math.random() * 0.018,
+                alpha: 0.4 + Math.random() * 0.45
+            }));
+
+            fireflies = Array.from({ length: 24 }, () => ({
+                x: W * (0.18 + Math.random() * 0.64),
+                y: H * (0.26 + Math.random() * 0.44),
+                vx: (Math.random() - 0.5) * 0.2,
+                vy: -0.08 - Math.random() * 0.18,
+                phase: Math.random() * Math.PI * 2,
+                r: 1.4 + Math.random() * 1.9
+            }));
+
+            snowMounds = Array.from({ length: 22 }, (_, i) => ({
+                rx: i / 21,
+                w: 38 + Math.random() * 44,
+                h: 5 + Math.random() * 5
+            }));
+
+            people = Array.from({ length: 11 }, (_, i) => ({
+                x: W * (0.08 + Math.random() * 0.84),
+                y: H * (0.742 + (i % 3) * 0.018),
+                dir: i % 2 === 0 ? 1 : -1,
+                speed: 0.22 + Math.random() * 0.22,
+                coat: ["#e05365", "#4c89c8", "#e59a3c", "#4aa374", "#b565a7", "#ff7b54"][i % 6],
+                scarf: ["#fff3d6", "#ffcf70", "#ff8fa3", "#a8e6cf"][i % 4],
+                hiddenTimer: 0,
+                scale: 0.86
+            }));
+
+            cars = [
+                { x: W * 0.18, laneY: H * 0.855, dir: 1,  speed: 1.35, color: "#1d2d44", wave: 0 },
+                { x: W * 0.82, laneY: H * 0.935, dir: -1, speed: 1.50, color: "#2b2d42", wave: 2 }
+            ];
+        }
+
+        function triggerNewYearCelebration() {
+            newYearBannerTimer = 340;
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    launchFirework(
+                        W * (0.18 + Math.random() * 0.64),
+                        H * (0.16 + Math.random() * 0.22)
+                    );
+                }, i * 180);
+            }
+        }
+
+        function launchFirework(targetX, targetY) {
+            const palettes = [
+                ["#ff4d6d", "#ffd166", "#ffffff"],
+                ["#00f5d4", "#fee440", "#ff70a6"],
+                ["#ffd700", "#ff9f1c", "#fff3b0"],
+                ["#7bdff2", "#b2f7ef", "#ff6b6b"]
+            ];
+            rockets.push({
+                x: targetX + (Math.random() - 0.5) * 60,
+                y: H * 0.73,
+                tx: targetX,
+                ty: targetY,
+                vy: -7.5 - Math.random() * 2.2,
+                palette: palettes[Math.floor(Math.random() * palettes.length)],
+                trail: []
+            });
+        }
+
+        function explodeFirework(x, y, palette) {
+            const count = 60;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+                const speed = 1.2 + Math.random() * 3.8;
+                bursts.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: 0.014 + Math.random() * 0.01,
+                    size: 2.0 + Math.random() * 2.3,
+                    color: palette[i % palette.length],
+                    gravity: 0.045
+                });
+            }
+        }
+
+        function addPopSparkle(x, y) {
+            for (let i = 0; i < 20; i++) {
+                const a = (Math.PI * 2 * i) / 20;
+                const spd = 0.8 + Math.random() * 2.2;
+                bursts.push({
+                    x,
+                    y,
+                    vx: Math.cos(a) * spd,
+                    vy: Math.sin(a) * spd - 0.5,
+                    life: 1,
+                    decay: 0.03,
+                    size: 2.0,
+                    color: i % 2 === 0 ? "#ffe17d" : "#ffffff",
+                    gravity: 0.02
+                });
+            }
+        }
+
+        function drawSky(t) {
+            const sky = ctx.createLinearGradient(0, 0, 0, H * 0.75);
+            sky.addColorStop(0, "#050817");
+            sky.addColorStop(0.55, "#101a38");
+            sky.addColorStop(1, "#1d2647");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, H);
+
+            const horizon = ctx.createRadialGradient(W * 0.5, H * 0.71, 20, W * 0.5, H * 0.71, W * 0.55);
+            horizon.addColorStop(0, "rgba(255, 196, 107, 0.16)");
+            horizon.addColorStop(1, "rgba(255, 196, 107, 0)");
+            ctx.fillStyle = horizon;
+            ctx.fillRect(0, 0, W, H);
+
+            for (const s of stars) {
+                const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+                ctx.fillStyle = `rgba(255, 248, 224, ${a.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (s.cross && a > 0.75) {
+                    ctx.strokeStyle = `rgba(255, 244, 195, ${(a * 0.7).toFixed(3)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(s.x - 4.5, s.y);
+                    ctx.lineTo(s.x + 4.5, s.y);
+                    ctx.moveTo(s.x, s.y - 4.5);
+                    ctx.lineTo(s.x, s.y + 4.5);
+                    ctx.stroke();
+                }
+            }
+
+            ctx.fillStyle = "#16213e";
+            ctx.beginPath();
+            ctx.moveTo(0, H * 0.73);
+            ctx.quadraticCurveTo(W * 0.25, H * 0.64, W * 0.5, H * 0.71);
+            ctx.quadraticCurveTo(W * 0.78, H * 0.63, W, H * 0.72);
+            ctx.lineTo(W, H);
+            ctx.lineTo(0, H);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(225, 240, 255, 0.24)";
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(0, H * 0.73);
+            ctx.quadraticCurveTo(W * 0.25, H * 0.64, W * 0.5, H * 0.71);
+            ctx.quadraticCurveTo(W * 0.78, H * 0.63, W, H * 0.72);
+            ctx.stroke();
+        }
+
+        function drawFestiveLights(t) {
+            const polePositions = [0.04, 0.36, 0.64, 0.96];
+            const groundY = H * 0.73;
+            const poleTopY = H * 0.54;
+
+            for (const rx of polePositions) {
+                const px = W * rx;
+                ctx.strokeStyle = "#2b3550";
+                ctx.lineWidth = 2.6;
+                ctx.beginPath();
+                ctx.moveTo(px, groundY);
+                ctx.lineTo(px, poleTopY);
+                ctx.stroke();
+
+                const pulse = 0.8 + 0.2 * Math.sin(t * 0.005 + rx * 10);
+                const halo = ctx.createRadialGradient(px, poleTopY, 2, px, poleTopY, 28);
+                halo.addColorStop(0, "rgba(255, 224, 130, 0.52)");
+                halo.addColorStop(1, "rgba(255, 224, 130, 0)");
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(px, poleTopY, 28, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.fillStyle = "#fff1b8";
+                ctx.shadowColor = "#ffd166";
+                ctx.shadowBlur = 14 * pulse;
+                ctx.beginPath();
+                ctx.roundRect(px - 4, poleTopY - 6, 8, 11, 2.5);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            const colors = ["#ffd166", "#ff6b7a", "#fff3b0", "#7bdff2", "#ffb703"];
+            for (let seg = 0; seg < polePositions.length - 1; seg++) {
+                const x1 = W * polePositions[seg];
+                const x2 = W * polePositions[seg + 1];
+                const midX = (x1 + x2) * 0.5;
+                const sag = poleTopY + 22;
+
+                ctx.strokeStyle = "rgba(255, 232, 185, 0.40)";
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(x1, poleTopY);
+                ctx.quadraticCurveTo(midX, sag, x2, poleTopY);
+                ctx.stroke();
+
+                const bulbs = 11;
+                for (let b = 1; b < bulbs; b++) {
+                    const u = b / bulbs;
+                    const bx = (1 - u) * (1 - u) * x1 + 2 * (1 - u) * u * midX + u * u * x2;
+                    const by = (1 - u) * (1 - u) * poleTopY + 2 * (1 - u) * u * sag + u * u * poleTopY;
+                    const col = colors[(b + seg) % colors.length];
+                    const twinkle = 0.6 + 0.4 * Math.sin(t * 0.006 + b * 0.9 + seg * 2);
+
+                    ctx.strokeStyle = "rgba(255,255,255,0.26)";
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(bx, by);
+                    ctx.lineTo(bx, by + 4);
+                    ctx.stroke();
+
+                    ctx.save();
+                    ctx.fillStyle = col;
+                    ctx.shadowColor = col;
+                    ctx.shadowBlur = 11 * twinkle;
+                    ctx.beginPath();
+                    ctx.arc(bx, by + 6, 2.8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath();
+                    ctx.arc(bx, by + 6, 1.0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+        }
+
+        function drawSnowyGroundAndRoad() {
+            const groundY = H * 0.73;
+            const roadTop = H * 0.80;
+
+            const plazaGrad = ctx.createLinearGradient(0, groundY, 0, roadTop);
+            plazaGrad.addColorStop(0, "#cde0f5");
+            plazaGrad.addColorStop(0.35, "#aec8e8");
+            plazaGrad.addColorStop(1, "#8fb0d8");
+            ctx.fillStyle = plazaGrad;
+            ctx.fillRect(0, groundY, W, roadTop - groundY);
+
+            const treeSnowGlow = ctx.createRadialGradient(W * 0.5, groundY + 14, 10, W * 0.5, groundY + 20, W * 0.22);
+            treeSnowGlow.addColorStop(0, "rgba(255, 222, 130, 0.48)");
+            treeSnowGlow.addColorStop(1, "rgba(255, 222, 130, 0)");
+            ctx.fillStyle = treeSnowGlow;
+            ctx.fillRect(W * 0.22, groundY, W * 0.56, roadTop - groundY);
+
+            const roadGrad = ctx.createLinearGradient(0, roadTop, 0, H);
+            roadGrad.addColorStop(0, "#bfd6f0");
+            roadGrad.addColorStop(0.18, "#9ab6d9");
+            roadGrad.addColorStop(0.55, "#7e9ec7");
+            roadGrad.addColorStop(1, "#6b8cb8");
+            ctx.fillStyle = roadGrad;
+            ctx.fillRect(0, roadTop, W, H - roadTop);
+
+            const lane1Y = H * 0.855 + 9;
+            const lane2Y = H * 0.935 + 9;
+            ctx.strokeStyle = "rgba(52, 74, 108, 0.26)";
+            ctx.lineWidth = 3.5;
+            for (const ty of [lane1Y - 3.5, lane1Y + 3.5, lane2Y - 3.5, lane2Y + 3.5]) {
+                ctx.beginPath();
+                ctx.moveTo(0, ty);
+                ctx.lineTo(W, ty);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = "#eef6ff";
+            for (const m of snowMounds) {
+                const mx = m.rx * W;
+                ctx.beginPath();
+                ctx.ellipse(mx, roadTop, m.w, m.h, 0, Math.PI, 0);
+                ctx.fill();
+            }
+            ctx.fillRect(0, roadTop - 2, W, 3.5);
+        }
+
+        function drawStalls() {
+            const groundY = H * 0.73;
+            const stallW = Math.min(106, W * 0.13);
+            const stallH = Math.min(56, H * 0.082);
+
+            for (const st of stalls) {
+                const cx = W * st.rx;
+                const x = cx - stallW * 0.5;
+                const y = groundY - stallH;
+
+                const halo = ctx.createRadialGradient(cx, y + stallH * 0.55, 5, cx, y + stallH * 0.55, stallW * 0.85);
+                halo.addColorStop(0, "rgba(255, 206, 115, 0.34)");
+                halo.addColorStop(1, "rgba(255, 206, 115, 0)");
+                ctx.fillStyle = halo;
+                ctx.fillRect(x - 22, y - 18, stallW + 44, stallH + 34);
+
+                ctx.fillStyle = "#3a2318";
+                ctx.beginPath();
+                ctx.roundRect(x + 5, y + 12, stallW - 10, stallH - 12, 5);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffcf75";
+                ctx.beginPath();
+                ctx.roundRect(x + 13, y + 21, stallW - 26, stallH * 0.35, 4);
+                ctx.fill();
+
+                const stripes = 7;
+                const sw = stallW / stripes;
+                for (let i = 0; i < stripes; i++) {
+                    ctx.fillStyle = i % 2 === 0 ? st.roof1 : st.roof2;
+                    ctx.beginPath();
+                    ctx.roundRect(x + i * sw, y + 3, sw + 0.6, 13, [3, 3, 6, 6]);
+                    ctx.fill();
+                }
+
+                ctx.fillStyle = "#f7fbff";
+                ctx.beginPath();
+                ctx.roundRect(x + 1, y - 1, stallW - 2, 6, 4);
+                ctx.fill();
+
+                ctx.fillStyle = "#24140d";
+                ctx.beginPath();
+                ctx.roundRect(cx - stallW * 0.38, y + stallH * 0.64, stallW * 0.76, 14, 3.5);
+                ctx.fill();
+
+                ctx.fillStyle = st.glow;
+                ctx.font = `bold ${Math.max(8, Math.round(stallW * 0.09))}px monospace`;
+                ctx.textAlign = "center";
+                ctx.fillText(st.name, cx, y + stallH * 0.64 + 10);
+            }
+        }
+
+        function drawGorgeousChristmasTree(t) {
+            const cx = W * 0.5;
+            const topY = H * 0.25;
+            const baseY = H * 0.73;
+            const treeH = baseY - topY;
+            const maxW = Math.min(W * 0.21, treeH * 0.45);
+
+            const treeAura = ctx.createRadialGradient(cx, topY + treeH * 0.52, 12, cx, topY + treeH * 0.52, maxW * 1.45);
+            treeAura.addColorStop(0, "rgba(255, 224, 130, 0.24)");
+            treeAura.addColorStop(0.6, "rgba(72, 187, 120, 0.09)");
+            treeAura.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = treeAura;
+            ctx.beginPath();
+            ctx.arc(cx, topY + treeH * 0.52, maxW * 1.45, 0, Math.PI * 2);
+            ctx.fill();
+
+            const gifts = [
+                { dx: -maxW * 0.42, w: 18, h: 13, box: "#e63946", rib: "#ffd166" },
+                { dx: -maxW * 0.22, w: 15, h: 16, box: "#457b9d", rib: "#ffffff" },
+                { dx:  maxW * 0.25, w: 20, h: 14, box: "#ffb703", rib: "#e63946" },
+                { dx:  maxW * 0.44, w: 14, h: 12, box: "#2a9d8f", rib: "#fff3b0" }
+            ];
+            for (const g of gifts) {
+                const gx = cx + g.dx - g.w * 0.5;
+                const gy = baseY - g.h + 2;
+                ctx.fillStyle = g.box;
+                ctx.beginPath();
+                ctx.roundRect(gx, gy, g.w, g.h, 2.5);
+                ctx.fill();
+                ctx.fillStyle = g.rib;
+                ctx.fillRect(gx + g.w * 0.42, gy, g.w * 0.16, g.h);
+                ctx.fillRect(gx, gy + g.h * 0.4, g.w, g.h * 0.18);
+            }
+
+            ctx.fillStyle = "#5c361e";
+            ctx.beginPath();
+            ctx.roundRect(cx - 10, baseY - 15, 20, 17, 3.5);
+            ctx.fill();
+
+            const tiers = 9;
+            for (let i = 0; i < tiers; i++) {
+                const p1 = i / tiers;
+                const p2 = (i + 1.32) / tiers;
+                const yTop = topY + p1 * (treeH - 18);
+                const yBot = Math.min(baseY - 12, topY + p2 * (treeH - 18));
+                const wBot = 14 + Math.pow(p2, 0.92) * maxW;
+
+                ctx.fillStyle = "rgba(5, 22, 14, 0.42)";
+                ctx.beginPath();
+                ctx.moveTo(cx, yTop + 3);
+                ctx.lineTo(cx - wBot * 0.96, yBot + 4);
+                ctx.quadraticCurveTo(cx, yBot + 13, cx + wBot * 0.96, yBot + 4);
+                ctx.closePath();
+                ctx.fill();
+
+                const grad = ctx.createLinearGradient(cx - wBot, yTop, cx + wBot, yBot);
+                grad.addColorStop(0, "#14532d");
+                grad.addColorStop(0.45, "#228b4e");
+                grad.addColorStop(1, "#0f3d21");
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(cx, yTop);
+                ctx.quadraticCurveTo(cx - wBot * 0.52, (yTop + yBot) * 0.56, cx - wBot, yBot);
+                const scallops = 5;
+                for (let s = 0; s < scallops; s++) {
+                    const sx1 = -wBot + (2 * wBot * s) / scallops;
+                    const sx2 = -wBot + (2 * wBot * (s + 1)) / scallops;
+                    const smid = (sx1 + sx2) * 0.5;
+                    ctx.quadraticCurveTo(cx + smid, yBot + 7.5, cx + sx2, yBot);
+                }
+                ctx.quadraticCurveTo(cx + wBot * 0.52, (yTop + yBot) * 0.56, cx, yTop);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = "rgba(242, 249, 255, 0.65)";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let s = 0; s < scallops; s++) {
+                    const sx1 = -wBot + (2 * wBot * s) / scallops;
+                    const sx2 = -wBot + (2 * wBot * (s + 1)) / scallops;
+                    const smid = (sx1 + sx2) * 0.5;
+                    if (s === 0) ctx.moveTo(cx + sx1, yBot);
+                    ctx.quadraticCurveTo(cx + smid, yBot + 7.5, cx + sx2, yBot);
+                }
+                ctx.stroke();
+            }
+
+            ctx.save();
+            ctx.strokeStyle = "rgba(255, 218, 102, 0.85)";
+            ctx.shadowColor = "#ffb703";
+            ctx.shadowBlur = 10;
+            ctx.lineWidth = 2.6;
+            for (let band = 0; band < 4; band++) {
+                const u1 = 0.14 + band * 0.2;
+                const u2 = u1 + 0.14;
+                const y1 = topY + u1 * (treeH - 18);
+                const y2 = topY + u2 * (treeH - 18);
+                const w1 = (12 + u1 * maxW) * 0.86;
+                const w2 = (12 + u2 * maxW) * 0.90;
+
+                ctx.beginPath();
+                ctx.moveTo(cx - w1, y1);
+                ctx.quadraticCurveTo(cx, (y1 + y2) * 0.5 + 12, cx + w2, y2);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            const ornaments = 76;
+            const palette = ["#ffd166", "#ff4d6d", "#fff3b0", "#4cc9f0", "#ff9f1c", "#ffffff"];
+            for (let i = 0; i < ornaments; i++) {
+                const u = (i + 2) / (ornaments + 4);
+                const y = topY + 10 + u * (treeH - 26);
+                const halfW = (9 + Math.pow(u, 0.92) * (maxW - 9)) * 0.86;
+                const x = cx + Math.sin(u * 17 + i * 1.1) * halfW;
+                const col = palette[i % palette.length];
+                const twinkle = 0.55 + 0.45 * Math.sin(t * 0.007 + i * 0.85);
+                const isBauble = i % 3 === 0;
+
+                ctx.save();
+                ctx.fillStyle = col;
+                ctx.shadowColor = col;
+                ctx.shadowBlur = (isBauble ? 12 : 8) * twinkle;
+                ctx.beginPath();
+                ctx.arc(x, y, isBauble ? 3.6 : 2.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (isBauble) {
+                    ctx.fillStyle = "rgba(255,255,255,0.75)";
+                    ctx.beginPath();
+                    ctx.arc(x - 1.1, y - 1.1, 1.1, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            const pulse = 0.88 + 0.18 * Math.sin(t * 0.006);
+            ctx.save();
+            ctx.translate(cx, topY - 5);
+
+            const starGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, 30 * pulse);
+            starGlow.addColorStop(0, "rgba(255, 245, 175, 0.9)");
+            starGlow.addColorStop(0.5, "rgba(255, 200, 70, 0.35)");
+            starGlow.addColorStop(1, "rgba(255, 200, 70, 0)");
+            ctx.fillStyle = starGlow;
+            ctx.beginPath();
+            ctx.arc(0, 0, 30 * pulse, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowColor = "#ffd24c";
+            ctx.shadowBlur = 20 * pulse;
+            ctx.fillStyle = "#fff7c2";
+            ctx.beginPath();
+            for (let p = 0; p < 16; p++) {
+                const r = p % 2 === 0 ? 14 * pulse : 5;
+                const ang = (Math.PI * p) / 8 - Math.PI / 2;
+                const sx = Math.cos(ang) * r;
+                const sy = Math.sin(ang) * r;
+                if (p === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawPeople(t) {
+            for (const p of people) {
+                if (p.hiddenTimer > 0) {
+                    p.hiddenTimer--;
+                    if (p.hiddenTimer === 0) {
+                        p.x = W * (0.08 + Math.random() * 0.84);
+                        p.y = H * (0.742 + Math.random() * 0.036);
+                        p.dir = Math.random() > 0.5 ? 1 : -1;
+                        p.scale = 0.1;
+                        addPopSparkle(p.x, p.y - 4);
+                    }
+                    continue;
+                }
+
+                if (p.scale < 0.86) {
+                    p.scale = Math.min(0.86, p.scale + 0.08);
+                }
+
+                p.x += p.dir * p.speed;
+                if (p.x < 24) { p.x = 24; p.dir = 1; }
+                if (p.x > W - 24) { p.x = W - 24; p.dir = -1; }
+
+                const bob = Math.abs(Math.sin(t * 0.008 + p.x * 0.05)) * 2.0;
+                const x = p.x;
+                const y = p.y - bob;
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(p.scale, p.scale);
+
+                ctx.fillStyle = "rgba(35, 55, 88, 0.35)";
+                ctx.beginPath();
+                ctx.ellipse(0, 11 + bob, 7, 2.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = p.coat;
+                ctx.beginPath();
+                ctx.roundRect(-5.5, -3, 11, 13, 5);
+                ctx.fill();
+
+                ctx.fillStyle = p.scarf;
+                ctx.beginPath();
+                ctx.roundRect(-5, -4, 10, 3.5, 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffe0c2";
+                ctx.beginPath();
+                ctx.arc(0, -8, 4.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = p.coat;
+                ctx.beginPath();
+                ctx.arc(0, -9.5, 4.5, Math.PI, 0);
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        function drawCars(t) {
+            const lanes = [H * 0.855, H * 0.935];
+            const carScale = Math.max(1.15, Math.min(1.5, W / 650));
+
+            cars.forEach((car, idx) => {
+                car.laneY = lanes[idx % lanes.length];
+                car.x += car.dir * car.speed;
+                const wrapMargin = 150 * carScale;
+                if (car.dir === 1 && car.x > W + wrapMargin) car.x = -wrapMargin;
+                if (car.dir === -1 && car.x < -wrapMargin) car.x = W + wrapMargin;
+
+                const cx = car.x;
+                const cy = car.laneY;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(carScale, carScale);
+                if (car.dir === -1) ctx.scale(-1, 1);
+
+                const beam = ctx.createLinearGradient(38, 0, 135, 6);
+                beam.addColorStop(0, "rgba(255, 244, 185, 0.5)");
+                beam.addColorStop(1, "rgba(255, 244, 185, 0)");
+                ctx.fillStyle = beam;
+                ctx.beginPath();
+                ctx.moveTo(38, -2);
+                ctx.lineTo(135, -14);
+                ctx.lineTo(135, 16);
+                ctx.lineTo(38, 7);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = "rgba(30, 48, 80, 0.42)";
+                ctx.beginPath();
+                ctx.ellipse(0, 13, 40, 5.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = car.color;
+                ctx.beginPath();
+                ctx.roundRect(-38, -7, 76, 17, [7, 9, 5, 5]);
+                ctx.fill();
+
+                ctx.strokeStyle = "rgba(255,255,255,0.22)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-34, 1);
+                ctx.lineTo(34, 1);
+                ctx.stroke();
+
+                ctx.fillStyle = "#344966";
+                ctx.beginPath();
+                ctx.roundRect(-22, -19, 42, 14, [9, 11, 2, 2]);
+                ctx.fill();
+
+                ctx.fillStyle = "#f4f9ff";
+                ctx.beginPath();
+                ctx.roundRect(-19, -20.5, 36, 3, 2);
+                ctx.roundRect(21, -8.5, 14, 2.5, 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffd98e";
+                ctx.beginPath();
+                ctx.roundRect(-18, -16, 15, 9, 2.5);
+                ctx.roundRect(1, -16, 15, 9, 2.5);
+                ctx.fill();
+
+                ctx.fillStyle = "#fff5b8";
+                ctx.beginPath();
+                ctx.arc(37, 0, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#ff4d5a";
+                ctx.beginPath();
+                ctx.arc(-37, 0, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (const wx of [-22, 22]) {
+                    ctx.fillStyle = "#0b0d14";
+                    ctx.beginPath();
+                    ctx.arc(wx, 10, 6.8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = "#cfd8e3";
+                    ctx.beginPath();
+                    ctx.arc(wx, 10, 2.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.strokeStyle = "#f1f3f8";
+                ctx.lineWidth = 2.4;
+                ctx.beginPath();
+                ctx.moveTo(-2, -19);
+                ctx.lineTo(-2, -56);
+                ctx.stroke();
+
+                ctx.fillStyle = "#ffd166";
+                ctx.beginPath();
+                ctx.arc(-2, -57, 2.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                const flutter = Math.sin(t * 0.011 + car.wave) * 2.5;
+                const flagW = 42;
+                const flagH = 26;
+
+                ctx.save();
+                ctx.translate(-2, -55);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.strokeStyle = "rgba(210, 220, 235, 0.95)";
+                ctx.lineWidth = 1;
+                ctx.shadowColor = "rgba(255,255,255,0.45)";
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-flagW * 0.5, flutter, -flagW, flutter * 0.65);
+                ctx.lineTo(-flagW, flagH + flutter * 0.65);
+                ctx.quadraticCurveTo(-flagW * 0.5, flagH + flutter, 0, flagH);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.save();
+                ctx.shadowBlur = 0;
+                ctx.translate(-flagW * 0.5, flagH * 0.5 + flutter * 0.45);
+                if (car.dir === -1) ctx.scale(-1, 1);
+                ctx.fillStyle = "#e6192e";
+                ctx.font = "900 20px sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("ē", 0, 1);
+                ctx.restore();
+
+                ctx.restore();
+                ctx.restore();
+            });
+        }
+
+        function drawFireworksAndAtmosphere(t) {
+            for (const f of snow) {
+                f.sway += f.swaySpeed;
+                f.x += Math.sin(f.sway) * 0.45;
+                f.y += f.vy;
+
+                if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+                if (f.x < -5) f.x = W + 5;
+                if (f.x > W + 5) f.x = -5;
+
+                ctx.fillStyle = `rgba(248, 252, 255, ${f.alpha})`;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            for (const ff of fireflies) {
+                ff.phase += 0.03;
+                ff.x += ff.vx + Math.sin(ff.phase) * 0.22;
+                ff.y += ff.vy;
+                if (ff.y < H * 0.22) {
+                    ff.y = H * 0.71;
+                    ff.x = W * (0.18 + Math.random() * 0.64);
+                }
+                const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(ff.phase * 1.6));
+                ctx.save();
+                ctx.fillStyle = `rgba(255, 224, 130, ${alpha.toFixed(3)})`;
+                ctx.shadowColor = "#ffd166";
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.arc(ff.x, ff.y, ff.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.trail.push({ x: r.x, y: r.y });
+                if (r.trail.length > 8) r.trail.shift();
+
+                r.x += (r.tx - r.x) * 0.06;
+                r.y += r.vy;
+                r.vy *= 0.985;
+
+                for (let k = 0; k < r.trail.length; k++) {
+                    const pt = r.trail[k];
+                    ctx.fillStyle = `rgba(255, 230, 150, ${(k / r.trail.length) * 0.7})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                if (r.y <= r.ty || r.vy > -1.5) {
+                    explodeFirework(r.x, r.y, r.palette);
+                    rockets.splice(i, 1);
+                }
+            }
+
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const b = bursts[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vx *= 0.985;
+                b.vy += b.gravity;
+                b.life -= b.decay;
+
+                if (b.life <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, b.life);
+                ctx.fillStyle = b.color;
+                ctx.shadowColor = b.color;
+                ctx.shadowBlur = 11;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            ctx.save();
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#fff7e6";
+            ctx.shadowColor = "rgba(255, 200, 100, 0.55)";
+            ctx.shadowBlur = 16;
+            ctx.font = `bold ${Math.max(15, Math.min(26, Math.round(W * 0.034)))}px monospace`;
+            ctx.fillText("✦ HAPPY NEW YEAR • ērest grocery ✦", W * 0.5, Math.max(54, H * 0.088));
+            ctx.restore();
+
+            if (newYearBannerTimer > 0) {
+                newYearBannerTimer--;
+                newYearBannerAlpha = Math.min(1, newYearBannerTimer / 35);
+
+                ctx.save();
+                ctx.globalAlpha = newYearBannerAlpha;
+
+                const boxW = Math.min(W * 0.88, 520);
+                const boxH = 88;
+                const bx = (W - boxW) * 0.5;
+                const by = H * 0.24;
+
+                ctx.fillStyle = "rgba(12, 18, 42, 0.82)";
+                ctx.strokeStyle = "#ffd166";
+                ctx.lineWidth = 2;
+                ctx.shadowColor = "#ffb703";
+                ctx.shadowBlur = 24;
+                ctx.beginPath();
+                ctx.roundRect(bx, by, boxW, boxH, 18);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#ffe17d";
+                ctx.font = `bold ${Math.max(17, Math.min(28, Math.round(W * 0.042)))}px monospace`;
+                ctx.fillText("HAPPY NEW YEAR", W * 0.5, by + 36);
+
+                ctx.fillStyle = "#ff4d5a";
+                ctx.shadowColor = "#ff4d5a";
+                ctx.shadowBlur = 14;
+                ctx.font = `bold ${Math.max(16, Math.min(26, Math.round(W * 0.038)))}px sans-serif`;
+                ctx.fillText("ērest grocery", W * 0.5, by + 68);
+
+                ctx.restore();
+            }
+        }
+
+        function animate(t) {
+            if (!isRoverOpen) return;
+            drawSky(t);
+            drawFestiveLights(t);
+            drawSnowyGroundAndRoad();
+            drawStalls();
+            drawGorgeousChristmasTree(t);
+            drawPeople(t);
+            drawCars(t);
+            drawFireworksAndAtmosphere(t);
+            roverAnimId = requestAnimationFrame(animate);
+        }
+
+        function handleInteraction(clientX, clientY) {
+            for (const p of people) {
+                if (p.hiddenTimer > 0) continue;
+                const dx = clientX - p.x;
+                const dy = clientY - (p.y - 2);
+                if (Math.hypot(dx, dy) < 22) {
+                    p.hiddenTimer = 75;
+                    addPopSparkle(p.x, p.y - 4);
+                    return;
+                }
+            }
+
+            if (clientY < H * 0.73) {
+                launchFirework(clientX, Math.max(H * 0.12, clientY));
+            } else {
+                addPopSparkle(clientX, clientY);
+            }
+        }
+
+        window.addEventListener("resize", () => {
+            if (isRoverOpen) init();
+        });
+
+        canvas.addEventListener("pointerdown", (e) => {
+            handleInteraction(e.clientX, e.clientY);
+        });
+
+        /* کۆنترۆڵکردنی کیبۆرد بە جیا بۆ حاسیبە و بۆ بەشی rover */
         document.addEventListener('keydown', (e) => {
-            // ڕێگری نەکردن لە Ctrl + P بۆ ئەوەی چەکمەجەی کاشێرەکە بکرێتەوە
             if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+                return;
+            }
+
+            if (isRoverOpen) {
+                if (e.key === "r" || e.key === "R") {
+                    triggerNewYearCelebration();
+                } else if (e.key === "Escape") {
+                    closeRoverScene();
+                }
                 return;
             }
 
@@ -606,7 +1697,7 @@
                 e.preventDefault();
                 handleAction('percent');
             } else if (e.key === 'Enter' || e.key === '=') {
-                e.preventDefault(); // ناهێڵێت هیچ دوگمەیەکی تر دابگیرێت و تەنها یەکسانە (=) جێبەجێ دەکات
+                e.preventDefault();
                 handleAction('calculate');
             } else if (e.key === 'Backspace') {
                 e.preventDefault();
@@ -616,27 +1707,6 @@
                 handleAction('clear');
             }
         });
-
-        function applyDiscount(percentage) {
-            if (showingCredits) {
-                subDisplay.innerText = '';
-                mainDisplay.innerText = '0';
-                mainDisplay.style.fontSize = '32px';
-                currentInput = '0';
-                showingCredits = false;
-            }
-
-            let amount = parseFloat(currentInput.replace(/,/g, ''));
-            if (isNaN(amount)) return;
-
-            let discountAmount = (amount * percentage) / 100;
-            let finalTotal = amount - discountAmount;
-
-            subDisplay.innerText = `داشکان (${percentage}%): ${discountAmount.toLocaleString('en')}`;
-            mainDisplay.style.fontSize = '32px';
-            mainDisplay.innerText = finalTotal.toLocaleString('en');
-            currentInput = finalTotal.toString();
-        }
     </script>
 </body>
 </html>
