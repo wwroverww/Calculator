@@ -74,7 +74,6 @@
             padding: 0 6px;
         }
 
-        /* ئەنیمەیشنی پیت پیت بۆ Ērest grocery بە شێوەیەکی زۆر نەرم و جوان */
         .brand-title {
             color: var(--brand-color);
             font-size: 26px;
@@ -124,7 +123,7 @@
         .lexus-led-wrapper {
             position: relative;
             width: 392px;
-            padding: 9px; /* لیدەکە ئەستوورتر کراوە */
+            padding: 6px;
             border-radius: 36px;
             overflow: hidden;
             display: flex;
@@ -133,7 +132,6 @@
             transition: box-shadow 0.4s ease;
         }
 
-        /* لیدی زەردی ئەستوور و درەوشاوە لە دۆخی تاریکدا */
         body[data-theme="dark"] .lexus-led-wrapper {
             background: rgba(255, 196, 0, 0.14);
             box-shadow: 0 0 38px rgba(255, 196, 0, 0.42), 0 20px 50px rgba(0, 0, 0, 0.85);
@@ -159,7 +157,6 @@
             z-index: 0;
         }
 
-        /* لیدی سووری ئەستوور و درەوشاوە لە دۆخی سپیدا */
         body[data-theme="light"] .lexus-led-wrapper {
             background: rgba(217, 4, 41, 0.12);
             box-shadow: 0 0 35px rgba(220, 0, 0, 0.32), 0 18px 40px rgba(0, 0, 0, 0.12);
@@ -185,7 +182,6 @@
             z-index: 0;
         }
 
-        /* بڕینی ناوەوەی لیدەکە تاوەکو هێڵە ئەستوورەکە بە ڕێکی بمێنێتەوە */
         .lexus-led-wrapper::after {
             content: '';
             position: absolute;
@@ -196,12 +192,8 @@
         }
 
         @keyframes lexusFlow {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .container {
@@ -322,16 +314,23 @@
             background: #ffb340;
         }
 
-        /* ڕێگریکردن لە پرینتکردن لە کاتی داگرتنی Ctrl + P */
+        /* لە کاتی Ctrl + P هەموو شتێکی شاشە دەشاردرێتەوە بۆ ئەوەی وەسڵ دەرنەچێت، بەڵام پرینتەکە دەڕوات و چەکمەجە دەکاتەوە */
         @media print {
+            @page {
+                size: 80mm 1mm;
+                margin: 0;
+            }
             html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: 1px !important;
+                overflow: hidden !important;
+            }
+            .header-wrapper,
+            .lexus-led-wrapper {
                 display: none !important;
                 visibility: hidden !important;
-                opacity: 0 !important;
-                background: #ffffff !important;
-            }
-            * {
-                display: none !important;
             }
         }
     </style>
@@ -340,7 +339,7 @@
 
     <div class="header-wrapper">
         <div class="brand-title" id="brandTitle"></div>
-        <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️</button>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" tabindex="-1" onclick="toggleTheme(this)">☀️</button>
     </div>
 
     <div class="lexus-led-wrapper">
@@ -351,38 +350,38 @@
             </div>
             <div class="buttons">
                 <!-- Row 0: Discount Buttons -->
-                <button class="discount-btn" onclick="applyDiscount(5)" style="grid-column: span 2; width: 100%;"> داشکانی %5 </button>
-                <button class="discount-btn" onclick="applyDiscount(10)" style="grid-column: span 2; width: 100%;"> داشکانی %10 </button>
+                <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(5); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %5 </button>
+                <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(10); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %10 </button>
 
-                <!-- Row 1: AC, Delete, %, Multiply (جاران) -->
-                <button class="operator" data-action="clear" id="clear">AC</button>
-                <button class="operator" data-action="delete">⌫</button>
-                <button class="operator" data-action="percent">%</button>
-                <button class="operator" data-action="multiply">×</button>
+                <!-- Row 1: AC, Delete, %, Multiply -->
+                <button type="button" class="operator" tabindex="-1" data-action="clear" id="clear">AC</button>
+                <button type="button" class="operator" tabindex="-1" data-action="delete">⌫</button>
+                <button type="button" class="operator" tabindex="-1" data-action="percent">%</button>
+                <button type="button" class="operator" tabindex="-1" data-action="multiply">×</button>
 
                 <!-- Row 2 -->
-                <button class="num" data-num="7">7</button>
-                <button class="num" data-num="8">8</button>
-                <button class="num" data-num="9">9</button>
-                <button class="operator" data-action="divide">دابەش</button>
+                <button type="button" class="num" tabindex="-1" data-num="7">7</button>
+                <button type="button" class="num" tabindex="-1" data-num="8">8</button>
+                <button type="button" class="num" tabindex="-1" data-num="9">9</button>
+                <button type="button" class="operator" tabindex="-1" data-action="divide">دابەش</button>
 
                 <!-- Row 3 -->
-                <button class="num" data-num="4">4</button>
-                <button class="num" data-num="5">5</button>
-                <button class="num" data-num="6">6</button>
-                <button class="operator" data-action="subtract">-</button>
+                <button type="button" class="num" tabindex="-1" data-num="4">4</button>
+                <button type="button" class="num" tabindex="-1" data-num="5">5</button>
+                <button type="button" class="num" tabindex="-1" data-num="6">6</button>
+                <button type="button" class="operator" tabindex="-1" data-action="subtract">-</button>
 
                 <!-- Row 4 -->
-                <button class="num" data-num="1">1</button>
-                <button class="num" data-num="2">2</button>
-                <button class="num" data-num="3">3</button>
-                <button class="operator" data-action="add">+</button>
+                <button type="button" class="num" tabindex="-1" data-num="1">1</button>
+                <button type="button" class="num" tabindex="-1" data-num="2">2</button>
+                <button type="button" class="num" tabindex="-1" data-num="3">3</button>
+                <button type="button" class="operator" tabindex="-1" data-action="add">+</button>
 
                 <!-- Row 5 -->
-                <button class="logo-btn" id="logoBtn">ē</button>
-                <button class="num" data-num="00">00</button>
-                <button class="num" data-num="0">0</button>
-                <button class="equal" data-action="calculate">=</button>
+                <button type="button" class="logo-btn" tabindex="-1" id="logoBtn">ē</button>
+                <button type="button" class="num" tabindex="-1" data-num="00">00</button>
+                <button type="button" class="num" tabindex="-1" data-num="0">0</button>
+                <button type="button" class="equal" tabindex="-1" data-action="calculate">=</button>
             </div>
         </div>
     </div>
@@ -435,20 +434,12 @@
 
         initSmoothBrandAnimation();
 
-        // ڕێگریکردنی زیاتر لە Ctrl + P بە JavaScript
-        window.addEventListener('keydown', function(e) {
-            if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-        });
-
         let currentInput = '0';
         let operator = null;
         let previousInput = null;
         let showingCredits = false;
 
-        function toggleTheme() {
+        function toggleTheme(btn) {
             if (bodyElement.getAttribute('data-theme') === 'dark') {
                 bodyElement.setAttribute('data-theme', 'light');
                 themeToggleBtn.innerText = '🌙';
@@ -456,6 +447,7 @@
                 bodyElement.setAttribute('data-theme', 'dark');
                 themeToggleBtn.innerText = '☀️';
             }
+            if (btn) btn.blur(); // لابردنی Focus بۆ ئەوەی Enter ڕەنگ نەگۆڕێت
         }
 
         function formatNumber(numStr) {
@@ -471,103 +463,158 @@
             mainDisplay.innerText = 'ērest grocery';
             mainDisplay.style.fontSize = '18px';
             showingCredits = true;
+            logoBtn.blur();
         });
+
+        function handleNumber(num) {
+            if (showingCredits) {
+                subDisplay.innerText = '';
+                mainDisplay.innerText = '0';
+                mainDisplay.style.fontSize = '32px';
+                currentInput = '0';
+                previousInput = null;
+                operator = null;
+                showingCredits = false;
+            }
+            if (currentInput === '0' && num !== '.') {
+                currentInput = num === '00' ? '0' : num;
+            } else {
+                if (num === '.' && currentInput.includes('.')) return;
+                currentInput += num;
+            }
+            mainDisplay.style.fontSize = '32px';
+            mainDisplay.innerText = formatNumber(currentInput);
+        }
+
+        function handleAction(action) {
+            if (showingCredits) {
+                subDisplay.innerText = '';
+                mainDisplay.innerText = '0';
+                mainDisplay.style.fontSize = '32px';
+                currentInput = '0';
+                previousInput = null;
+                operator = null;
+                showingCredits = false;
+            }
+
+            if (action === 'clear') {
+                currentInput = '0';
+                previousInput = null;
+                operator = null;
+                mainDisplay.style.fontSize = '32px';
+                mainDisplay.innerText = currentInput;
+                subDisplay.innerText = '';
+            }
+
+            if (action === 'delete') {
+                if (currentInput.length > 1) {
+                    currentInput = currentInput.slice(0, -1);
+                } else {
+                    currentInput = '0';
+                }
+                mainDisplay.style.fontSize = '32px';
+                mainDisplay.innerText = formatNumber(currentInput);
+            }
+
+            if (['add', 'subtract', 'multiply', 'divide'].includes(action)) {
+                const currentVal = parseFloat(currentInput.replace(/,/g, ''));
+                
+                if (previousInput !== null && operator !== null) {
+                    let prev = parseFloat(previousInput);
+                    let result = 0;
+                    switch (operator) {
+                        case 'add': result = prev + currentVal; break;
+                        case 'subtract': result = prev - currentVal; break;
+                        case 'multiply': result = prev * currentVal; break;
+                        case 'divide': result = currentVal !== 0 ? prev / currentVal : 'هەوڵ بدەوە'; break;
+                    }
+                    currentInput = result.toString();
+                    mainDisplay.style.fontSize = '32px';
+                    mainDisplay.innerText = formatNumber(currentInput);
+                }
+
+                previousInput = currentInput.replace(/,/g, '');
+                currentInput = '0';
+                operator = action;
+            }
+
+            if (action === 'calculate') {
+                if (previousInput === null || operator === null) return;
+                
+                let result = 0;
+                const prev = parseFloat(previousInput);
+                const curr = parseFloat(currentInput.replace(/,/g, ''));
+
+                switch (operator) {
+                    case 'add': result = prev + curr; break;
+                    case 'subtract': result = prev - curr; break;
+                    case 'multiply': result = prev * curr; break;
+                    case 'divide': result = curr !== 0 ? prev / curr : 'هەوڵ بدەوە'; break;
+                }
+
+                currentInput = result.toString();
+                mainDisplay.style.fontSize = '32px';
+                mainDisplay.innerText = formatNumber(currentInput);
+                previousInput = null;
+                operator = null;
+                subDisplay.innerText = '';
+            }
+
+            if (action === 'percent') {
+                currentInput = (parseFloat(currentInput.replace(/,/g, '')) / 100).toString();
+                mainDisplay.style.fontSize = '32px';
+                mainDisplay.innerText = formatNumber(currentInput);
+            }
+        }
 
         buttons.forEach(button => {
             button.addEventListener('click', () => {
                 const num = button.getAttribute('data-num');
                 const action = button.getAttribute('data-action');
-
-                if (showingCredits) {
-                    subDisplay.innerText = '';
-                    mainDisplay.innerText = '0';
-                    mainDisplay.style.fontSize = '32px';
-                    currentInput = '0';
-                    previousInput = null;
-                    operator = null;
-                    showingCredits = false;
-                }
-
-                if (num !== null) {
-                    if (currentInput === '0' && num !== '.') {
-                        currentInput = num === '00' ? '0' : num;
-                    } else {
-                        if (num === '.' && currentInput.includes('.')) return;
-                        currentInput += num;
-                    }
-                    mainDisplay.style.fontSize = '32px';
-                    mainDisplay.innerText = formatNumber(currentInput);
-                }
-
-                if (action === 'clear') {
-                    currentInput = '0';
-                    previousInput = null;
-                    operator = null;
-                    mainDisplay.style.fontSize = '32px';
-                    mainDisplay.innerText = currentInput;
-                    subDisplay.innerText = '';
-                }
-
-                if (action === 'delete') {
-                    if (currentInput.length > 1) {
-                        currentInput = currentInput.slice(0, -1);
-                    } else {
-                        currentInput = '0';
-                    }
-                    mainDisplay.style.fontSize = '32px';
-                    mainDisplay.innerText = formatNumber(currentInput);
-                }
-
-                if (['add', 'subtract', 'multiply', 'divide'].includes(action)) {
-                    const currentVal = parseFloat(currentInput.replace(/,/g, ''));
-                    
-                    if (previousInput !== null && operator !== null) {
-                        let prev = parseFloat(previousInput);
-                        let result = 0;
-                        switch (operator) {
-                            case 'add': result = prev + currentVal; break;
-                            case 'subtract': result = prev - currentVal; break;
-                            case 'multiply': result = prev * currentVal; break;
-                            case 'divide': result = currentVal !== 0 ? prev / currentVal : 'هەوڵ بدەوە'; break;
-                        }
-                        currentInput = result.toString();
-                        mainDisplay.style.fontSize = '32px';
-                        mainDisplay.innerText = formatNumber(currentInput);
-                    }
-
-                    previousInput = currentInput.replace(/,/g, '');
-                    currentInput = '0';
-                    operator = action;
-                }
-
-                if (action === 'calculate') {
-                    if (previousInput === null || operator === null) return;
-                    
-                    let result = 0;
-                    const prev = parseFloat(previousInput);
-                    const curr = parseFloat(currentInput.replace(/,/g, ''));
-
-                    switch (operator) {
-                        case 'add': result = prev + curr; break;
-                        case 'subtract': result = prev - curr; break;
-                        case 'multiply': result = prev * curr; break;
-                        case 'divide': result = curr !== 0 ? prev / curr : 'هەوڵ بدەوە'; break;
-                    }
-
-                    currentInput = result.toString();
-                    mainDisplay.style.fontSize = '32px';
-                    mainDisplay.innerText = formatNumber(currentInput);
-                    previousInput = null;
-                    operator = null;
-                    subDisplay.innerText = '';
-                }
-
-                if (action === 'percent') {
-                    currentInput = (parseFloat(currentInput.replace(/,/g, '')) / 100).toString();
-                    mainDisplay.style.fontSize = '32px';
-                    mainDisplay.innerText = formatNumber(currentInput);
-                }
+                if (num !== null) handleNumber(num);
+                if (action !== null) handleAction(action);
+                button.blur(); // لابردنی Focus لەسەر هەموو دوگمەکان
             });
+        });
+
+        // پشتگیریکردنی تەواوی کیبۆرد (ژمارەکان، کردارەکان، و Enter بۆ یەکسانە)
+        document.addEventListener('keydown', (e) => {
+            // ڕێگری نەکردن لە Ctrl + P بۆ ئەوەی چەکمەجەی کاشێرەکە بکرێتەوە
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+                return;
+            }
+
+            if (e.key >= '0' && e.key <= '9') {
+                e.preventDefault();
+                handleNumber(e.key);
+            } else if (e.key === '.') {
+                e.preventDefault();
+                handleNumber('.');
+            } else if (e.key === '+') {
+                e.preventDefault();
+                handleAction('add');
+            } else if (e.key === '-') {
+                e.preventDefault();
+                handleAction('subtract');
+            } else if (e.key === '*') {
+                e.preventDefault();
+                handleAction('multiply');
+            } else if (e.key === '/') {
+                e.preventDefault();
+                handleAction('divide');
+            } else if (e.key === '%') {
+                e.preventDefault();
+                handleAction('percent');
+            } else if (e.key === 'Enter' || e.key === '=') {
+                e.preventDefault(); // ناهێڵێت هیچ دوگمەیەکی تر دابگیرێت و تەنها یەکسانە (=) جێبەجێ دەکات
+                handleAction('calculate');
+            } else if (e.key === 'Backspace') {
+                e.preventDefault();
+                handleAction('delete');
+            } else if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') {
+                e.preventDefault();
+                handleAction('clear');
+            }
         });
 
         function applyDiscount(percentage) {
