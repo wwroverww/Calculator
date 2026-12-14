@@ -64,7 +64,7 @@
             align-items: center;
             min-height: 100vh;
             background: var(--bg-color);
-            gap: 20px;
+            gap: 16px;
             overflow: hidden;
         }
 
@@ -114,8 +114,102 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 20px;
+            gap: 16px;
             width: 100%;
+        }
+
+        /* چوارچێوە لاکێشەییەکەی سەرەوە کە تێیدا نوسراوە ērest */
+        .top-banner-led {
+            position: relative;
+            width: 520px;
+            max-width: 92vw;
+            padding: 5px;
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: box-shadow 0.4s ease;
+        }
+
+        body[data-theme="dark"] .top-banner-led {
+            background: rgba(255, 196, 0, 0.14);
+            box-shadow: 0 0 28px rgba(255, 196, 0, 0.38), 0 12px 30px rgba(0, 0, 0, 0.75);
+        }
+
+        body[data-theme="dark"] .top-banner-led::before {
+            content: '';
+            position: absolute;
+            width: 220%;
+            height: 450%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 150deg,
+                rgba(255, 183, 0, 0.35) 195deg,
+                #ffaa00 240deg,
+                #ffd000 285deg,
+                #fff799 330deg,
+                #ffbb00 355deg,
+                transparent 360deg
+            );
+            animation: lexusFlow 2.6s linear infinite;
+            z-index: 0;
+        }
+
+        body[data-theme="light"] .top-banner-led {
+            background: rgba(217, 4, 41, 0.12);
+            box-shadow: 0 0 26px rgba(220, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.10);
+        }
+
+        body[data-theme="light"] .top-banner-led::before {
+            content: '';
+            position: absolute;
+            width: 220%;
+            height: 450%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 150deg,
+                rgba(220, 0, 0, 0.35) 195deg,
+                #b30000 240deg,
+                #ff001e 285deg,
+                #ff8594 330deg,
+                #d90429 355deg,
+                transparent 360deg
+            );
+            animation: lexusFlow 2.6s linear infinite;
+            z-index: 0;
+        }
+
+        .top-banner-led::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            background: var(--container-bg);
+            border-radius: 17px;
+            z-index: 0;
+        }
+
+        .top-banner-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 68px;
+            background: var(--container-bg);
+            border-radius: 17px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .top-banner-text {
+            color: var(--brand-color);
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: lowercase;
+            text-shadow: 0 2px 12px rgba(179, 0, 0, 0.18);
         }
 
         .header-wrapper {
@@ -366,7 +460,7 @@
             background: #ffb340;
         }
 
-        /* بەشی دووەم: دیمەنی زستان و سەری ساڵی rover */
+        /* بەشی دووەم: یارییەکانی rover */
         #rover-view {
             display: none;
             position: fixed;
@@ -387,28 +481,80 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 12px;
-            color: rgba(255, 240, 210, 0.88);
+            gap: 8px;
             z-index: 60;
             pointer-events: none;
+            flex-wrap: wrap;
+        }
+
+        .hud-left-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(18, 26, 54, 0.82);
+            color: #fff8eb;
+            border: 1px solid rgba(255, 224, 140, 0.35);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+        }
+
+        .hud-left-info span.highlight {
+            color: #ffd166;
+        }
+
+        /* دوگمەکانی هەڵبژاردنی نێوان هەردوو یارییەکە */
+        .game-switcher-pills {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(12, 18, 42, 0.84);
+            border: 1px solid rgba(255, 224, 140, 0.4);
+            padding: 4px;
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+        }
+
+        .game-tab-btn {
+            background: transparent;
+            color: rgba(255, 248, 235, 0.78);
+            border: none;
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .game-tab-btn:hover {
+            color: #ffffff;
+        }
+
+        .game-tab-btn.active {
+            background: #ffd166;
+            color: #121a36;
+            box-shadow: 0 2px 10px rgba(255, 209, 102, 0.4);
         }
 
         .back-calc-btn {
             pointer-events: auto;
-            background: rgba(18, 26, 54, 0.78);
+            background: rgba(18, 26, 54, 0.85);
             color: #fff8eb;
-            border: 1px solid rgba(255, 224, 140, 0.4);
-            padding: 5px 12px;
+            border: 1px solid rgba(255, 224, 140, 0.45);
+            padding: 6px 14px;
             border-radius: 999px;
-            font-size: 11px;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
-            backdrop-filter: blur(6px);
+            backdrop-filter: blur(8px);
         }
 
         .back-calc-btn:hover {
-            background: rgba(255, 209, 102, 0.22);
+            background: rgba(255, 209, 102, 0.25);
             border-color: #ffd166;
         }
 
@@ -451,6 +597,12 @@
 
     <!-- بەشی یەکەم: حاسیبە -->
     <div id="calculator-view">
+        <div class="top-banner-led">
+            <div class="top-banner-inner">
+                <div class="top-banner-text">ērest</div>
+            </div>
+        </div>
+
         <div class="header-wrapper">
             <div class="brand-title" id="brandTitle"></div>
             <button type="button" class="theme-toggle" id="themeToggleBtn" tabindex="-1" onclick="toggleTheme(this)">☀️</button>
@@ -463,35 +615,29 @@
                     <div id="main-display">0</div>
                 </div>
                 <div class="buttons">
-                    <!-- Row 0: Discount Buttons -->
                     <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(5); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %5 </button>
                     <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(10); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %10 </button>
 
-                    <!-- Row 1: AC, Delete, %, Multiply -->
                     <button type="button" class="operator" tabindex="-1" data-action="clear" id="clear">AC</button>
                     <button type="button" class="operator" tabindex="-1" data-action="delete">⌫</button>
                     <button type="button" class="operator" tabindex="-1" data-action="percent">%</button>
                     <button type="button" class="operator" tabindex="-1" data-action="multiply">×</button>
 
-                    <!-- Row 2 -->
                     <button type="button" class="num" tabindex="-1" data-num="7">7</button>
                     <button type="button" class="num" tabindex="-1" data-num="8">8</button>
                     <button type="button" class="num" tabindex="-1" data-num="9">9</button>
                     <button type="button" class="operator" tabindex="-1" data-action="divide">دابەش</button>
 
-                    <!-- Row 3 -->
                     <button type="button" class="num" tabindex="-1" data-num="4">4</button>
                     <button type="button" class="num" tabindex="-1" data-num="5">5</button>
                     <button type="button" class="num" tabindex="-1" data-num="6">6</button>
                     <button type="button" class="operator" tabindex="-1" data-action="subtract">-</button>
 
-                    <!-- Row 4 -->
                     <button type="button" class="num" tabindex="-1" data-num="1">1</button>
                     <button type="button" class="num" tabindex="-1" data-num="2">2</button>
                     <button type="button" class="num" tabindex="-1" data-num="3">3</button>
                     <button type="button" class="operator" tabindex="-1" data-action="add">+</button>
 
-                    <!-- Row 5 -->
                     <button type="button" class="logo-btn" tabindex="-1" id="logoBtn">ē</button>
                     <button type="button" class="num" tabindex="-1" data-num="00">00</button>
                     <button type="button" class="num" tabindex="-1" data-num="0">0</button>
@@ -501,23 +647,49 @@
         </div>
     </div>
 
-    <!-- بەشی دووەم: دیمەنی زستان و سەری ساڵی rover -->
+    <!-- بەشی دووەم: هەردوو یارییەکەی rover -->
     <div id="rover-view">
         <div class="hud">
-            <span>❄ ērest grocery • Winter Wonderland</span>
+            <div class="hud-left-info" id="hudLeftInfo">
+                <span>❄ ērest grocery • Winter Pixels</span>
+            </div>
+
+            <div class="game-switcher-pills">
+                <button type="button" class="game-tab-btn active" id="tabGame1" tabindex="-1" onclick="switchRoverGame(1)">🎄 یاری ١</button>
+                <button type="button" class="game-tab-btn" id="tabGame2" tabindex="-1" onclick="switchRoverGame(2)">🐕 یاری ٢</button>
+            </div>
+
             <button type="button" class="back-calc-btn" tabindex="-1" onclick="closeRoverScene()">← حاسیبە</button>
         </div>
+
         <canvas id="scene"></canvas>
     </div>
 
     <script>
         let isRoverOpen = false;
-        let roverInitialized = false;
         let roverAnimId = null;
+        let activeRoverGame = 1; // 1 = Winter Wonderland | 2 = Dog Runner Game
 
         const calculatorView = document.getElementById('calculator-view');
         const roverView = document.getElementById('rover-view');
         const openRoverBtn = document.getElementById('openRoverBtn');
+        const hudLeftInfo = document.getElementById('hudLeftInfo');
+        const tabGame1 = document.getElementById('tabGame1');
+        const tabGame2 = document.getElementById('tabGame2');
+
+        function switchRoverGame(gameNum) {
+            activeRoverGame = gameNum;
+            tabGame1.classList.toggle('active', gameNum === 1);
+            tabGame2.classList.toggle('active', gameNum === 2);
+
+            if (gameNum === 1) {
+                initWinterScene();
+                hudLeftInfo.innerHTML = `<span>❄ ērest grocery • Winter Pixels</span>`;
+            } else {
+                resetDogGame();
+                hudLeftInfo.innerHTML = `<span>🐕 ērest</span><span>قۆناغ: <span class="highlight" id="stageNum">1</span></span><span>خاڵ: <span class="highlight" id="scoreNum">0</span></span>`;
+            }
+        }
 
         function openRoverScene() {
             isRoverOpen = true;
@@ -526,7 +698,7 @@
             roverView.style.display = 'block';
             openRoverBtn.blur();
 
-            init();
+            switchRoverGame(activeRoverGame);
             if (!roverAnimId) {
                 roverAnimId = requestAnimationFrame(animate);
             }
@@ -754,13 +926,34 @@
             currentInput = finalTotal.toString();
         }
 
-        /* ==================== بەشی کۆدی rover (Winter Wonderland) ==================== */
+        /* ==================== کانڤاسی هاوبەش بۆ هەردوو یارییەکە ==================== */
         const canvas = document.getElementById("scene");
         const ctx = canvas.getContext("2d");
 
         let W = 0, H = 0, dpr = 1;
-        let stars = [];
         let snow = [];
+
+        function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            snow = Array.from({ length: 90 }, () => ({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: 1.0 + Math.random() * 2.2,
+                vy: 0.35 + Math.random() * 0.75,
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.01 + Math.random() * 0.018,
+                alpha: 0.4 + Math.random() * 0.45
+            }));
+        }
+
+        /* ==================== یاری ١: دیمەنی زستان و سەری ساڵی ērest ==================== */
+        let stars = [];
         let fireflies = [];
         let bursts = [];
         let rockets = [];
@@ -778,13 +971,8 @@
             { rx: 0.89, name: "ērest",     roof1: "#c81d25", roof2: "#ffffff", glow: "#ffdf85" }
         ];
 
-        function init() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            W = window.innerWidth;
-            H = window.innerHeight;
-            canvas.width = W * dpr;
-            canvas.height = H * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        function initWinterScene() {
+            resizeCanvas();
 
             stars = Array.from({ length: 110 }, () => ({
                 x: Math.random() * W,
@@ -793,16 +981,6 @@
                 phase: Math.random() * Math.PI * 2,
                 speed: 0.002 + Math.random() * 0.004,
                 cross: Math.random() < 0.24
-            }));
-
-            snow = Array.from({ length: 85 }, () => ({
-                x: Math.random() * W,
-                y: Math.random() * H,
-                r: 1.0 + Math.random() * 2.2,
-                vy: 0.35 + Math.random() * 0.75,
-                sway: Math.random() * Math.PI * 2,
-                swaySpeed: 0.01 + Math.random() * 0.018,
-                alpha: 0.4 + Math.random() * 0.45
             }));
 
             fireflies = Array.from({ length: 24 }, () => ({
@@ -1580,7 +1758,7 @@
             ctx.shadowColor = "rgba(255, 200, 100, 0.55)";
             ctx.shadowBlur = 16;
             ctx.font = `bold ${Math.max(15, Math.min(26, Math.round(W * 0.034)))}px monospace`;
-            ctx.fillText("✦ HAPPY NEW YEAR • ērest grocery ✦", W * 0.5, Math.max(54, H * 0.088));
+            ctx.fillText("✦ HAPPY NEW YEAR • ērest grocery ✦", W * 0.5, Math.max(54, H * 0.11));
             ctx.restore();
 
             if (newYearBannerTimer > 0) {
@@ -1620,8 +1798,7 @@
             }
         }
 
-        function animate(t) {
-            if (!isRoverOpen) return;
+        function renderWinterGame(t) {
             drawSky(t);
             drawFestiveLights(t);
             drawSnowyGroundAndRoad();
@@ -1630,47 +1807,523 @@
             drawPeople(t);
             drawCars(t);
             drawFireworksAndAtmosphere(t);
-            roverAnimId = requestAnimationFrame(animate);
         }
 
-        function handleInteraction(clientX, clientY) {
-            for (const p of people) {
-                if (p.hiddenTimer > 0) continue;
-                const dx = clientX - p.x;
-                const dy = clientY - (p.y - 2);
-                if (Math.hypot(dx, dy) < 22) {
-                    p.hiddenTimer = 75;
-                    addPopSparkle(p.x, p.y - 4);
-                    return;
+        /* ==================== یاری ٢: یاری سەگەکە لە ناو بەفردا (Endless Stages) ==================== */
+        let obstacles = [];
+        let snowSplash = [];
+
+        let gameState = "playing"; // "playing" | "gameover"
+        let score = 0;
+        let stage = 1;
+        let gameSpeed = 4.6;
+        let walkScroll = 0;
+        let nextObstacleTimer = 95;
+        let stageBannerTimer = 0;
+
+        let dogJumpY = 0;
+        let dogJumpVel = 0;
+        let jumpCount = 0;
+
+        function resetDogGame() {
+            resizeCanvas();
+            gameState = "playing";
+            score = 0;
+            stage = 1;
+            gameSpeed = 4.6;
+            obstacles = [];
+            snowSplash = [];
+            dogJumpY = 0;
+            dogJumpVel = 0;
+            jumpCount = 0;
+            nextObstacleTimer = 85;
+            stageBannerTimer = 90;
+
+            const sEl = document.getElementById("stageNum");
+            const scEl = document.getElementById("scoreNum");
+            if (sEl) sEl.innerText = stage;
+            if (scEl) scEl.innerText = score;
+        }
+
+        function triggerDogJump() {
+            if (gameState === "gameover") {
+                resetDogGame();
+                return;
+            }
+            if (jumpCount < 2) {
+                dogJumpVel = jumpCount === 0 ? -12.8 : -10.8;
+                jumpCount++;
+                spawnSnowPuff(W * 0.34, H * 0.66 + dogJumpY, 10);
+            }
+        }
+
+        function spawnSnowPuff(x, y, count) {
+            for (let i = 0; i < count; i++) {
+                snowSplash.push({
+                    x: x + (Math.random() - 0.5) * 20,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 4.5,
+                    vy: -1.5 - Math.random() * 3.5,
+                    r: 2.5 + Math.random() * 3.5,
+                    life: 1
+                });
+            }
+        }
+
+        function spawnObstacle() {
+            const types = ["log", "rock", "snowman"];
+            const type = types[Math.floor(Math.random() * types.length)];
+            let w = 34, h = 28;
+            if (type === "log") { w = 44; h = 24; }
+            if (type === "rock") { w = 36; h = 28; }
+            if (type === "snowman") { w = 32; h = 44; }
+
+            obstacles.push({
+                x: W + 60,
+                type,
+                w,
+                h,
+                passed: false
+            });
+        }
+
+        function drawObstacle(ob, groundY) {
+            const x = ob.x;
+            const y = groundY;
+
+            ctx.save();
+            ctx.translate(x, y);
+
+            ctx.fillStyle = "rgba(110, 130, 180, 0.4)";
+            ctx.beginPath();
+            ctx.ellipse(0, 3, ob.w * 0.55, 6, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (ob.type === "log") {
+                ctx.fillStyle = "#6f4e37";
+                ctx.beginPath();
+                ctx.roundRect(-22, -22, 44, 22, 8);
+                ctx.fill();
+
+                ctx.fillStyle = "#a47148";
+                ctx.beginPath();
+                ctx.arc(-16, -11, 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.roundRect(-20, -24, 40, 7, 4);
+                ctx.fill();
+            } else if (ob.type === "rock") {
+                ctx.fillStyle = "#6c757d";
+                ctx.beginPath();
+                ctx.moveTo(-18, 0);
+                ctx.lineTo(-13, -22);
+                ctx.lineTo(2, -28);
+                ctx.lineTo(17, -18);
+                ctx.lineTo(19, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.moveTo(-13, -22);
+                ctx.lineTo(2, -28);
+                ctx.lineTo(15, -19);
+                ctx.lineTo(4, -15);
+                ctx.lineTo(-5, -17);
+                ctx.closePath();
+                ctx.fill();
+            } else if (ob.type === "snowman") {
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(0, -13, 14, 0, Math.PI * 2);
+                ctx.arc(0, -32, 10, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#e63946";
+                ctx.beginPath();
+                ctx.roundRect(-9, -24, 18, 5, 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#1d1e2c";
+                ctx.beginPath();
+                ctx.arc(-3.5, -34, 1.5, 0, Math.PI * 2);
+                ctx.arc(3.5, -34, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#ff9f1c";
+                ctx.beginPath();
+                ctx.moveTo(-2, -31);
+                ctx.lineTo(-10, -29);
+                ctx.lineTo(-2, -28);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function renderDogGame(t) {
+            const groundY = H * 0.66;
+            const dogX = W * 0.34;
+
+            const themePhase = (stage - 1) % 4;
+            const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+            if (themePhase === 0) {
+                sky.addColorStop(0, "#8e9aaf");
+                sky.addColorStop(0.5, "#cbc0d3");
+                sky.addColorStop(1, "#feeafa");
+            } else if (themePhase === 1) {
+                sky.addColorStop(0, "#4ea8de");
+                sky.addColorStop(0.6, "#90e0ef");
+                sky.addColorStop(1, "#caf0f8");
+            } else if (themePhase === 2) {
+                sky.addColorStop(0, "#3d405b");
+                sky.addColorStop(0.5, "#e07a5f");
+                sky.addColorStop(1, "#f2cc8f");
+            } else {
+                sky.addColorStop(0, "#0b132b");
+                sky.addColorStop(0.55, "#1c2541");
+                sky.addColorStop(1, "#3a506b");
+            }
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, H);
+
+            const sun = ctx.createRadialGradient(W * 0.74, H * 0.32, 10, W * 0.74, H * 0.32, 115);
+            sun.addColorStop(0, "#fffdf5");
+            sun.addColorStop(0.35, "rgba(255, 232, 163, 0.7)");
+            sun.addColorStop(1, "rgba(255, 232, 163, 0)");
+            ctx.fillStyle = sun;
+            ctx.beginPath();
+            ctx.arc(W * 0.74, H * 0.32, 115, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = themePhase === 3 ? "#222f4d" : "#b8b8d1";
+            ctx.beginPath();
+            ctx.moveTo(0, groundY - 40);
+            ctx.quadraticCurveTo(W * 0.35, groundY - 115, W * 0.7, groundY - 50);
+            ctx.quadraticCurveTo(W * 0.88, groundY - 85, W, groundY - 45);
+            ctx.lineTo(W, H);
+            ctx.lineTo(0, H);
+            ctx.fill();
+
+            if (gameState === "playing") {
+                walkScroll += gameSpeed;
+
+                const newStage = Math.floor(score / 10) + 1;
+                if (newStage > stage) {
+                    stage = newStage;
+                    const sEl = document.getElementById("stageNum");
+                    if (sEl) sEl.innerText = stage;
+                    stageBannerTimer = 95;
+                }
+                gameSpeed = Math.min(11.5, 4.6 + (stage - 1) * 0.55 + score * 0.015);
+            }
+
+            for (let i = 0; i < 7; i++) {
+                const tx = W - (((walkScroll * 0.4 + i * 200) % (W + 220)) - 110);
+                const ty = groundY - 25;
+                ctx.strokeStyle = themePhase === 3 ? "#4a5878" : "#7f7991";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(tx, ty);
+                ctx.lineTo(tx, ty - 105);
+                ctx.moveTo(tx, ty - 68);
+                ctx.lineTo(tx - 24, ty - 102);
+                ctx.moveTo(tx, ty - 52);
+                ctx.lineTo(tx + 25, ty - 92);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = themePhase === 3 ? "#cfdcf2" : "#e8effd";
+            ctx.fillRect(0, groundY - 32, W, H - groundY + 32);
+
+            ctx.strokeStyle = "rgba(130, 150, 195, 0.45)";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, groundY + 8);
+            ctx.lineTo(W, groundY + 8);
+            ctx.stroke();
+
+            if (gameState === "playing") {
+                dogJumpY += dogJumpVel;
+                if (dogJumpY < 0) {
+                    dogJumpVel += 0.62;
+                } else {
+                    dogJumpY = 0;
+                    dogJumpVel = 0;
+                    jumpCount = 0;
+                }
+
+                nextObstacleTimer--;
+                if (nextObstacleTimer <= 0) {
+                    spawnObstacle();
+                    const minGap = Math.max(48, 95 - stage * 4);
+                    nextObstacleTimer = minGap + Math.floor(Math.random() * 45);
                 }
             }
 
-            if (clientY < H * 0.73) {
-                launchFirework(clientX, Math.max(H * 0.12, clientY));
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                const ob = obstacles[i];
+                if (gameState === "playing") {
+                    ob.x -= gameSpeed;
+                }
+
+                drawObstacle(ob, groundY);
+
+                if (!ob.passed && ob.x < dogX - 24) {
+                    ob.passed = true;
+                    score++;
+                    const scEl = document.getElementById("scoreNum");
+                    if (scEl) scEl.innerText = score;
+                }
+
+                const dogBottom = groundY + dogJumpY;
+                const hitX = Math.abs(ob.x - dogX) < (ob.w * 0.42 + 16);
+                const hitY = dogBottom > (groundY - ob.h + 7);
+
+                if (gameState === "playing" && hitX && hitY) {
+                    gameState = "gameover";
+                    spawnSnowPuff(dogX, groundY, 26);
+                }
+
+                if (ob.x < -80) {
+                    obstacles.splice(i, 1);
+                }
+            }
+
+            const shadowScale = Math.max(0.45, 1 + dogJumpY / 160);
+            ctx.fillStyle = "rgba(110, 130, 180, 0.42)";
+            ctx.beginPath();
+            ctx.ellipse(dogX, groundY + 5, 24 * shadowScale, 6 * shadowScale, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const currentDogY = groundY + dogJumpY - (gameState === "playing" && dogJumpY === 0 ? Math.abs(Math.sin(t * 0.02)) * 3.5 : 0);
+
+            ctx.save();
+            ctx.translate(dogX, currentDogY);
+
+            if (gameState === "gameover") {
+                ctx.translate(0, 6);
+                ctx.rotate(0.45);
+
+                ctx.fillStyle = "#d4a373";
+                ctx.beginPath();
+                ctx.roundRect(-16, -12, 32, 15, 7);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffd166";
+                ctx.beginPath();
+                ctx.roundRect(-10, -12, 18, 15, 4);
+                ctx.fill();
+
+                ctx.fillStyle = "#faedcd";
+                ctx.beginPath();
+                ctx.arc(17, -10, 9, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = "#1d1e2c";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(18, -14); ctx.lineTo(22, -10);
+                ctx.moveTo(22, -14); ctx.lineTo(18, -10);
+                ctx.stroke();
+
+                ctx.restore();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.ellipse(dogX + 6, groundY + 6, 28, 11, 0, Math.PI, 0);
+                ctx.fill();
             } else {
-                addPopSparkle(clientX, clientY);
+                if (dogJumpY < 0) ctx.rotate(-0.22);
+
+                ctx.strokeStyle = "#d4a373";
+                ctx.lineWidth = 4.5;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(-17, -11);
+                ctx.lineTo(-27, -19 + Math.sin(t * 0.035) * 5);
+                ctx.stroke();
+
+                ctx.fillStyle = "#d4a373";
+                ctx.beginPath();
+                ctx.roundRect(-18, -16, 36, 17, 8);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffd166";
+                ctx.beginPath();
+                ctx.roundRect(-11, -16, 20, 17, 5);
+                ctx.fill();
+
+                const legSwing = dogJumpY < 0 ? 0.5 : Math.sin(t * 0.022) * 0.65;
+                for (const lx of [-11, 11]) {
+                    ctx.save();
+                    ctx.translate(lx, -1);
+                    ctx.rotate(lx < 0 ? legSwing : -legSwing);
+                    ctx.fillStyle = "#bc8a5f";
+                    ctx.beginPath();
+                    ctx.roundRect(-3.5, 0, 7, 13, 3.5);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = "#faedcd";
+                ctx.beginPath();
+                ctx.arc(19, -18, 10, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#bc8a5f";
+                ctx.beginPath();
+                ctx.ellipse(14, -17, 4.5, 7.5, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#1d1e2c";
+                ctx.beginPath();
+                ctx.arc(21, -20, 1.8, 0, Math.PI * 2);
+                ctx.arc(28, -18, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#e63946";
+                ctx.beginPath();
+                ctx.roundRect(10, -14, 6, 10, 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            for (let i = snowSplash.length - 1; i >= 0; i--) {
+                const p = snowSplash[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.18;
+                p.life -= 0.028;
+                if (p.life <= 0) { snowSplash.splice(i, 1); continue; }
+                ctx.save();
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (const f of snow) {
+                f.sway += 0.015;
+                f.x -= (gameState === "playing" ? gameSpeed * 0.25 : 0.3) + Math.sin(f.sway) * 0.4;
+                f.y += f.vy;
+                if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+                if (f.x < -5) f.x = W + 5;
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            if (stageBannerTimer > 0 && gameState === "playing") {
+                stageBannerTimer--;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, stageBannerTimer / 25);
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#121a36";
+                ctx.font = "bold 24px sans-serif";
+                ctx.fillText(`قۆناغی ${stage}`, W * 0.5, H * 0.24);
+                ctx.restore();
+            }
+
+            if (gameState === "gameover") {
+                const boxW = Math.min(340, W * 0.86);
+                const boxH = 148;
+                const bx = (W - boxW) * 0.5;
+                const by = H * 0.24;
+
+                ctx.save();
+                ctx.fillStyle = "rgba(18, 26, 54, 0.88)";
+                ctx.strokeStyle = "#ffd166";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(bx, by, boxW, boxH, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#ff6b6b";
+                ctx.font = "bold 21px sans-serif";
+                ctx.fillText("سەگەکە کەوتە ناو بەفرەکە!", W * 0.5, by + 42);
+
+                ctx.fillStyle = "#fff8eb";
+                ctx.font = "bold 15px sans-serif";
+                ctx.fillText(`قۆناغی ${stage}  •  خاڵ: ${score}`, W * 0.5, by + 76);
+
+                ctx.fillStyle = "#ffd166";
+                ctx.font = "bold 15px sans-serif";
+                ctx.fillText("↻ دووبارەبوونەوە", W * 0.5, by + 116);
+                ctx.restore();
             }
         }
 
+        /* ==================== لوپی سەرەکی هەردوو یارییەکە ==================== */
+        function animate(t) {
+            if (!isRoverOpen) return;
+
+            if (activeRoverGame === 1) {
+                renderWinterGame(t);
+            } else {
+                renderDogGame(t);
+            }
+
+            roverAnimId = requestAnimationFrame(animate);
+        }
+
         window.addEventListener("resize", () => {
-            if (isRoverOpen) init();
+            if (!isRoverOpen) return;
+            if (activeRoverGame === 1) initWinterScene();
+            else resizeCanvas();
         });
 
         canvas.addEventListener("pointerdown", (e) => {
-            handleInteraction(e.clientX, e.clientY);
+            e.preventDefault();
+            if (activeRoverGame === 1) {
+                for (const p of people) {
+                    if (p.hiddenTimer > 0) continue;
+                    const dx = e.clientX - p.x;
+                    const dy = e.clientY - (p.y - 2);
+                    if (Math.hypot(dx, dy) < 22) {
+                        p.hiddenTimer = 75;
+                        addPopSparkle(p.x, p.y - 4);
+                        return;
+                    }
+                }
+                if (e.clientY < H * 0.73) {
+                    launchFirework(e.clientX, Math.max(H * 0.12, e.clientY));
+                } else {
+                    addPopSparkle(e.clientX, e.clientY);
+                }
+            } else {
+                triggerDogJump();
+            }
         });
 
-        /* کۆنترۆڵکردنی کیبۆرد بە جیا بۆ حاسیبە و بۆ بەشی rover */
+        /* کۆنترۆڵکردنی کیبۆرد بە جیا بۆ حاسیبە و بۆ هەردوو یارییەکە */
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
                 return;
             }
 
             if (isRoverOpen) {
-                if (e.key === "r" || e.key === "R") {
-                    triggerNewYearCelebration();
-                } else if (e.key === "Escape") {
+                if (e.key === "Escape") {
                     closeRoverScene();
+                    return;
+                }
+                if (activeRoverGame === 1) {
+                    if (e.key === "r" || e.key === "R") {
+                        triggerNewYearCelebration();
+                    }
+                } else {
+                    if (e.code === "Space" || e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === "Enter") {
+                        e.preventDefault();
+                        triggerDogJump();
+                    }
                 }
                 return;
             }
