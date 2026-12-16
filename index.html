@@ -926,6 +926,379 @@
                 visibility: hidden !important;
             }
         }
+
+        /* پەپوولەی 8K: لە دۆخی ڕەشدا زەردە، لە دۆخی سپیدا شینە */
+        :root,
+        [data-theme="dark"] {
+            --bf-c1: #fffbe6;
+            --bf-c2: #ffea47;
+            --bf-c3: #ffc300;
+            --bf-c4: #e07a00;
+            --bf-rim1: #fff7ae;
+            --bf-rim2: #b45309;
+            --bf-vein: rgba(161, 78, 0, 0.34);
+            --bf-body1: #fff3b0;
+            --bf-body2: #eab308;
+            --bf-body3: #92400e;
+            --bf-ant: #b45309;
+            --bf-ant-tip: #fde047;
+        }
+
+        [data-theme="light"] {
+            --bf-c1: #e0f2fe;
+            --bf-c2: #38bdf8;
+            --bf-c3: #0284c7;
+            --bf-c4: #075985;
+            --bf-rim1: #bae6fd;
+            --bf-rim2: #0369a1;
+            --bf-vein: rgba(7, 89, 133, 0.36);
+            --bf-body1: #bae6fd;
+            --bf-body2: #0284c7;
+            --bf-body3: #0c4a6e;
+            --bf-ant: #0369a1;
+            --bf-ant-tip: #38bdf8;
+        }
+
+        #butterfly-trail-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 24;
+        }
+
+        #butterfly-stage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 86px;
+            height: 86px;
+            pointer-events: none;
+            z-index: 25;
+            perspective: 600px;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .butterfly-aura {
+            position: absolute;
+            inset: -26px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 225, 65, 0.62) 0%, rgba(255, 185, 15, 0.25) 42%, rgba(255, 180, 0, 0) 72%);
+            filter: blur(8px);
+            pointer-events: none;
+            transition: background 0.35s ease;
+        }
+
+        body[data-theme="light"] .butterfly-aura {
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, rgba(2, 132, 199, 0.22) 45%, rgba(2, 132, 199, 0) 72%);
+        }
+
+        .butterfly-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bf-wing-wrap {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transform-origin: 50% 50%;
+            will-change: transform;
+        }
+
+        .bf-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.85));
+            transition: filter 0.35s ease;
+        }
+
+        body[data-theme="light"] .bf-svg {
+            filter: drop-shadow(0 2px 8px rgba(3, 105, 161, 0.45)) drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
+        }
+
+        /* ==================== وەسڵی نرخی دۆلار و پەنجەرەی دەستکاری دیزاینی وەسڵ ==================== */
+        #dollar-print-receipt {
+            display: none;
+        }
+
+        .receipt-paper {
+            background: #ffffff;
+            color: #000000;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            margin: 0 auto;
+            box-sizing: border-box;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .receipt-paper.style-boxed {
+            border: 2px solid #000000;
+            border-radius: 6px;
+        }
+
+        .receipt-header-title {
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: lowercase;
+            margin-bottom: 4px;
+            color: #000000;
+        }
+
+        .receipt-date {
+            font-size: 11px;
+            color: #333333;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .receipt-divider {
+            border: none;
+            margin: 8px 0;
+        }
+
+        .receipt-divider.dashed { border-top: 1.5px dashed #000000; }
+        .receipt-divider.solid  { border-top: 1.5px solid #000000; }
+        .receipt-divider.double { border-top: 3px double #000000; }
+
+        .receipt-rates-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 10px 0;
+        }
+
+        .receipt-rate-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            padding: 3px 4px;
+            border-bottom: 1px dotted #cccccc;
+        }
+
+        .receipt-rate-row:last-child {
+            border-bottom: none;
+        }
+
+        .receipt-rate-usd {
+            direction: ltr;
+            font-weight: 900;
+        }
+
+        .receipt-rate-iqd {
+            direction: ltr;
+            font-weight: 800;
+        }
+
+        .receipt-footer-main {
+            font-weight: 800;
+            margin-top: 8px;
+            color: #000000;
+        }
+
+        .receipt-footer-sub {
+            font-size: 10px;
+            font-weight: 700;
+            color: #444444;
+            margin-top: 3px;
+            letter-spacing: 0.5px;
+            direction: ltr;
+        }
+
+        /* پەنجەرەی دەستکاریکردنی دیزاینی وەسڵ (rrrover یان 2 جار 99+99) */
+        #receipt-editor-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(7px);
+            z-index: 60;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        #receipt-editor-overlay.active {
+            display: flex;
+        }
+
+        .receipt-editor-box {
+            width: 780px;
+            max-width: 96vw;
+        }
+
+        .receipt-editor-card {
+            position: relative;
+            z-index: 1;
+            background: var(--container-bg);
+            color: var(--main-text);
+            padding: 20px;
+            border-radius: 28px;
+            direction: rtl;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .receipt-editor-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        @media (max-width: 700px) {
+            .receipt-editor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .editor-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--display-bg);
+            border: 1px solid var(--display-border);
+            padding: 14px;
+            border-radius: 18px;
+        }
+
+        .editor-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .editor-field label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--sub-text);
+        }
+
+        .editor-field input[type="text"],
+        .editor-field select {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--container-border);
+            background: #ffffff;
+            color: #111827;
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .editor-field input[type="range"] {
+            width: 100%;
+            accent-color: #0f766e;
+        }
+
+        .editor-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .editor-preview-wrap {
+            background: #e2e8f0;
+            padding: 16px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .editor-preview-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        #receiptLivePreview {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+            border-radius: 4px;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .editor-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .editor-btn-save {
+            background: #0f766e;
+            color: #ffffff;
+        }
+
+        .editor-btn-print {
+            background: #d97706;
+            color: #ffffff;
+        }
+
+        .editor-btn-reset {
+            background: var(--btn-bg);
+            color: var(--main-text);
+        }
+
+        .print-dollar-hint-btn {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* لە کاتی Ctrl+P ئەگەر پەنجەرەی نرخی دۆلار کراوە بێت، وەسڵەکە پرینت دەبێت */
+        @media print {
+            body.print-dollar-receipt {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            body.print-dollar-receipt #butterfly-stage,
+            body.print-dollar-receipt #butterfly-trail-canvas,
+            body.print-dollar-receipt #receipt-editor-overlay {
+                display: none !important;
+            }
+            body.print-dollar-receipt #dollar-print-receipt {
+                display: block !important;
+                visibility: visible !important;
+                width: 100% !important;
+            }
+            body:not(.print-dollar-receipt) #butterfly-stage,
+            body:not(.print-dollar-receipt) #butterfly-trail-canvas,
+            body:not(.print-dollar-receipt) #receipt-editor-overlay,
+            body:not(.print-dollar-receipt) #dollar-print-receipt {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body data-theme="dark">
@@ -959,7 +1332,7 @@
                 <div class="rate-section">
                     <div class="rate-section-header">
                         <span>نرخی وەرگرتن بەپێی پۆلی دۆلار:</span>
-                        <span id="lockStatusBadge" style="font-size: 11px; color: var(--sub-text);">🔒 قوفڵکراو</span>
+                        <div style="display:flex;align-items:center;gap:8px;"><button type="button" class="print-dollar-hint-btn" onclick="prepareDollarReceiptForPrint(); window.print();">🖨️ پرینت (Ctrl+P)</button><span id="lockStatusBadge" style="font-size: 11px; color: var(--sub-text);">🔒 قوفڵکراو</span></div>
                     </div>
 
                     <div class="denom-list">
@@ -1015,6 +1388,183 @@
         </div>
     </div>
 
+    <canvas id="butterfly-trail-canvas"></canvas>
+    <div id="butterfly-stage" aria-hidden="true">
+        <div class="butterfly-aura"></div>
+        <div class="butterfly-3d" id="butterfly3d">
+            <div class="bf-wing-wrap" id="bfWingLeft">
+                <svg class="bf-svg" viewBox="0 0 200 200">
+                    <defs>
+                        <radialGradient id="bfWingGradL" cx="72%" cy="48%" r="75%">
+                            <stop offset="0%" style="stop-color: var(--bf-c1)"/>
+                            <stop offset="28%" style="stop-color: var(--bf-c2)"/>
+                            <stop offset="68%" style="stop-color: var(--bf-c3)"/>
+                            <stop offset="100%" style="stop-color: var(--bf-c4)"/>
+                        </radialGradient>
+                        <linearGradient id="bfRimGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color: var(--bf-rim1)"/>
+                            <stop offset="100%" style="stop-color: var(--bf-rim2)"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M97,94 C88,72 62,38 28,28 C14,24 10,36 16,52 C23,72 34,88 52,98 C68,106 84,104 97,99 Z"
+                          fill="url(#bfWingGradL)" stroke="url(#bfRimGradL)" stroke-width="1.4"/>
+                    <path d="M97,100 C78,102 52,108 42,126 C36,137 42,150 51,152 C48,162 42,174 37,183 C46,177 56,164 62,154 C70,157 81,152 88,140 C94,129 97,114 97,100 Z"
+                          fill="url(#bfWingGradL)" stroke="url(#bfRimGradL)" stroke-width="1.4"/>
+                    <g style="stroke: var(--bf-vein);" stroke-width="0.9" fill="none" stroke-linecap="round">
+                        <path d="M95,95 C75,78 48,54 22,38"/>
+                        <path d="M95,96 C72,84 48,70 23,58"/>
+                        <path d="M95,98 C72,94 52,88 35,82"/>
+                        <path d="M94,103 C74,112 58,124 47,138"/>
+                        <path d="M95,105 C82,120 71,134 62,148"/>
+                        <path d="M96,106 C90,122 84,135 76,146"/>
+                    </g>
+                    <ellipse cx="48" cy="58" rx="9" ry="4" transform="rotate(-32 48 58)" fill="rgba(255,255,255,0.42)"/>
+                    <circle cx="58" cy="134" r="3.2" fill="rgba(255,255,255,0.38)"/>
+                </svg>
+            </div>
+
+            <div class="bf-wing-wrap" id="bfWingRight">
+                <svg class="bf-svg" viewBox="0 0 200 200">
+                    <defs>
+                        <radialGradient id="bfWingGradR" cx="28%" cy="48%" r="75%">
+                            <stop offset="0%" style="stop-color: var(--bf-c1)"/>
+                            <stop offset="28%" style="stop-color: var(--bf-c2)"/>
+                            <stop offset="68%" style="stop-color: var(--bf-c3)"/>
+                            <stop offset="100%" style="stop-color: var(--bf-c4)"/>
+                        </radialGradient>
+                        <linearGradient id="bfRimGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color: var(--bf-rim1)"/>
+                            <stop offset="100%" style="stop-color: var(--bf-rim2)"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M103,94 C112,72 138,38 172,28 C186,24 190,36 184,52 C177,72 166,88 148,98 C132,106 116,104 103,99 Z"
+                          fill="url(#bfWingGradR)" stroke="url(#bfRimGradR)" stroke-width="1.4"/>
+                    <path d="M103,100 C122,102 148,108 158,126 C164,137 158,150 149,152 C152,162 158,174 163,183 C154,177 144,164 138,154 C130,157 119,152 112,140 C106,129 103,114 103,100 Z"
+                          fill="url(#bfWingGradR)" stroke="url(#bfRimGradR)" stroke-width="1.4"/>
+                    <g style="stroke: var(--bf-vein);" stroke-width="0.9" fill="none" stroke-linecap="round">
+                        <path d="M105,95 C125,78 152,54 178,38"/>
+                        <path d="M105,96 C128,84 152,70 177,58"/>
+                        <path d="M105,98 C128,94 148,88 165,82"/>
+                        <path d="M106,103 C126,112 142,124 153,138"/>
+                        <path d="M105,105 C118,120 129,134 138,148"/>
+                        <path d="M104,106 C110,122 116,135 124,146"/>
+                    </g>
+                    <ellipse cx="152" cy="58" rx="9" ry="4" transform="rotate(32 152 58)" fill="rgba(255,255,255,0.42)"/>
+                    <circle cx="142" cy="134" r="3.2" fill="rgba(255,255,255,0.38)"/>
+                </svg>
+            </div>
+
+            <div class="bf-wing-wrap" style="transform: translateZ(2px);">
+                <svg class="bf-svg" viewBox="0 0 200 200">
+                    <defs>
+                        <linearGradient id="bfBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color: var(--bf-body1)"/>
+                            <stop offset="40%" style="stop-color: var(--bf-body2)"/>
+                            <stop offset="100%" style="stop-color: var(--bf-body3)"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M98,74 C93,60 85,50 78,46" fill="none" style="stroke: var(--bf-ant);" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="77" cy="45" r="2.1" style="fill: var(--bf-ant-tip); stroke: var(--bf-body3);" stroke-width="0.8"/>
+                    <path d="M102,74 C107,60 115,50 122,46" fill="none" style="stroke: var(--bf-ant);" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="123" cy="45" r="2.1" style="fill: var(--bf-ant-tip); stroke: var(--bf-body3);" stroke-width="0.8"/>
+                    <circle cx="100" cy="77" r="4.8" fill="url(#bfBodyGrad)" style="stroke: var(--bf-body3);" stroke-width="0.9"/>
+                    <ellipse cx="100" cy="95" rx="4.5" ry="13" fill="url(#bfBodyGrad)" style="stroke: var(--bf-body3);" stroke-width="0.9"/>
+                    <ellipse cx="100" cy="119" rx="3.3" ry="15" fill="url(#bfBodyGrad)" style="stroke: var(--bf-body3);" stroke-width="0.9"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <!-- وەسڵی پرینتکردنی نرخی دۆلار -->
+    <div id="dollar-print-receipt"></div>
+
+    <!-- پەنجەرەی دەستکاریکردنی دیزاینی وەسڵ (rrrover یان 2 جار 99+99) -->
+    <div id="receipt-editor-overlay" onclick="if(event.target.id==='receipt-editor-overlay') closeReceiptEditor()">
+        <div class="lexus-led-wrapper receipt-editor-box">
+            <div class="receipt-editor-card">
+                <div class="dollar-card-header">
+                    <div class="dollar-card-title">
+                        <span>🧾</span>
+                        <span>دەستکاریکردنی دیزاینی وەسڵی دۆلار</span>
+                    </div>
+                    <button type="button" class="close-dollar-btn" onclick="closeReceiptEditor()">✕</button>
+                </div>
+
+                <div class="receipt-editor-grid">
+                    <div class="editor-controls">
+                        <div class="editor-field">
+                            <label>نووسینی سەرەوەی وەسڵ (ناوەڕاست):</label>
+                            <input type="text" id="edHeaderTitle" value="ērest grocery" oninput="updateReceiptPreviewFromEditor()">
+                        </div>
+
+                        <div class="editor-field">
+                            <label>نووسینی خوارەوە:</label>
+                            <input type="text" id="edFooterMain" value="نرخی دۆلارەکان" oninput="updateReceiptPreviewFromEditor()">
+                        </div>
+
+                        <div class="editor-field">
+                            <label>ناوی خوارەوە بە بچووکی:</label>
+                            <input type="text" id="edFooterSub" value="by rover" oninput="updateReceiptPreviewFromEditor()">
+                        </div>
+
+                        <div class="editor-row-2">
+                            <div class="editor-field">
+                                <label>قەبارەی سەردێڕ: <span id="edHeaderSizeVal">24px</span></label>
+                                <input type="range" id="edHeaderSize" min="16" max="34" value="24" oninput="updateReceiptPreviewFromEditor()">
+                            </div>
+                            <div class="editor-field">
+                                <label>قەبارەی نرخەکان: <span id="edRatesSizeVal">16px</span></label>
+                                <input type="range" id="edRatesSize" min="12" max="24" value="16" oninput="updateReceiptPreviewFromEditor()">
+                            </div>
+                        </div>
+
+                        <div class="editor-row-2">
+                            <div class="editor-field">
+                                <label>قەبارەی خوارەوە: <span id="edFooterSizeVal">13px</span></label>
+                                <input type="range" id="edFooterSize" min="10" max="20" value="13" oninput="updateReceiptPreviewFromEditor()">
+                            </div>
+                            <div class="editor-field">
+                                <label>پانی وەسڵ:</label>
+                                <select id="edPaperWidth" onchange="updateReceiptPreviewFromEditor()">
+                                    <option value="76mm">80mm (76mm)</option>
+                                    <option value="54mm">58mm (54mm)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="editor-row-2">
+                            <div class="editor-field">
+                                <label>شێوازی هێڵ و چوارچێوە:</label>
+                                <select id="edBorderStyle" onchange="updateReceiptPreviewFromEditor()">
+                                    <option value="dashed">هێڵی پچڕپچڕ (---)</option>
+                                    <option value="solid">هێڵی تەواو (───)</option>
+                                    <option value="double">هێڵی جووت (═══)</option>
+                                    <option value="boxed">چوارچێوەدار</option>
+                                </select>
+                            </div>
+                            <div class="editor-field">
+                                <label>بەروار و کات:</label>
+                                <select id="edShowDate" onchange="updateReceiptPreviewFromEditor()">
+                                    <option value="1">پیشاندان</option>
+                                    <option value="0">شاردنەوە</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="editor-preview-wrap">
+                        <div class="editor-preview-label">پێشبینینی ڕاستەوخۆی وەسڵ:</div>
+                        <div id="receiptLivePreview"></div>
+                    </div>
+                </div>
+
+                <div class="editor-actions">
+                    <button type="button" class="editor-btn editor-btn-save" onclick="saveReceiptDesign()">✓ پاشەکەوتکردن</button>
+                    <button type="button" class="editor-btn editor-btn-print" onclick="printDollarReceiptNow()">🖨️ پرینتکردنی وەسڵ</button>
+                    <button type="button" class="editor-btn editor-btn-reset" onclick="resetReceiptDesign()">↺ بنەڕەت</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- بەشی یەکەم: حاسیبە -->
     <div id="calculator-view">
         <div class="top-banner-led">
@@ -2865,6 +3415,8 @@
                 return;
             }
 
+            if (isReceiptEditorOpen) return;
+
             // ئەگەر پەنجەرەی نرخی دۆلار کراوە بێت
             if (isDollarModalOpen) {
                 if (e.key === "Escape") {
@@ -2940,6 +3492,446 @@
                 handleAction('clear');
             }
         });
+
+        /* ==================== پەپوولەی 8K (4s وەستان لەسەر ērest، 40s گەڕان بە هەموو شاشەدا بە دەرەوەی حاسیبە) ==================== */
+        (function initErestButterflyAroundCalc() {
+            const stage = document.getElementById('butterfly-stage');
+            const wingL = document.getElementById('bfWingLeft');
+            const wingR = document.getElementById('bfWingRight');
+            const trailCanvas = document.getElementById('butterfly-trail-canvas');
+            if (!stage || !wingL || !wingR || !trailCanvas) return;
+
+            const tCtx = trailCanvas.getContext('2d');
+            let bW = window.innerWidth;
+            let bH = window.innerHeight;
+            let bDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            function resizeTrail() {
+                bDpr = Math.min(window.devicePixelRatio || 1, 2);
+                bW = window.innerWidth;
+                bH = window.innerHeight;
+                trailCanvas.width = bW * bDpr;
+                trailCanvas.height = bH * bDpr;
+                tCtx.setTransform(bDpr, 0, 0, bDpr, 0, 0);
+            }
+            resizeTrail();
+            window.addEventListener('resize', resizeTrail);
+
+            const PERCH_DURATION = 4000;   // 4 چرکە وەستان لەسەر نووسینی ērest
+            const FLIGHT_DURATION = 40000; // 40 چرکە فڕین بە هەموو شاشەکەدا بێ چوونە سەر حاسیبە
+
+            let state = 'perched';
+            let stateStart = performance.now();
+            let lastTime = stateStart;
+            let flapPhase = 0;
+
+            const particles = [];
+
+            function getPerchPos() {
+                const banner = document.querySelector('.top-banner-led');
+                if (!banner) return { x: bW * 0.5, y: 44 };
+                const r = banner.getBoundingClientRect();
+                return {
+                    x: r.left + r.width * 0.5,
+                    y: r.top - 12
+                };
+            }
+
+            function lerp(a, b, t) {
+                return a + (b - a) * t;
+            }
+
+            function easeInOut(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            let curX = getPerchPos().x;
+            let curY = getPerchPos().y;
+            let curAngle = 0;
+
+            function getOrbitAroundCalcPose(p, perch) {
+                const pad = 40;
+                const cx = bW * 0.5;
+                const cy = bH * 0.5;
+                const rx = Math.max(80, (bW * 0.5) - pad);
+                const ry = Math.max(80, (bH * 0.5) - pad);
+
+                // 3 خولی گەورە بە دەوری تەواوی شاشەکەدا لە ماوەی 40 چرکەدا
+                const theta = -Math.PI * 0.5 + p * Math.PI * 2 * 3;
+                const cosT = Math.cos(theta);
+                const sinT = Math.sin(theta);
+                const powCos = Math.sign(cosT) * Math.pow(Math.abs(cosT), 0.55);
+                const powSin = Math.sign(sinT) * Math.pow(Math.abs(sinT), 0.55);
+
+                let x = cx + rx * powCos;
+                let y = cy + ry * powSin;
+
+                // دوورکەوتنەوە لە حاسیبەی سەرەکی (#calculator-view .lexus-led-wrapper)
+                const calc = document.querySelector('#calculator-view .lexus-led-wrapper');
+                if (calc) {
+                    const cr = calc.getBoundingClientRect();
+                    if (cr.width > 0 && cr.height > 0) {
+                        const margin = 34;
+                        const bL = cr.left - margin;
+                        const bR = cr.right + margin;
+                        const bT = cr.top - margin;
+                        const bB = cr.bottom + margin;
+
+                        if (x > bL && x < bR && y > bT && y < bB) {
+                            const candidates = [];
+                            if (bL >= pad) candidates.push([Math.abs(x - bL), bL, y]);
+                            if (bR <= bW - pad) candidates.push([Math.abs(bR - x), bR, y]);
+                            if (bT >= pad) candidates.push([Math.abs(y - bT), x, bT]);
+                            if (bB <= bH - pad) candidates.push([Math.abs(bB - y), x, bB]);
+                            if (candidates.length > 0) {
+                                candidates.sort((a, b) => a[0] - b[0]);
+                                x = candidates[0][1];
+                                y = candidates[0][2];
+                            }
+                        }
+                    }
+                }
+
+                // لە سەرەتا و کۆتاییدا بە نەرمی لە شوێنی خۆی (سەرەوەی ērest) دەردەچێت و دەگەڕێتەوە
+                let blend = 1;
+                if (p < 0.05) blend = easeInOut(p / 0.05);
+                else if (p > 0.93) blend = easeInOut((1 - p) / 0.07);
+
+                x = lerp(perch.x, x, blend);
+                y = lerp(perch.y, y, blend);
+
+                // سووڕانەوەی 180 پلە سەرەخوارەوە لە بەشی خوارەوەی گەشتەکەدا
+                const doFlip180 = (sinT > 0.35) && p > 0.06 && p < 0.92;
+                const landing = p > 0.93;
+
+                return { x, y, doFlip180, landing };
+            }
+
+            function spawnSparkle(x, y) {
+                if (particles.length > 55) return;
+                particles.push({
+                    x: x + (Math.random() - 0.5) * 14,
+                    y: y + (Math.random() - 0.5) * 14,
+                    vx: (Math.random() - 0.5) * 0.8,
+                    vy: 0.2 + Math.random() * 0.5,
+                    r: 1.3 + Math.random() * 2.1,
+                    life: 1
+                });
+            }
+
+            function animate(now) {
+                const dt = Math.min(50, now - lastTime);
+                lastTime = now;
+
+                tCtx.clearRect(0, 0, bW, bH);
+
+                if (typeof isRoverOpen !== 'undefined' && isRoverOpen) {
+                    stage.style.display = 'none';
+                    requestAnimationFrame(animate);
+                    return;
+                } else {
+                    stage.style.display = 'block';
+                }
+
+                const isLight = document.body.getAttribute('data-theme') === 'light';
+                const perch = getPerchPos();
+                const elapsed = now - stateStart;
+
+                if (state === 'perched') {
+                    curX = lerp(curX, perch.x, 0.2);
+                    curY = lerp(curY, perch.y + Math.sin(now * 0.003) * 1.5, 0.2);
+                    curAngle = lerp(curAngle, Math.sin(now * 0.002) * 3, 0.15);
+
+                    flapPhase += dt * 0.004;
+                    const wingDeg = 18 + 28 * (0.5 + 0.5 * Math.sin(flapPhase));
+
+                    wingL.style.transform = `rotateY(${wingDeg}deg)`;
+                    wingR.style.transform = `rotateY(${-wingDeg}deg)`;
+                    stage.style.transform = `translate3d(${curX - 43}px, ${curY - 43}px, 0) rotate(${curAngle}deg)`;
+
+                    if (elapsed >= PERCH_DURATION) {
+                        state = 'flying';
+                        stateStart = now;
+                    }
+                } else {
+                    const p = Math.min(1, elapsed / FLIGHT_DURATION);
+                    const target = getOrbitAroundCalcPose(p, perch);
+
+                    const prevX = curX;
+                    const prevY = curY;
+                    curX = lerp(curX, target.x, 0.16);
+                    curY = lerp(curY, target.y, 0.16);
+
+                    const dx = curX - prevX;
+                    const dy = curY - prevY;
+                    let targetAngle = curAngle;
+
+                    if (target.landing) {
+                        targetAngle = 0;
+                    } else if (target.doFlip180) {
+                        targetAngle = 180 + Math.sin(now * 0.004) * 14;
+                    } else if (Math.hypot(dx, dy) > 0.15) {
+                        targetAngle = (Math.atan2(dy, dx) * 180 / Math.PI) + 90;
+                    }
+
+                    let diff = ((targetAngle - curAngle + 540) % 360) - 180;
+                    curAngle += diff * 0.12;
+
+                    flapPhase += dt * 0.032;
+                    const wingDeg = 5 + 62 * (0.5 + 0.5 * Math.sin(flapPhase));
+
+                    wingL.style.transform = `rotateY(${wingDeg}deg)`;
+                    wingR.style.transform = `rotateY(${-wingDeg}deg)`;
+                    stage.style.transform = `translate3d(${curX - 43}px, ${curY - 43}px, 0) rotate(${curAngle}deg)`;
+
+                    if (Math.random() < 0.6) {
+                        spawnSparkle(curX, curY);
+                    }
+
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const pt = particles[i];
+                        pt.x += pt.vx;
+                        pt.y += pt.vy;
+                        pt.life -= 0.022;
+                        if (pt.life <= 0) {
+                            particles.splice(i, 1);
+                            continue;
+                        }
+                        tCtx.save();
+                        tCtx.globalAlpha = pt.life * 0.85;
+                        tCtx.fillStyle = isLight ? '#0284c7' : '#ffd60a';
+                        tCtx.shadowColor = isLight ? '#38bdf8' : '#fbbf24';
+                        tCtx.shadowBlur = 7;
+                        tCtx.beginPath();
+                        tCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                        tCtx.fill();
+                        tCtx.restore();
+                    }
+
+                    if (elapsed >= FLIGHT_DURATION) {
+                        state = 'perched';
+                        stateStart = now;
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        })();
+
+        /* ==================== وەسڵی نرخی دۆلار (Ctrl+P) و دەستکاریکردنی دیزاین (rrrover / 2x 99+99) ==================== */
+        let isReceiptEditorOpen = false;
+        let receiptSecretBuffer = '';
+        let calcSequenceBuffer = '';
+
+        const defaultReceiptDesign = {
+            headerTitle: 'ērest grocery',
+            footerMain: 'نرخی دۆلارەکان',
+            footerSub: 'by rover',
+            headerSize: 24,
+            ratesSize: 16,
+            footerSize: 13,
+            paperWidth: '76mm',
+            borderStyle: 'dashed',
+            showDate: '1'
+        };
+
+        function getReceiptDesign() {
+            let design = { ...defaultReceiptDesign };
+            try {
+                const saved = localStorage.getItem('erest_dollar_receipt_design_v1');
+                if (saved) design = { ...design, ...JSON.parse(saved) };
+            } catch (e) {}
+            return design;
+        }
+
+        function buildReceiptHTML(design) {
+            const r100 = document.getElementById('rate100')?.value || '165,000';
+            const r50  = document.getElementById('rate50')?.value  || '77,500';
+            const r20  = document.getElementById('rate20')?.value  || '30,000';
+            const r10  = document.getElementById('rate10')?.value  || '15,000';
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB') + '  ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            const divClass = design.borderStyle === 'boxed' ? 'dashed' : design.borderStyle;
+            const boxClass = design.borderStyle === 'boxed' ? 'style-boxed' : '';
+
+            return `
+                <div class="receipt-paper ${boxClass}" style="width: ${design.paperWidth}; padding: 12px 10px;">
+                    <div class="receipt-header-title" style="font-size: ${design.headerSize}px;">${design.headerTitle}</div>
+                    ${design.showDate === '1' ? `<div class="receipt-date">${dateStr}</div>` : ''}
+                    <hr class="receipt-divider ${divClass}">
+                    <div class="receipt-rates-list" style="font-size: ${design.ratesSize}px;">
+                        <div class="receipt-rate-row">
+                            <span class="receipt-rate-usd">100$</span>
+                            <span class="receipt-rate-iqd">${r100} IQD</span>
+                        </div>
+                        <div class="receipt-rate-row">
+                            <span class="receipt-rate-usd">50$</span>
+                            <span class="receipt-rate-iqd">${r50} IQD</span>
+                        </div>
+                        <div class="receipt-rate-row">
+                            <span class="receipt-rate-usd">20$</span>
+                            <span class="receipt-rate-iqd">${r20} IQD</span>
+                        </div>
+                        <div class="receipt-rate-row">
+                            <span class="receipt-rate-usd">10$</span>
+                            <span class="receipt-rate-iqd">${r10} IQD</span>
+                        </div>
+                    </div>
+                    <hr class="receipt-divider ${divClass}">
+                    <div class="receipt-footer-main" style="font-size: ${design.footerSize}px;">${design.footerMain}</div>
+                    <div class="receipt-footer-sub">${design.footerSub}</div>
+                </div>
+            `;
+        }
+
+        function prepareDollarReceiptForPrint() {
+            const design = getReceiptDesign();
+            const container = document.getElementById('dollar-print-receipt');
+            if (container) {
+                container.innerHTML = buildReceiptHTML(design);
+            }
+            document.body.classList.add('print-dollar-receipt');
+        }
+
+        function printDollarReceiptNow() {
+            const design = readEditorValues();
+            try {
+                localStorage.setItem('erest_dollar_receipt_design_v1', JSON.stringify(design));
+            } catch (e) {}
+            prepareDollarReceiptForPrint();
+            window.print();
+        }
+
+        window.addEventListener('beforeprint', () => {
+            if (isDollarModalOpen || isReceiptEditorOpen) {
+                prepareDollarReceiptForPrint();
+            } else {
+                document.body.classList.remove('print-dollar-receipt');
+            }
+        });
+
+        window.addEventListener('afterprint', () => {
+            document.body.classList.remove('print-dollar-receipt');
+        });
+
+        function readEditorValues() {
+            return {
+                headerTitle: document.getElementById('edHeaderTitle').value || 'ērest grocery',
+                footerMain: document.getElementById('edFooterMain').value || 'نرخی دۆلارەکان',
+                footerSub: document.getElementById('edFooterSub').value || 'by rover',
+                headerSize: Number(document.getElementById('edHeaderSize').value) || 24,
+                ratesSize: Number(document.getElementById('edRatesSize').value) || 16,
+                footerSize: Number(document.getElementById('edFooterSize').value) || 13,
+                paperWidth: document.getElementById('edPaperWidth').value || '76mm',
+                borderStyle: document.getElementById('edBorderStyle').value || 'dashed',
+                showDate: document.getElementById('edShowDate').value || '1'
+            };
+        }
+
+        function updateReceiptPreviewFromEditor() {
+            const design = readEditorValues();
+            document.getElementById('edHeaderSizeVal').innerText = design.headerSize + 'px';
+            document.getElementById('edRatesSizeVal').innerText = design.ratesSize + 'px';
+            document.getElementById('edFooterSizeVal').innerText = design.footerSize + 'px';
+            document.getElementById('receiptLivePreview').innerHTML = buildReceiptHTML(design);
+        }
+
+        function openReceiptEditor() {
+            isReceiptEditorOpen = true;
+            receiptSecretBuffer = '';
+            calcSequenceBuffer = '';
+            const design = getReceiptDesign();
+            document.getElementById('edHeaderTitle').value = design.headerTitle;
+            document.getElementById('edFooterMain').value = design.footerMain;
+            document.getElementById('edFooterSub').value = design.footerSub;
+            document.getElementById('edHeaderSize').value = design.headerSize;
+            document.getElementById('edRatesSize').value = design.ratesSize;
+            document.getElementById('edFooterSize').value = design.footerSize;
+            document.getElementById('edPaperWidth').value = design.paperWidth;
+            document.getElementById('edBorderStyle').value = design.borderStyle;
+            document.getElementById('edShowDate').value = design.showDate;
+            updateReceiptPreviewFromEditor();
+            document.getElementById('receipt-editor-overlay').classList.add('active');
+        }
+
+        function closeReceiptEditor() {
+            isReceiptEditorOpen = false;
+            document.getElementById('receipt-editor-overlay').classList.remove('active');
+        }
+
+        function saveReceiptDesign() {
+            const design = readEditorValues();
+            try {
+                localStorage.setItem('erest_dollar_receipt_design_v1', JSON.stringify(design));
+            } catch (e) {}
+            closeReceiptEditor();
+        }
+
+        function resetReceiptDesign() {
+            try {
+                localStorage.setItem('erest_dollar_receipt_design_v1', JSON.stringify(defaultReceiptDesign));
+            } catch (e) {}
+            openReceiptEditor();
+        }
+
+        // بەستنەوەی کۆدی نهێنی rrrover و 2 جار 99+99 بە حاسیبە و کیبۆردەوە
+        const _origHandleNumber = handleNumber;
+        handleNumber = function(num) {
+            _origHandleNumber(num);
+            calcSequenceBuffer = (calcSequenceBuffer + num).slice(-30);
+            checkDouble99Trigger();
+        };
+
+        const _origHandleAction = handleAction;
+        handleAction = function(action) {
+            _origHandleAction(action);
+            if (action === 'add') calcSequenceBuffer += '+';
+            else if (action === 'calculate') calcSequenceBuffer += '=';
+            else if (action === 'clear') calcSequenceBuffer += 'C';
+            else calcSequenceBuffer += '_';
+            calcSequenceBuffer = calcSequenceBuffer.slice(-30);
+            checkDouble99Trigger();
+        };
+
+        function checkDouble99Trigger() {
+            const matches = calcSequenceBuffer.match(/99\+99/g);
+            if (matches && matches.length >= 2) {
+                calcSequenceBuffer = '';
+                openReceiptEditor();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+                if (isDollarModalOpen || isReceiptEditorOpen) {
+                    prepareDollarReceiptForPrint();
+                } else {
+                    document.body.classList.remove('print-dollar-receipt');
+                }
+                return;
+            }
+
+            if (isReceiptEditorOpen) {
+                if (e.key === 'Escape') {
+                    closeReceiptEditor();
+                }
+                return;
+            }
+
+            // ئەگەر لە ناو ئینپوتی دەستکاری نەبێت، پشکنینی وشەی rrrover بکە
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            const isEditableInput = (tag === 'input' && !e.target.readOnly);
+            if (!isEditableInput && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                receiptSecretBuffer = (receiptSecretBuffer + e.key.toLowerCase()).slice(-12);
+                if (receiptSecretBuffer.endsWith('rrrover')) {
+                    receiptSecretBuffer = '';
+                    openReceiptEditor();
+                }
+            }
+        }, true);
     </script>
 </body>
 </html>
