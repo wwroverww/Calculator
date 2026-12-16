@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ku">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -68,16 +68,23 @@
             overflow: hidden;
         }
 
-        /* دوگمەی بچووکی rover لە سەرەوەی لای چەپ */
-        .rover-badge-btn {
+        /* شریتی دوگمەکانی سەرەوەی لای چەپ: rover + نرخی دۆلار */
+        .top-left-controls {
             position: fixed;
             top: 14px;
             left: 16px;
             z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* دوگمەی بچووکی rover */
+        .rover-badge-btn {
             background: var(--container-bg);
             color: var(--main-text);
             border: 1px solid var(--container-border);
-            padding: 5px 12px;
+            padding: 6px 13px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 700;
@@ -109,6 +116,31 @@
             display: inline-block;
         }
 
+        /* دوگمەی گەورەی «نرخی دۆلار» تەنیشت rover */
+        .dollar-badge-btn {
+            background: var(--container-bg);
+            color: #0f766e;
+            border: 1.5px solid #14b8a6;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(20, 184, 166, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dollar-badge-btn:hover {
+            transform: translateY(-1px);
+            background: #f0fdfa;
+        }
+
+        .dollar-badge-btn:active {
+            transform: scale(0.95);
+        }
+
         #calculator-view {
             display: flex;
             flex-direction: column;
@@ -118,13 +150,13 @@
             width: 100%;
         }
 
-        /* چوارچێوە لاکێشەییەکەی سەرەوە کە تێیدا نوسراوە ērest */
+        /* چوارچێوە لاکێشەییەکەی سەرەوە کە تێیدا نوسراوە ērest (لیدی لێکززی ڕوون وەک ئەوانی تر) */
         .top-banner-led {
             position: relative;
             width: 520px;
             max-width: 92vw;
-            padding: 5px;
-            border-radius: 22px;
+            padding: 6px;
+            border-radius: 24px;
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -134,20 +166,20 @@
 
         body[data-theme="dark"] .top-banner-led {
             background: rgba(255, 196, 0, 0.14);
-            box-shadow: 0 0 28px rgba(255, 196, 0, 0.38), 0 12px 30px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 0 32px rgba(255, 196, 0, 0.42), 0 12px 30px rgba(0, 0, 0, 0.75);
         }
 
         body[data-theme="dark"] .top-banner-led::before {
             content: '';
             position: absolute;
-            width: 220%;
-            height: 450%;
+            width: 240%;
+            height: 750%;
             background: conic-gradient(
                 from 0deg,
                 transparent 0deg,
-                transparent 150deg,
-                rgba(255, 183, 0, 0.35) 195deg,
-                #ffaa00 240deg,
+                transparent 140deg,
+                rgba(255, 183, 0, 0.4) 190deg,
+                #ffaa00 235deg,
                 #ffd000 285deg,
                 #fff799 330deg,
                 #ffbb00 355deg,
@@ -158,36 +190,27 @@
         }
 
         body[data-theme="light"] .top-banner-led {
-            background: rgba(217, 4, 41, 0.12);
-            box-shadow: 0 0 26px rgba(220, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.10);
+            background: rgba(217, 4, 41, 0.14);
+            box-shadow: 0 0 30px rgba(220, 0, 0, 0.34), 0 12px 28px rgba(0, 0, 0, 0.12);
         }
 
         body[data-theme="light"] .top-banner-led::before {
             content: '';
             position: absolute;
-            width: 220%;
-            height: 450%;
+            width: 240%;
+            height: 750%;
             background: conic-gradient(
                 from 0deg,
                 transparent 0deg,
-                transparent 150deg,
-                rgba(220, 0, 0, 0.35) 195deg,
-                #b30000 240deg,
+                transparent 140deg,
+                rgba(220, 0, 0, 0.42) 190deg,
+                #b30000 235deg,
                 #ff001e 285deg,
-                #ff8594 330deg,
+                #ff6b7d 330deg,
                 #d90429 355deg,
                 transparent 360deg
             );
             animation: lexusFlow 2.6s linear infinite;
-            z-index: 0;
-        }
-
-        .top-banner-led::after {
-            content: '';
-            position: absolute;
-            inset: 5px;
-            background: var(--container-bg);
-            border-radius: 17px;
             z-index: 0;
         }
 
@@ -196,8 +219,8 @@
             z-index: 1;
             width: 100%;
             height: 68px;
-            background: var(--container-bg);
-            border-radius: 17px;
+            background: #ffffff;
+            border-radius: 18px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -460,6 +483,323 @@
             background: #ffb340;
         }
 
+        /* ==================== پەنجەرەی نرخی دۆلار (بە لیدی لێکززی + لید لە نێوان نرخەکان) ==================== */
+        #dollar-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.74);
+            backdrop-filter: blur(6px);
+            z-index: 45;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        #dollar-modal-overlay.active {
+            display: flex;
+        }
+
+        .dollar-led-box {
+            width: 440px;
+            max-width: 95vw;
+        }
+
+        .dollar-card {
+            position: relative;
+            z-index: 1;
+            background: var(--container-bg);
+            padding: 22px;
+            border-radius: 30px;
+            width: 100%;
+            direction: rtl;
+            color: var(--main-text);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .dollar-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--container-border);
+            padding-bottom: 10px;
+        }
+
+        .dollar-card-title {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--brand-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .close-dollar-btn {
+            background: var(--btn-bg);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--main-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .close-dollar-btn:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .rate-section {
+            background: var(--display-bg);
+            border: 1px solid var(--display-border);
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 0;
+        }
+
+        .rate-section-header {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f766e;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .denom-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* لیدی لێکززی بۆ هەر ڕیزێکی نرخەکان (لە نێوان نرخەکاندا) */
+        .denom-row-led {
+            position: relative;
+            padding: 3px;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body[data-theme="dark"] .denom-row-led {
+            background: rgba(255, 196, 0, 0.14);
+            box-shadow: 0 0 14px rgba(255, 196, 0, 0.24);
+        }
+
+        body[data-theme="dark"] .denom-row-led::before {
+            content: '';
+            position: absolute;
+            width: 240%;
+            height: 600%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 160deg,
+                rgba(255, 183, 0, 0.4) 205deg,
+                #ffaa00 245deg,
+                #ffd000 290deg,
+                #fff799 330deg,
+                #ffbb00 355deg,
+                transparent 360deg
+            );
+            animation: lexusFlow 2.8s linear infinite;
+            z-index: 0;
+        }
+
+        body[data-theme="light"] .denom-row-led {
+            background: rgba(217, 4, 41, 0.10);
+            box-shadow: 0 0 12px rgba(220, 0, 0, 0.18);
+        }
+
+        body[data-theme="light"] .denom-row-led::before {
+            content: '';
+            position: absolute;
+            width: 240%;
+            height: 600%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 160deg,
+                rgba(220, 0, 0, 0.35) 205deg,
+                #b30000 245deg,
+                #ff001e 290deg,
+                #ff8594 330deg,
+                #d90429 355deg,
+                transparent 360deg
+            );
+            animation: lexusFlow 2.8s linear infinite;
+            z-index: 0;
+        }
+
+        .denom-row-led:nth-child(2)::before { animation-delay: -0.7s; }
+        .denom-row-led:nth-child(3)::before { animation-delay: -1.4s; }
+        .denom-row-led:nth-child(4)::before { animation-delay: -2.1s; }
+
+        .denom-row {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #ffffff;
+            padding: 8px 10px;
+            border-radius: 13px;
+        }
+
+        /* هێڵی لیدی جوڵاو لە نێوان دوگمەی دۆلار و نرخەکەدا */
+        .led-divider-line {
+            width: 26px;
+            height: 3px;
+            border-radius: 99px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+
+        body[data-theme="dark"] .led-divider-line::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, #ffaa00, #fff799, #ffaa00, transparent);
+            animation: dividerPulse 1.6s ease-in-out infinite;
+        }
+
+        body[data-theme="light"] .led-divider-line::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, #d90429, #ff8594, #d90429, transparent);
+            animation: dividerPulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes dividerPulse {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .denom-badge {
+            background: #0f766e;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 15px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            min-width: 66px;
+            text-align: center;
+            direction: ltr;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+        }
+
+        .denom-badge:hover {
+            background: #115e59;
+        }
+
+        .denom-badge:active {
+            transform: scale(0.94);
+        }
+
+        /* خانەی نرخ کە لە دۆخی قوفڵدا دەستکاری ناکرێت */
+        .denom-input {
+            width: 100%;
+            padding: 7px 10px;
+            font-size: 18px;
+            font-weight: 900;
+            border-radius: 10px;
+            border: 1.5px solid transparent;
+            background: #f8fafc;
+            color: #0f172a;
+            outline: none;
+            direction: ltr;
+            text-align: center;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* کاتێک وشەی rover دەنووسرێت و دەستکاری دەکرێتەوە */
+        .denom-input.unlocked {
+            border-color: #d97706;
+            background: #fffbeb;
+            cursor: text;
+            pointer-events: auto;
+            user-select: text;
+            -webkit-user-select: text;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .denom-iqd-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .use-calc-mini-btn {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            padding: 6px 9px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .use-calc-mini-btn:hover {
+            background: #fef3c7;
+        }
+
+        .use-calc-mini-btn:active {
+            transform: scale(0.94);
+        }
+
+        .save-rate-btn {
+            display: none;
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 14px;
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 12px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+        }
+
+        .save-rate-btn.visible {
+            display: block;
+        }
+
+        .save-rate-btn:active {
+            transform: scale(0.97);
+        }
+
+        .saved-toast {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #059669;
+            margin-top: 8px;
+            min-height: 16px;
+        }
+
         /* بەشی دووەم: یارییەکانی rover */
         #rover-view {
             display: none;
@@ -580,7 +920,8 @@
             }
             #calculator-view,
             #rover-view,
-            .rover-badge-btn {
+            #dollar-modal-overlay,
+            .top-left-controls {
                 display: none !important;
                 visibility: hidden !important;
             }
@@ -589,11 +930,90 @@
 </head>
 <body data-theme="dark">
 
-    <!-- دوگمەی بچووکی rover لە سەرەوەی لای چەپ -->
-    <button type="button" class="rover-badge-btn" id="openRoverBtn" tabindex="-1" onclick="openRoverScene()">
-        <span class="rover-dot"></span>
-        <span>rover</span>
-    </button>
+    <!-- دوگمەی rover و دوگمەی گەورەی نرخی دۆلار لە سەرەوەی لای چەپ -->
+    <div class="top-left-controls" id="topLeftControls">
+        <button type="button" class="rover-badge-btn" id="openRoverBtn" tabindex="-1" onclick="openRoverScene()">
+            <span class="rover-dot"></span>
+            <span>rover</span>
+        </button>
+
+        <button type="button" class="dollar-badge-btn" id="openDollarBtn" tabindex="-1" onclick="openDollarModal()">
+            <span>💵</span>
+            <span>نرخی دۆلار</span>
+        </button>
+    </div>
+
+    <!-- پەنجەرەی نرخی دۆلار بە لیدی لێکززی (قوفڵکراوە تا rover لەسەر کیبۆرد نەنووسرێت) -->
+    <div id="dollar-modal-overlay" onclick="handleDollarOverlayClick(event)">
+        <div class="lexus-led-wrapper dollar-led-box">
+            <div class="dollar-card">
+                <div class="dollar-card-header">
+                    <div class="dollar-card-title">
+                        <span>💵</span>
+                        <span>نرخی وەرگرتنی دۆلار (ērest)</span>
+                    </div>
+                    <button type="button" class="close-dollar-btn" onclick="closeDollarModal()">✕</button>
+                </div>
+
+                <!-- نرخی وەرگرتنی پۆلەکانی دۆلار بە لیدی نێوان نرخەکان -->
+                <div class="rate-section">
+                    <div class="rate-section-header">
+                        <span>نرخی وەرگرتن بەپێی پۆلی دۆلار:</span>
+                        <span id="lockStatusBadge" style="font-size: 11px; color: var(--sub-text);">🔒 قوفڵکراو</span>
+                    </div>
+
+                    <div class="denom-list">
+                        <!-- 100$ -->
+                        <div class="denom-row-led">
+                            <div class="denom-row">
+                                <button type="button" class="denom-badge" onclick="sendRateToCalc('rate100', '100$')">100$</button>
+                                <span class="led-divider-line"></span>
+                                <input type="text" inputmode="numeric" id="rate100" class="denom-input" value="165,000" readonly oninput="formatRateInput(this)">
+                                <span class="denom-iqd-label">دینار</span>
+                                <button type="button" class="use-calc-mini-btn" onclick="sendRateToCalc('rate100', '100$')">حاسیبە</button>
+                            </div>
+                        </div>
+
+                        <!-- 50$ -->
+                        <div class="denom-row-led">
+                            <div class="denom-row">
+                                <button type="button" class="denom-badge" onclick="sendRateToCalc('rate50', '50$')">50$</button>
+                                <span class="led-divider-line"></span>
+                                <input type="text" inputmode="numeric" id="rate50" class="denom-input" value="77,500" readonly oninput="formatRateInput(this)">
+                                <span class="denom-iqd-label">دینار</span>
+                                <button type="button" class="use-calc-mini-btn" onclick="sendRateToCalc('rate50', '50$')">حاسیبە</button>
+                            </div>
+                        </div>
+
+                        <!-- 20$ -->
+                        <div class="denom-row-led">
+                            <div class="denom-row">
+                                <button type="button" class="denom-badge" onclick="sendRateToCalc('rate20', '20$')">20$</button>
+                                <span class="led-divider-line"></span>
+                                <input type="text" inputmode="numeric" id="rate20" class="denom-input" value="30,000" readonly oninput="formatRateInput(this)">
+                                <span class="denom-iqd-label">دینار</span>
+                                <button type="button" class="use-calc-mini-btn" onclick="sendRateToCalc('rate20', '20$')">حاسیبە</button>
+                            </div>
+                        </div>
+
+                        <!-- 10$ -->
+                        <div class="denom-row-led">
+                            <div class="denom-row">
+                                <button type="button" class="denom-badge" onclick="sendRateToCalc('rate10', '10$')">10$</button>
+                                <span class="led-divider-line"></span>
+                                <input type="text" inputmode="numeric" id="rate10" class="denom-input" value="15,000" readonly oninput="formatRateInput(this)">
+                                <span class="denom-iqd-label">دینار</span>
+                                <button type="button" class="use-calc-mini-btn" onclick="sendRateToCalc('rate10', '10$')">حاسیبە</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="save-rate-btn" id="saveRatesBtn" onclick="saveAllDollarRates()">✓ پاشەکەوتکردن و قوفڵکردنەوە</button>
+                    <div class="saved-toast" id="rateSavedMsg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- بەشی یەکەم: حاسیبە -->
     <div id="calculator-view">
@@ -666,12 +1086,147 @@
     </div>
 
     <script>
+        /* ==================== بەشی نرخی دۆلار (قوفڵکراو تا rover دەنووسرێت) ==================== */
+        let isDollarModalOpen = false;
+        let isDollarEditUnlocked = false;
+        let secretKeyBuffer = '';
+
+        const defaultRates = {
+            rate100: 165000,
+            rate50: 77500,
+            rate20: 30000,
+            rate10: 15000
+        };
+
+        function loadSavedDollarRates() {
+            let rates = { ...defaultRates };
+            try {
+                const stored = localStorage.getItem('erest_dollar_denoms_v1');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    rates = { ...rates, ...parsed };
+                }
+            } catch (e) {}
+
+            document.getElementById('rate100').value = Number(rates.rate100).toLocaleString('en');
+            document.getElementById('rate50').value = Number(rates.rate50).toLocaleString('en');
+            document.getElementById('rate20').value = Number(rates.rate20).toLocaleString('en');
+            document.getElementById('rate10').value = Number(rates.rate10).toLocaleString('en');
+        }
+
+        function lockDollarEditing() {
+            isDollarEditUnlocked = false;
+            secretKeyBuffer = '';
+            const inputs = document.querySelectorAll('.denom-input');
+            inputs.forEach(inp => {
+                inp.setAttribute('readonly', true);
+                inp.classList.remove('unlocked');
+                inp.blur();
+            });
+            document.getElementById('saveRatesBtn').classList.remove('visible');
+            const badge = document.getElementById('lockStatusBadge');
+            badge.innerText = '🔒 قوفڵکراو';
+            badge.style.color = 'var(--sub-text)';
+        }
+
+        function unlockDollarEditing() {
+            isDollarEditUnlocked = true;
+            secretKeyBuffer = '';
+            const inputs = document.querySelectorAll('.denom-input');
+            inputs.forEach(inp => {
+                inp.removeAttribute('readonly');
+                inp.classList.add('unlocked');
+            });
+            document.getElementById('saveRatesBtn').classList.add('visible');
+            const badge = document.getElementById('lockStatusBadge');
+            badge.innerText = '🔓 کراوەیە بۆ گۆڕانکاری';
+            badge.style.color = '#d97706';
+
+            const msg = document.getElementById('rateSavedMsg');
+            msg.innerText = 'دەتوانیت ئێستا نرخەکان بگۆڕیت';
+            setTimeout(() => {
+                if (msg.innerText === 'دەتوانیت ئێستا نرخەکان بگۆڕیت') msg.innerText = '';
+            }, 2500);
+        }
+
+        function formatRateInput(input) {
+            const raw = input.value.replace(/[^0-9]/g, '');
+            if (!raw) {
+                input.value = '';
+                return;
+            }
+            input.value = Number(raw).toLocaleString('en');
+        }
+
+        function saveAllDollarRates() {
+            const rates = {
+                rate100: parseFloat(document.getElementById('rate100').value.replace(/,/g, '')) || defaultRates.rate100,
+                rate50: parseFloat(document.getElementById('rate50').value.replace(/,/g, '')) || defaultRates.rate50,
+                rate20: parseFloat(document.getElementById('rate20').value.replace(/,/g, '')) || defaultRates.rate20,
+                rate10: parseFloat(document.getElementById('rate10').value.replace(/,/g, '')) || defaultRates.rate10
+            };
+
+            try {
+                localStorage.setItem('erest_dollar_denoms_v1', JSON.stringify(rates));
+            } catch (e) {}
+
+            loadSavedDollarRates();
+            lockDollarEditing();
+
+            const msg = document.getElementById('rateSavedMsg');
+            msg.innerText = 'نرخە نوێیەکان پاشەکەوت کران و قوفڵ کرانەوە ✓';
+            setTimeout(() => {
+                msg.innerText = '';
+            }, 2500);
+        }
+
+        function sendRateToCalc(inputId, label) {
+            const raw = document.getElementById(inputId).value.replace(/,/g, '');
+            const val = parseFloat(raw);
+            if (!val || val <= 0) return;
+
+            showingCredits = false;
+            currentInput = val.toString();
+            previousInput = null;
+            operator = null;
+            subDisplay.innerText = `وەرگرتنی ${label}`;
+            mainDisplay.style.fontSize = '32px';
+            mainDisplay.innerText = val.toLocaleString('en');
+
+            closeDollarModal();
+        }
+
+        function openDollarModal() {
+            isDollarModalOpen = true;
+            loadSavedDollarRates();
+            lockDollarEditing();
+            document.getElementById('rateSavedMsg').innerText = '';
+            document.getElementById('dollar-modal-overlay').classList.add('active');
+            document.getElementById('openDollarBtn').blur();
+        }
+
+        function closeDollarModal() {
+            isDollarModalOpen = false;
+            lockDollarEditing();
+            document.getElementById('dollar-modal-overlay').classList.remove('active');
+        }
+
+        function handleDollarOverlayClick(e) {
+            if (e.target.id === 'dollar-modal-overlay') {
+                closeDollarModal();
+            }
+        }
+
+        loadSavedDollarRates();
+
+        /* ==================== بەشی گۆڕینی دیمەنی rover ==================== */
         let isRoverOpen = false;
         let roverAnimId = null;
-        let activeRoverGame = 1; // 1 = Winter Wonderland | 2 = Dog Runner Game
+        let activeRoverGame = 1;
 
         const calculatorView = document.getElementById('calculator-view');
         const roverView = document.getElementById('rover-view');
+        const topLeftControls = document.getElementById('topLeftControls');
         const openRoverBtn = document.getElementById('openRoverBtn');
         const hudLeftInfo = document.getElementById('hudLeftInfo');
         const tabGame1 = document.getElementById('tabGame1');
@@ -694,7 +1249,7 @@
         function openRoverScene() {
             isRoverOpen = true;
             calculatorView.style.display = 'none';
-            openRoverBtn.style.display = 'none';
+            topLeftControls.style.display = 'none';
             roverView.style.display = 'block';
             openRoverBtn.blur();
 
@@ -708,7 +1263,7 @@
             isRoverOpen = false;
             roverView.style.display = 'none';
             calculatorView.style.display = 'flex';
-            openRoverBtn.style.display = 'flex';
+            topLeftControls.style.display = 'flex';
             if (roverAnimId) {
                 cancelAnimationFrame(roverAnimId);
                 roverAnimId = null;
@@ -1813,7 +2368,7 @@
         let obstacles = [];
         let snowSplash = [];
 
-        let gameState = "playing"; // "playing" | "gameover"
+        let gameState = "playing";
         let score = 0;
         let stage = 1;
         let gameSpeed = 4.6;
@@ -2304,9 +2859,34 @@
             }
         });
 
-        /* کۆنترۆڵکردنی کیبۆرد بە جیا بۆ حاسیبە و بۆ هەردوو یارییەکە */
+        /* کۆنترۆڵکردنی کیبۆرد بە جیا بۆ حاسیبە، پەنجەرەی دۆلار و هەردوو یارییەکە */
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+                return;
+            }
+
+            // ئەگەر پەنجەرەی نرخی دۆلار کراوە بێت
+            if (isDollarModalOpen) {
+                if (e.key === "Escape") {
+                    closeDollarModal();
+                    return;
+                }
+
+                // ئەگەر هێشتا قوفڵ بێت، تەنها بە نووسینی "rover" دەکرێتەوە
+                if (!isDollarEditUnlocked) {
+                    if (e.key.length === 1) {
+                        secretKeyBuffer = (secretKeyBuffer + e.key.toLowerCase()).slice(-10);
+                        if (secretKeyBuffer.endsWith('rover')) {
+                            unlockDollarEditing();
+                        }
+                    }
+                    return;
+                }
+
+                // ئەگەر کرابێتەوە و Enter دابگیرێت، پاشەکەوت دەبێت و قوفڵ دەبێتەوە
+                if (e.key === "Enter") {
+                    saveAllDollarRates();
+                }
                 return;
             }
 
