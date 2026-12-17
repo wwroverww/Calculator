@@ -907,16 +907,23 @@
 
         /* لە کاتی Ctrl + P هەموو شتێکی شاشە دەشاردرێتەوە بۆ ئەوەی وەسڵ دەرنەچێت، بەڵام پرینتەکە دەڕوات و چەکمەجە دەکاتەوە */
         @media print {
-            @page {
-                size: 80mm 1mm;
-                margin: 0;
-            }
-            html, body {
+            html:not(.print-dollar-receipt),
+            body:not(.print-dollar-receipt) {
                 background: #ffffff !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 height: 1px !important;
                 overflow: hidden !important;
+            }
+            html.print-dollar-receipt,
+            body.print-dollar-receipt {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                display: block !important;
             }
             #calculator-view,
             #rover-view,
@@ -1290,7 +1297,13 @@
             body.print-dollar-receipt #dollar-print-receipt {
                 display: block !important;
                 visibility: visible !important;
+                position: static !important;
                 width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 2mm 0 !important;
             }
             body:not(.print-dollar-receipt) #butterfly-stage,
             body:not(.print-dollar-receipt) #butterfly-trail-canvas,
@@ -1299,7 +1312,43 @@
                 display: none !important;
             }
         }
+
+        /* ئاڵای کوردستان بە جوڵەی با و نووسینی kurdistan تەنیشت پەپوولەکە */
+        .kurdistan-top-label {
+            font-size: 20px;
+            font-weight: 900;
+            direction: rtl;
+            margin-bottom: -6px;
+            padding-left: 110px;
+            z-index: 26;
+            pointer-events: none;
+            transition: color 0.35s ease, text-shadow 0.35s ease;
+        }
+
+        body[data-theme="dark"] .kurdistan-top-label {
+            color: #fde047;
+            text-shadow: 0 0 12px rgba(255, 214, 10, 0.65), 0 2px 6px rgba(0, 0, 0, 0.85);
+        }
+
+        body[data-theme="light"] .kurdistan-top-label {
+            color: #0284c7;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.45), 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .flag-banner-inner {
+            padding: 0 !important;
+            overflow: hidden;
+            height: 82px !important;
+            background: #1a1a1a;
+        }
+
+        #kurdistan-flag-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
     </style>
+    <style id="dynamic-page-style">@page { size: 80mm 1mm; margin: 0; }</style>
 </head>
 <body data-theme="dark">
 
@@ -1332,7 +1381,7 @@
                 <div class="rate-section">
                     <div class="rate-section-header">
                         <span>نرخی وەرگرتن بەپێی پۆلی دۆلار:</span>
-                        <div style="display:flex;align-items:center;gap:8px;"><button type="button" class="print-dollar-hint-btn" onclick="prepareDollarReceiptForPrint(); window.print();">🖨️ پرینت (Ctrl+P)</button><span id="lockStatusBadge" style="font-size: 11px; color: var(--sub-text);">🔒 قوفڵکراو</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;"><button type="button" class="print-dollar-hint-btn" onclick="prepareDollarReceiptForPrint(); setTimeout(() => window.print(), 60);">🖨️ پرینت (Ctrl+P)</button><span id="lockStatusBadge" style="font-size: 11px; color: var(--sub-text);">🔒 قوفڵکراو</span></div>
                     </div>
 
                     <div class="denom-list">
@@ -1567,9 +1616,10 @@
     </div>
     <!-- بەشی یەکەم: حاسیبە -->
     <div id="calculator-view">
+        <div class="kurdistan-top-label" id="kurdistanTopLabel">کوردستان یان نەمان</div>
         <div class="top-banner-led">
-            <div class="top-banner-inner">
-                <div class="top-banner-text">ērest</div>
+            <div class="top-banner-inner flag-banner-inner">
+                <canvas id="kurdistan-flag-canvas" aria-label="Kurdistan Flag"></canvas>
             </div>
         </div>
 
@@ -3787,13 +3837,36 @@
             `;
         }
 
+        function setPrintPageRule(isDollarReceipt, paperWidth) {
+            let styleEl = document.getElementById('dynamic-page-style');
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = 'dynamic-page-style';
+                document.head.appendChild(styleEl);
+            }
+            if (isDollarReceipt) {
+                const pageW = paperWidth === '54mm' ? '58mm' : '80mm';
+                styleEl.textContent = `@page { size: ${pageW} auto; margin: 0; }`;
+            } else {
+                styleEl.textContent = '@page { size: 80mm 1mm; margin: 0; }';
+            }
+        }
+
         function prepareDollarReceiptForPrint() {
             const design = getReceiptDesign();
             const container = document.getElementById('dollar-print-receipt');
             if (container) {
                 container.innerHTML = buildReceiptHTML(design);
             }
+            setPrintPageRule(true, design.paperWidth);
+            document.documentElement.classList.add('print-dollar-receipt');
             document.body.classList.add('print-dollar-receipt');
+        }
+
+        function clearDollarReceiptPrintMode() {
+            setPrintPageRule(false);
+            document.documentElement.classList.remove('print-dollar-receipt');
+            clearDollarReceiptPrintMode();
         }
 
         function printDollarReceiptNow() {
@@ -3809,12 +3882,12 @@
             if (isDollarModalOpen || isReceiptEditorOpen) {
                 prepareDollarReceiptForPrint();
             } else {
-                document.body.classList.remove('print-dollar-receipt');
+                clearDollarReceiptPrintMode();
             }
         });
 
         window.addEventListener('afterprint', () => {
-            document.body.classList.remove('print-dollar-receipt');
+            clearDollarReceiptPrintMode();
         });
 
         function readEditorValues() {
@@ -3909,7 +3982,7 @@
                 if (isDollarModalOpen || isReceiptEditorOpen) {
                     prepareDollarReceiptForPrint();
                 } else {
-                    document.body.classList.remove('print-dollar-receipt');
+                    clearDollarReceiptPrintMode();
                 }
                 return;
             }
@@ -3932,6 +4005,120 @@
                 }
             }
         }, true);
+
+        /* ==================== ئاڵای کوردستان بە جوڵەی بای ڕاستەقینە ==================== */
+        (function initWavingKurdistanFlag() {
+            const flagCanvas = document.getElementById('kurdistan-flag-canvas');
+            if (!flagCanvas) return;
+            const fCtx = flagCanvas.getContext('2d');
+
+            // کانڤاسی شاراوە بۆ کێشانی ئاڵای کوردستان بە ڕوونی بەرز
+            const offCanvas = document.createElement('canvas');
+            const offCtx = offCanvas.getContext('2d');
+            const srcW = 600;
+            const srcH = 180;
+            offCanvas.width = srcW;
+            offCanvas.height = srcH;
+
+            function drawStaticKurdistanFlag() {
+                const stripeH = srcH / 3;
+                // سوور (سەرەوە)
+                offCtx.fillStyle = '#ED2024';
+                offCtx.fillRect(0, 0, srcW, stripeH);
+                // سپی (ناوەڕاست)
+                offCtx.fillStyle = '#FFFFFF';
+                offCtx.fillRect(0, stripeH, srcW, stripeH);
+                // سەوز (خوارەوە)
+                offCtx.fillStyle = '#278E43';
+                offCtx.fillRect(0, stripeH * 2, srcW, stripeH);
+
+                // خۆری 21 تیشکی کوردستان لە ناوەڕاست
+                const cx = srcW / 2;
+                const cy = srcH / 2;
+                const outerR = srcH * 0.295;
+                const innerR = srcH * 0.145;
+                const rays = 21;
+
+                offCtx.save();
+                offCtx.translate(cx, cy);
+                offCtx.fillStyle = '#FEBD11';
+                offCtx.beginPath();
+                for (let i = 0; i < rays * 2; i++) {
+                    const angle = (Math.PI * i) / rays - Math.PI / 2;
+                    const r = i % 2 === 0 ? outerR : innerR;
+                    const px = Math.cos(angle) * r;
+                    const py = Math.sin(angle) * r;
+                    if (i === 0) offCtx.moveTo(px, py);
+                    else offCtx.lineTo(px, py);
+                }
+                offCtx.closePath();
+                offCtx.fill();
+
+                offCtx.beginPath();
+                offCtx.arc(0, 0, innerR * 0.94, 0, Math.PI * 2);
+                offCtx.fill();
+                offCtx.restore();
+            }
+
+            drawStaticKurdistanFlag();
+
+            let fW = 508;
+            let fH = 82;
+
+            function resizeFlag() {
+                const parent = flagCanvas.parentElement;
+                if (!parent) return;
+                const rect = parent.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                fW = Math.round(rect.width);
+                fH = Math.round(rect.height);
+                flagCanvas.width = fW * dpr;
+                flagCanvas.height = fH * dpr;
+                fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            resizeFlag();
+            window.addEventListener('resize', resizeFlag);
+
+            function renderFlag(now) {
+                if (fW > 0 && fH > 0) {
+                    const t = now * 0.0042;
+                    fCtx.clearRect(0, 0, fW, fH);
+
+                    const sliceW = 2;
+                    const amp = 5.5;
+
+                    for (let x = 0; x < fW; x += sliceW) {
+                        const nx = x / fW; // 0 (چەپ) بۆ 1 (ڕاست)
+                        // جوڵەی شەپۆلی با لە چەپەوە بۆ ڕاست
+                        const envelope = 0.25 + 0.75 * Math.sin(nx * Math.PI * 0.92 + 0.1);
+                        const wave = Math.sin(nx * 10.5 - t) * amp * envelope;
+                        const slope = Math.cos(nx * 10.5 - t) * envelope;
+
+                        const sx = (x / fW) * srcW;
+                        const sw = Math.max(1, (sliceW / fW) * srcW);
+
+                        fCtx.drawImage(
+                            offCanvas,
+                            sx, 0, sw, srcH,
+                            x, wave, sliceW + 0.6, fH
+                        );
+
+                        // سێبەر و ڕووناکیی چرچەکانی ئاڵا بۆ ئەوەی وەک قوماشی ڕاستی لە با دا بجوڵێت
+                        if (slope > 0) {
+                            fCtx.fillStyle = `rgba(255, 255, 255, ${(slope * 0.20).toFixed(3)})`;
+                        } else {
+                            fCtx.fillStyle = `rgba(0, 0, 0, ${(-slope * 0.24).toFixed(3)})`;
+                        }
+                        fCtx.fillRect(x, wave, sliceW + 0.6, fH);
+                    }
+                }
+                requestAnimationFrame(renderFlag);
+            }
+
+            requestAnimationFrame(renderFlag);
+        })();
     </script>
 </body>
 </html>
