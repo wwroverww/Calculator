@@ -1390,7 +1390,7 @@
                             <div class="denom-row">
                                 <button type="button" class="denom-badge" onclick="sendRateToCalc('rate100', '100$')">100$</button>
                                 <span class="led-divider-line"></span>
-                                <input type="text" inputmode="numeric" id="rate100" class="denom-input" value="165,000" readonly oninput="formatRateInput(this)">
+                                <input type="text" inputmode="numeric" id="rate100" class="denom-input" value="166,000" readonly oninput="formatRateInput(this)">
                                 <span class="denom-iqd-label">دینار</span>
                                 <button type="button" class="use-calc-mini-btn" onclick="sendRateToCalc('rate100', '100$')">حاسیبە</button>
                             </div>
@@ -1691,8 +1691,9 @@
         let isDollarEditUnlocked = false;
         let secretKeyBuffer = '';
 
+        // تەنها لێرە نرخەکان بگۆڕە — یەکسەر لە هەموو شوێنێک (پەنجەرەی دۆلار و وەسڵ و پاشەکەوتکراویش) نوێ دەبێتەوە
         const defaultRates = {
-            rate100: 165000,
+            rate100: 166000,
             rate50: 77500,
             rate20: 30000,
             rate10: 15000
@@ -1700,11 +1701,19 @@
 
         function loadSavedDollarRates() {
             let rates = { ...defaultRates };
+            const currentSig = JSON.stringify(defaultRates);
             try {
-                const stored = localStorage.getItem('erest_dollar_denoms_v1');
-                if (stored) {
-                    const parsed = JSON.parse(stored);
-                    rates = { ...rates, ...parsed };
+                const savedSig = localStorage.getItem('erest_dollar_default_sig_v1');
+                if (savedSig !== currentSig) {
+                    // ئەگەر نرخەکەت لە ناو کۆدەکەدا گۆڕی، یەکسەر پاشەکەوتی کۆن نوێ دەبێتەوە
+                    localStorage.setItem('erest_dollar_denoms_v1', currentSig);
+                    localStorage.setItem('erest_dollar_default_sig_v1', currentSig);
+                } else {
+                    const stored = localStorage.getItem('erest_dollar_denoms_v1');
+                    if (stored) {
+                        const parsed = JSON.parse(stored);
+                        rates = { ...rates, ...parsed };
+                    }
                 }
             } catch (e) {}
 
@@ -3797,10 +3806,10 @@
         }
 
         function buildReceiptHTML(design) {
-            const r100 = document.getElementById('rate100')?.value || '165,000';
-            const r50  = document.getElementById('rate50')?.value  || '77,500';
-            const r20  = document.getElementById('rate20')?.value  || '30,000';
-            const r10  = document.getElementById('rate10')?.value  || '15,000';
+            const r100 = document.getElementById('rate100')?.value || Number(defaultRates.rate100).toLocaleString('en');
+            const r50  = document.getElementById('rate50')?.value  || Number(defaultRates.rate50).toLocaleString('en');
+            const r20  = document.getElementById('rate20')?.value  || Number(defaultRates.rate20).toLocaleString('en');
+            const r10  = document.getElementById('rate10')?.value  || Number(defaultRates.rate10).toLocaleString('en');
 
             const now = new Date();
             const dateStr = now.toLocaleDateString('en-GB') + '  ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -3866,7 +3875,7 @@
         function clearDollarReceiptPrintMode() {
             setPrintPageRule(false);
             document.documentElement.classList.remove('print-dollar-receipt');
-            clearDollarReceiptPrintMode();
+            document.body.classList.remove('print-dollar-receipt');
         }
 
         function printDollarReceiptNow() {
