@@ -1540,6 +1540,30 @@
 
                 <div class="receipt-editor-grid">
                     <div class="editor-controls">
+                        <div style="background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 10px; margin-bottom: 4px;">
+                            <div style="font-size: 12px; font-weight: 900; color: #0f766e; margin-bottom: 8px;">💵 گۆڕینی خێرای نرخی دۆلار (دینار):</div>
+                            <div class="editor-row-2" style="margin-bottom: 8px;">
+                                <div class="editor-field">
+                                    <label style="color:#0f766e;">100$</label>
+                                    <input type="text" inputmode="numeric" id="edRate100" dir="ltr" style="text-align:center;" oninput="formatRateInput(this); updateReceiptPreviewFromEditor();">
+                                </div>
+                                <div class="editor-field">
+                                    <label style="color:#0f766e;">50$</label>
+                                    <input type="text" inputmode="numeric" id="edRate50" dir="ltr" style="text-align:center;" oninput="formatRateInput(this); updateReceiptPreviewFromEditor();">
+                                </div>
+                            </div>
+                            <div class="editor-row-2">
+                                <div class="editor-field">
+                                    <label style="color:#0f766e;">20$</label>
+                                    <input type="text" inputmode="numeric" id="edRate20" dir="ltr" style="text-align:center;" oninput="formatRateInput(this); updateReceiptPreviewFromEditor();">
+                                </div>
+                                <div class="editor-field">
+                                    <label style="color:#0f766e;">10$</label>
+                                    <input type="text" inputmode="numeric" id="edRate10" dir="ltr" style="text-align:center;" oninput="formatRateInput(this); updateReceiptPreviewFromEditor();">
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="editor-field">
                             <label>نووسینی سەرەوەی وەسڵ (ناوەڕاست):</label>
                             <input type="text" id="edHeaderTitle" value="ērest grocery" oninput="updateReceiptPreviewFromEditor()">
@@ -3805,11 +3829,39 @@
             return design;
         }
 
+        function syncRatesFromEditor(saveToStorage) {
+            const getNum = (id, fallback) => {
+                const raw = (document.getElementById(id)?.value || '').replace(/,/g, '');
+                const val = parseFloat(raw);
+                return (!isNaN(val) && val > 0) ? val : fallback;
+            };
+            const rates = {
+                rate100: getNum('edRate100', parseFloat((document.getElementById('rate100')?.value || '').replace(/,/g, '')) || defaultRates.rate100),
+                rate50:  getNum('edRate50',  parseFloat((document.getElementById('rate50')?.value  || '').replace(/,/g, '')) || defaultRates.rate50),
+                rate20:  getNum('edRate20',  parseFloat((document.getElementById('rate20')?.value  || '').replace(/,/g, '')) || defaultRates.rate20),
+                rate10:  getNum('edRate10',  parseFloat((document.getElementById('rate10')?.value  || '').replace(/,/g, '')) || defaultRates.rate10)
+            };
+
+            document.getElementById('rate100').value = Number(rates.rate100).toLocaleString('en');
+            document.getElementById('rate50').value  = Number(rates.rate50).toLocaleString('en');
+            document.getElementById('rate20').value  = Number(rates.rate20).toLocaleString('en');
+            document.getElementById('rate10').value  = Number(rates.rate10).toLocaleString('en');
+
+            if (saveToStorage) {
+                try {
+                    localStorage.setItem('erest_dollar_denoms_v1', JSON.stringify(rates));
+                    localStorage.setItem('erest_dollar_default_sig_v1', JSON.stringify(defaultRates));
+                } catch (e) {}
+            }
+            return rates;
+        }
+
         function buildReceiptHTML(design) {
-            const r100 = document.getElementById('rate100')?.value || Number(defaultRates.rate100).toLocaleString('en');
-            const r50  = document.getElementById('rate50')?.value  || Number(defaultRates.rate50).toLocaleString('en');
-            const r20  = document.getElementById('rate20')?.value  || Number(defaultRates.rate20).toLocaleString('en');
-            const r10  = document.getElementById('rate10')?.value  || Number(defaultRates.rate10).toLocaleString('en');
+            const useEd = isReceiptEditorOpen && document.getElementById('edRate100');
+            const r100 = (useEd ? document.getElementById('edRate100').value : document.getElementById('rate100')?.value) || Number(defaultRates.rate100).toLocaleString('en');
+            const r50  = (useEd ? document.getElementById('edRate50').value  : document.getElementById('rate50')?.value)  || Number(defaultRates.rate50).toLocaleString('en');
+            const r20  = (useEd ? document.getElementById('edRate20').value  : document.getElementById('rate20')?.value)  || Number(defaultRates.rate20).toLocaleString('en');
+            const r10  = (useEd ? document.getElementById('edRate10').value  : document.getElementById('rate10')?.value)  || Number(defaultRates.rate10).toLocaleString('en');
 
             const now = new Date();
             const dateStr = now.toLocaleDateString('en-GB') + '  ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -3880,6 +3932,7 @@
 
         function printDollarReceiptNow() {
             const design = readEditorValues();
+            syncRatesFromEditor(true);
             try {
                 localStorage.setItem('erest_dollar_receipt_design_v1', JSON.stringify(design));
             } catch (e) {}
@@ -3888,7 +3941,10 @@
         }
 
         window.addEventListener('beforeprint', () => {
-            if (isDollarModalOpen || isReceiptEditorOpen) {
+            if (isReceiptEditorOpen) {
+                syncRatesFromEditor(true);
+                prepareDollarReceiptForPrint();
+            } else if (isDollarModalOpen) {
                 prepareDollarReceiptForPrint();
             } else {
                 clearDollarReceiptPrintMode();
@@ -3925,6 +3981,12 @@
             isReceiptEditorOpen = true;
             receiptSecretBuffer = '';
             calcSequenceBuffer = '';
+            loadSavedDollarRates();
+            document.getElementById('edRate100').value = document.getElementById('rate100').value;
+            document.getElementById('edRate50').value  = document.getElementById('rate50').value;
+            document.getElementById('edRate20').value  = document.getElementById('rate20').value;
+            document.getElementById('edRate10').value  = document.getElementById('rate10').value;
+
             const design = getReceiptDesign();
             document.getElementById('edHeaderTitle').value = design.headerTitle;
             document.getElementById('edFooterMain').value = design.footerMain;
@@ -3946,6 +4008,7 @@
 
         function saveReceiptDesign() {
             const design = readEditorValues();
+            syncRatesFromEditor(true);
             try {
                 localStorage.setItem('erest_dollar_receipt_design_v1', JSON.stringify(design));
             } catch (e) {}
