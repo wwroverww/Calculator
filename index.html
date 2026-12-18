@@ -141,6 +141,102 @@
             transform: scale(0.95);
         }
 
+
+        /* دوگمەی beta تەنیشت نرخی دۆلار بۆ بەشی بەفر بارین */
+        .beta-badge-btn {
+            background: var(--container-bg);
+            color: #0284c7;
+            border: 1.5px solid #38bdf8;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: lowercase;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .beta-badge-btn:hover {
+            transform: translateY(-1px);
+            background: #e0f2fe;
+        }
+
+        .beta-badge-btn:active {
+            transform: scale(0.95);
+        }
+
+        .beta-badge-btn.active {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #ffffff;
+            border-color: #7dd3fc;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), 0 4px 14px rgba(2, 132, 199, 0.35);
+        }
+
+        /* کانڤاسی بەفربارین بۆ بەشی beta */
+        #beta-snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+
+        body.beta-snow-mode #calculator-view .lexus-led-wrapper {
+            margin-top: 58px;
+            transition: margin-top 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+
+        #calculator-view .lexus-led-wrapper {
+            transition: margin-top 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+
+        body.beta-snow-mode #butterfly-stage,
+        body.beta-snow-mode #butterfly-trail-canvas {
+            display: none !important;
+        }
+
+        #beta-scene-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 26;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        body.beta-snow-mode #beta-scene-canvas {
+            opacity: 1;
+        }
+
+        @media print {
+            #beta-scene-canvas {
+                display: none !important;
+                visibility: hidden !important;
+            }
+        }
+
+        body.beta-snow-mode #beta-snow-canvas {
+            opacity: 1;
+        }
+
+        @media print {
+            #beta-snow-canvas {
+                display: none !important;
+                visibility: hidden !important;
+            }
+        }
+
         #calculator-view {
             display: flex;
             flex-direction: column;
@@ -1335,6 +1431,75 @@
             text-shadow: 0 0 10px rgba(56, 189, 248, 0.45), 0 1px 2px rgba(255, 255, 255, 0.9);
         }
 
+
+        .hny-banner-inner {
+            position: relative;
+            overflow: hidden;
+            height: 76px !important;
+            background: linear-gradient(135deg, #111827 0%, #1e1b4b 50%, #111827 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body[data-theme="light"] .hny-banner-inner {
+            background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 50%, #fff1f2 100%);
+        }
+
+        .hny-banner-text {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: none;
+            background: linear-gradient(90deg, #ffd700, #fff7c2, #ff9f1c, #ffd700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: hnyShine 3s linear infinite;
+            text-shadow: 0 0 18px rgba(255, 200, 0, 0.25);
+            white-space: nowrap;
+        }
+
+        body[data-theme="light"] .hny-banner-text {
+            background: linear-gradient(90deg, #b30000, #e11d48, #d97706, #b30000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .hny-sparkle {
+            font-size: 22px;
+            animation: hnyTwinkle 1.6s ease-in-out infinite alternate;
+        }
+
+        .hny-sparkle.right {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes hnyShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes hnyTwinkle {
+            0% { transform: scale(0.88) rotate(-8deg); opacity: 0.75; }
+            100% { transform: scale(1.16) rotate(8deg); opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            .hny-banner-text {
+                font-size: 21px;
+                letter-spacing: 1px;
+            }
+            .hny-sparkle {
+                font-size: 18px;
+            }
+        }
+
         .flag-banner-inner {
             padding: 0 !important;
             overflow: hidden;
@@ -1351,6 +1516,8 @@
     <style id="dynamic-page-style">@page { size: 80mm 1mm; margin: 0; }</style>
 </head>
 <body data-theme="dark">
+    <canvas id="beta-snow-canvas" aria-hidden="true"></canvas>
+    <canvas id="beta-scene-canvas" aria-hidden="true"></canvas>
 
     <!-- دوگمەی rover و دوگمەی گەورەی نرخی دۆلار لە سەرەوەی لای چەپ -->
     <div class="top-left-controls" id="topLeftControls">
@@ -1363,6 +1530,7 @@
             <span>💵</span>
             <span>نرخی دۆلار</span>
         </button>
+
     </div>
 
     <!-- پەنجەرەی نرخی دۆلار بە لیدی لێکززی (قوفڵکراوە تا rover لەسەر کیبۆرد نەنووسرێت) -->
@@ -1640,10 +1808,9 @@
     </div>
     <!-- بەشی یەکەم: حاسیبە -->
     <div id="calculator-view">
-        <div class="kurdistan-top-label" id="kurdistanTopLabel">کوردستان یان نەمان</div>
         <div class="top-banner-led">
-            <div class="top-banner-inner flag-banner-inner">
-                <canvas id="kurdistan-flag-canvas" aria-label="Kurdistan Flag"></canvas>
+            <div class="top-banner-inner hny-banner-inner">
+                <span class="hny-banner-text">happy new year 2027</span>
             </div>
         </div>
 
@@ -3576,7 +3743,7 @@
             }
         });
 
-        /* ==================== پەپوولەی 8K (4s وەستان لەسەر ērest، 40s گەڕان بە هەموو شاشەدا بە دەرەوەی حاسیبە) ==================== */
+        /* ==================== پەپوولەی 8K: یەکسەر دەفڕێت بە هەموو شاشەکەدا بێ چوونە سەر حاسیبە و نووسینەکان ==================== */
         (function initErestButterflyAroundCalc() {
             const stage = document.getElementById('butterfly-stage');
             const wingL = document.getElementById('bfWingLeft');
@@ -3600,104 +3767,91 @@
             resizeTrail();
             window.addEventListener('resize', resizeTrail);
 
-            const PERCH_DURATION = 4000;   // 4 چرکە وەستان لەسەر نووسینی ērest
-            const FLIGHT_DURATION = 40000; // 40 چرکە فڕین بە هەموو شاشەکەدا بێ چوونە سەر حاسیبە
-
-            let state = 'perched';
-            let stateStart = performance.now();
-            let lastTime = stateStart;
+            const particles = [];
+            let lastTime = performance.now();
             let flapPhase = 0;
 
-            const particles = [];
-
-            function getPerchPos() {
-                const banner = document.querySelector('.top-banner-led');
-                if (!banner) return { x: bW * 0.5, y: 44 };
-                const r = banner.getBoundingClientRect();
+            // Forbidden zone = full calculator column (banner + "Ērest grocery" header + calculator body)
+            function getForbiddenRect() {
+                const els = [
+                    document.querySelector('#calculator-view .top-banner-led'),
+                    document.querySelector('#calculator-view .header-wrapper'),
+                    document.querySelector('#calculator-view .lexus-led-wrapper')
+                ];
+                let minL = Infinity, maxR = -Infinity, minT = Infinity, maxB = -Infinity;
+                let found = false;
+                for (const el of els) {
+                    if (!el) continue;
+                    const r = el.getBoundingClientRect();
+                    if (r.width <= 0 || r.height <= 0) continue;
+                    found = true;
+                    minL = Math.min(minL, r.left);
+                    maxR = Math.max(maxR, r.right);
+                    minT = Math.min(minT, r.top);
+                    maxB = Math.max(maxB, r.bottom);
+                }
+                if (!found) return null;
+                const pad = 44; // keep butterfly wings completely off text & calculator
                 return {
-                    x: r.left + r.width * 0.5,
-                    y: r.top - 12
+                    left: minL - pad,
+                    right: maxR + pad,
+                    top: minT - pad,
+                    bottom: maxB + pad
                 };
             }
 
-            function lerp(a, b, t) {
-                return a + (b - a) * t;
-            }
-
-            function easeInOut(t) {
-                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-            }
-
-            let curX = getPerchPos().x;
-            let curY = getPerchPos().y;
-            let curAngle = 0;
-
-            function getOrbitAroundCalcPose(p, perch) {
-                const pad = 40;
-                const cx = bW * 0.5;
-                const cy = bH * 0.5;
-                const rx = Math.max(80, (bW * 0.5) - pad);
-                const ry = Math.max(80, (bH * 0.5) - pad);
-
-                // 3 خولی گەورە بە دەوری تەواوی شاشەکەدا لە ماوەی 40 چرکەدا
-                const theta = -Math.PI * 0.5 + p * Math.PI * 2 * 3;
-                const cosT = Math.cos(theta);
-                const sinT = Math.sin(theta);
-                const powCos = Math.sign(cosT) * Math.pow(Math.abs(cosT), 0.55);
-                const powSin = Math.sign(sinT) * Math.pow(Math.abs(sinT), 0.55);
-
-                let x = cx + rx * powCos;
-                let y = cy + ry * powSin;
-
-                // دوورکەوتنەوە لە حاسیبەی سەرەکی (#calculator-view .lexus-led-wrapper)
-                const calc = document.querySelector('#calculator-view .lexus-led-wrapper');
-                if (calc) {
-                    const cr = calc.getBoundingClientRect();
-                    if (cr.width > 0 && cr.height > 0) {
-                        const margin = 34;
-                        const bL = cr.left - margin;
-                        const bR = cr.right + margin;
-                        const bT = cr.top - margin;
-                        const bB = cr.bottom + margin;
-
-                        if (x > bL && x < bR && y > bT && y < bB) {
-                            const candidates = [];
-                            if (bL >= pad) candidates.push([Math.abs(x - bL), bL, y]);
-                            if (bR <= bW - pad) candidates.push([Math.abs(bR - x), bR, y]);
-                            if (bT >= pad) candidates.push([Math.abs(y - bT), x, bT]);
-                            if (bB <= bH - pad) candidates.push([Math.abs(bB - y), x, bB]);
-                            if (candidates.length > 0) {
-                                candidates.sort((a, b) => a[0] - b[0]);
-                                x = candidates[0][1];
-                                y = candidates[0][2];
-                            }
-                        }
+            // Pick a random open point on the screen outside the calculator/text area
+            function pickSafeTarget() {
+                const margin = 46;
+                const forb = getForbiddenRect();
+                for (let i = 0; i < 40; i++) {
+                    const tx = margin + Math.random() * Math.max(40, bW - margin * 2);
+                    const ty = margin + Math.random() * Math.max(40, bH - margin * 2);
+                    if (!forb || tx < forb.left || tx > forb.right || ty < forb.top || ty > forb.bottom) {
+                        return { x: tx, y: ty };
                     }
                 }
+                // Fallback for narrow screens: fly along left or right edge
+                const side = Math.random() < 0.5 ? margin : Math.max(margin, bW - margin);
+                const ty = margin + Math.random() * Math.max(40, bH - margin * 2);
+                return { x: side, y: ty };
+            }
 
-                // لە سەرەتا و کۆتاییدا بە نەرمی لە شوێنی خۆی (سەرەوەی ērest) دەردەچێت و دەگەڕێتەوە
-                let blend = 1;
-                if (p < 0.05) blend = easeInOut(p / 0.05);
-                else if (p > 0.93) blend = easeInOut((1 - p) / 0.07);
+            let curX = Math.max(48, bW * 0.14);
+            let curY = Math.max(60, bH * 0.25);
+            let curAngle = 0;
+            let vx = 1.6;
+            let vy = 1.1;
+            let target = pickSafeTarget();
+            let lastTargetTime = performance.now();
 
-                x = lerp(perch.x, x, blend);
-                y = lerp(perch.y, y, blend);
-
-                // سووڕانەوەی 180 پلە سەرەخوارەوە لە بەشی خوارەوەی گەشتەکەدا
-                const doFlip180 = (sinT > 0.35) && p > 0.06 && p < 0.92;
-                const landing = p > 0.93;
-
-                return { x, y, doFlip180, landing };
+            function pushOutOfForbidden(x, y) {
+                const forb = getForbiddenRect();
+                if (!forb) return { x, y, pushed: false };
+                if (x > forb.left && x < forb.right && y > forb.top && y < forb.bottom) {
+                    const dL = Math.abs(x - forb.left);
+                    const dR = Math.abs(forb.right - x);
+                    const dT = Math.abs(y - forb.top);
+                    const dB = Math.abs(forb.bottom - y);
+                    const m = Math.min(dL, dR, dT, dB);
+                    if (m === dL && forb.left >= 26) return { x: forb.left, y, pushed: true };
+                    if (m === dR && forb.right <= bW - 26) return { x: forb.right, y, pushed: true };
+                    if (m === dT && forb.top >= 26) return { x, y: forb.top, pushed: true };
+                    if (m === dB && forb.bottom <= bH - 26) return { x, y: forb.bottom, pushed: true };
+                    // Narrow mobile fallback: stick to outer side edge
+                    return { x: dL < dR ? 28 : bW - 28, y, pushed: true };
+                }
+                return { x, y, pushed: false };
             }
 
             function spawnSparkle(x, y) {
-                if (particles.length > 55) return;
+                if (particles.length > 60) return;
                 particles.push({
                     x: x + (Math.random() - 0.5) * 14,
                     y: y + (Math.random() - 0.5) * 14,
-                    vx: (Math.random() - 0.5) * 0.8,
-                    vy: 0.2 + Math.random() * 0.5,
-                    r: 1.3 + Math.random() * 2.1,
+                    vx: (Math.random() - 0.5) * 0.9,
+                    vy: 0.2 + Math.random() * 0.55,
+                    r: 1.4 + Math.random() * 2.1,
                     life: 1
                 });
             }
@@ -3708,7 +3862,7 @@
 
                 tCtx.clearRect(0, 0, bW, bH);
 
-                if (typeof isRoverOpen !== 'undefined' && isRoverOpen) {
+                if ((typeof isRoverOpen !== 'undefined' && isRoverOpen) || (typeof isBetaSnowMode !== 'undefined' && isBetaSnowMode)) {
                     stage.style.display = 'none';
                     requestAnimationFrame(animate);
                     return;
@@ -3717,84 +3871,100 @@
                 }
 
                 const isLight = document.body.getAttribute('data-theme') === 'light';
-                const perch = getPerchPos();
-                const elapsed = now - stateStart;
 
-                if (state === 'perched') {
-                    curX = lerp(curX, perch.x, 0.2);
-                    curY = lerp(curY, perch.y + Math.sin(now * 0.003) * 1.5, 0.2);
-                    curAngle = lerp(curAngle, Math.sin(now * 0.002) * 3, 0.15);
+                // Pick new destination when close or every few seconds
+                const distToTarget = Math.hypot(target.x - curX, target.y - curY);
+                if (distToTarget < 38 || (now - lastTargetTime) > 3600) {
+                    target = pickSafeTarget();
+                    lastTargetTime = now;
+                }
 
-                    flapPhase += dt * 0.004;
-                    const wingDeg = 18 + 28 * (0.5 + 0.5 * Math.sin(flapPhase));
+                // Smooth lively steering toward target with gentle flutter wobble
+                const speed = 2.6;
+                const desiredX = target.x - curX;
+                const desiredY = target.y - curY;
+                const dLen = Math.max(1, Math.hypot(desiredX, desiredY));
+                const txv = (desiredX / dLen) * speed + Math.sin(now * 0.005) * 0.5;
+                const tyv = (desiredY / dLen) * speed + Math.cos(now * 0.004) * 0.5;
 
-                    wingL.style.transform = `rotateY(${wingDeg}deg)`;
-                    wingR.style.transform = `rotateY(${-wingDeg}deg)`;
-                    stage.style.transform = `translate3d(${curX - 43}px, ${curY - 43}px, 0) rotate(${curAngle}deg)`;
-
-                    if (elapsed >= PERCH_DURATION) {
-                        state = 'flying';
-                        stateStart = now;
+                // Softly repel away from calculator/text bounding box so it steers around smoothly
+                const forb = getForbiddenRect();
+                let steerX = txv - vx;
+                let steerY = tyv - vy;
+                if (forb) {
+                    const repelPad = 52;
+                    if (curX > forb.left - repelPad && curX < forb.right + repelPad &&
+                        curY > forb.top - repelPad && curY < forb.bottom + repelPad) {
+                        const cxF = (forb.left + forb.right) * 0.5;
+                        const cyF = (forb.top + forb.bottom) * 0.5;
+                        const rx = curX - cxF;
+                        const ry = curY - cyF;
+                        const rLen = Math.max(1, Math.hypot(rx, ry));
+                        steerX += (rx / rLen) * 1.4;
+                        steerY += (ry / rLen) * 1.4;
                     }
-                } else {
-                    const p = Math.min(1, elapsed / FLIGHT_DURATION);
-                    const target = getOrbitAroundCalcPose(p, perch);
+                }
 
-                    const prevX = curX;
-                    const prevY = curY;
-                    curX = lerp(curX, target.x, 0.16);
-                    curY = lerp(curY, target.y, 0.16);
+                vx += steerX * 0.08;
+                vy += steerY * 0.08;
+                const vLen = Math.max(0.01, Math.hypot(vx, vy));
+                if (vLen > 3.8) {
+                    vx = (vx / vLen) * 3.8;
+                    vy = (vy / vLen) * 3.8;
+                }
 
-                    const dx = curX - prevX;
-                    const dy = curY - prevY;
-                    let targetAngle = curAngle;
+                curX += vx * (dt / 16.67);
+                curY += vy * (dt / 16.67);
 
-                    if (target.landing) {
-                        targetAngle = 0;
-                    } else if (target.doFlip180) {
-                        targetAngle = 180 + Math.sin(now * 0.004) * 14;
-                    } else if (Math.hypot(dx, dy) > 0.15) {
-                        targetAngle = (Math.atan2(dy, dx) * 180 / Math.PI) + 90;
+                // Clamp inside viewport
+                const edgePad = 36;
+                if (curX < edgePad) { curX = edgePad; vx = Math.abs(vx); }
+                if (curX > bW - edgePad) { curX = bW - edgePad; vx = -Math.abs(vx); }
+                if (curY < edgePad) { curY = edgePad; vy = Math.abs(vy); }
+                if (curY > bH - edgePad) { curY = bH - edgePad; vy = -Math.abs(vy); }
+
+                // Hard guarantee: never sit over the calculator or text
+                const safe = pushOutOfForbidden(curX, curY);
+                if (safe.pushed) {
+                    curX = safe.x;
+                    curY = safe.y;
+                    target = pickSafeTarget();
+                    lastTargetTime = now;
+                }
+
+                const targetAngle = (Math.atan2(vy, vx) * 180 / Math.PI) + 90;
+                const diff = ((targetAngle - curAngle + 540) % 360) - 180;
+                curAngle += diff * 0.14;
+
+                flapPhase += dt * 0.036;
+                const wingDeg = 6 + 64 * (0.5 + 0.5 * Math.sin(flapPhase));
+
+                wingL.style.transform = `rotateY(${wingDeg}deg)`;
+                wingR.style.transform = `rotateY(${-wingDeg}deg)`;
+                stage.style.transform = `translate3d(${curX - 43}px, ${curY - 43}px, 0) rotate(${curAngle}deg)`;
+
+                if (Math.random() < 0.7) {
+                    spawnSparkle(curX, curY);
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const pt = particles[i];
+                    pt.x += pt.vx;
+                    pt.y += pt.vy;
+                    pt.life -= 0.022;
+                    if (pt.life <= 0) {
+                        particles.splice(i, 1);
+                        continue;
                     }
-
-                    let diff = ((targetAngle - curAngle + 540) % 360) - 180;
-                    curAngle += diff * 0.12;
-
-                    flapPhase += dt * 0.032;
-                    const wingDeg = 5 + 62 * (0.5 + 0.5 * Math.sin(flapPhase));
-
-                    wingL.style.transform = `rotateY(${wingDeg}deg)`;
-                    wingR.style.transform = `rotateY(${-wingDeg}deg)`;
-                    stage.style.transform = `translate3d(${curX - 43}px, ${curY - 43}px, 0) rotate(${curAngle}deg)`;
-
-                    if (Math.random() < 0.6) {
-                        spawnSparkle(curX, curY);
-                    }
-
-                    for (let i = particles.length - 1; i >= 0; i--) {
-                        const pt = particles[i];
-                        pt.x += pt.vx;
-                        pt.y += pt.vy;
-                        pt.life -= 0.022;
-                        if (pt.life <= 0) {
-                            particles.splice(i, 1);
-                            continue;
-                        }
-                        tCtx.save();
-                        tCtx.globalAlpha = pt.life * 0.85;
-                        tCtx.fillStyle = isLight ? '#0284c7' : '#ffd60a';
-                        tCtx.shadowColor = isLight ? '#38bdf8' : '#fbbf24';
-                        tCtx.shadowBlur = 7;
-                        tCtx.beginPath();
-                        tCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-                        tCtx.fill();
-                        tCtx.restore();
-                    }
-
-                    if (elapsed >= FLIGHT_DURATION) {
-                        state = 'perched';
-                        stateStart = now;
-                    }
+                    tCtx.save();
+                    tCtx.globalAlpha = pt.life * 0.85;
+                    tCtx.fillStyle = isLight ? '#0284c7' : '#ffd60a';
+                    tCtx.shadowColor = isLight ? '#38bdf8' : '#fbbf24';
+                    tCtx.shadowBlur = 7;
+                    tCtx.beginPath();
+                    tCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                    tCtx.fill();
+                    tCtx.restore();
                 }
 
                 requestAnimationFrame(animate);
@@ -4046,6 +4216,13 @@
             if (matches && matches.length >= 2) {
                 calcSequenceBuffer = '';
                 openReceiptEditor();
+                return;
+            }
+            if (calcSequenceBuffer.endsWith('2027') || calcSequenceBuffer.endsWith('20+27')) {
+                calcSequenceBuffer = '';
+                if (typeof toggleBetaSnowMode === 'function') {
+                    toggleBetaSnowMode();
+                }
             }
         }
 
@@ -4071,125 +4248,1149 @@
             const isEditableInput = (tag === 'input' && !e.target.readOnly);
             if (!isEditableInput && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 receiptSecretBuffer = (receiptSecretBuffer + e.key.toLowerCase()).slice(-12);
+                if (receiptSecretBuffer.endsWith('rr') && typeof isBetaSnowMode !== 'undefined' && isBetaSnowMode) {
+                    isBetaSnowMode = false;
+                    document.body.classList.remove('beta-snow-mode');
+                    const btn = document.getElementById('toggleBetaBtn');
+                    if (btn) btn.classList.remove('active');
+                }
                 if (receiptSecretBuffer.endsWith('rrrover')) {
                     receiptSecretBuffer = '';
                     openReceiptEditor();
                 }
             }
         }, true);
+    
+        /* ==================== بەشی beta: هەمان حاسیبە تەنها بە بەفربارینەوە ==================== */
+        let isBetaSnowMode = false;
 
-        /* ==================== ئاڵای کوردستان بە جوڵەی بای ڕاستەقینە ==================== */
-        (function initWavingKurdistanFlag() {
-            const flagCanvas = document.getElementById('kurdistan-flag-canvas');
-            if (!flagCanvas) return;
-            const fCtx = flagCanvas.getContext('2d');
+        function toggleBetaSnowMode() {
+            isBetaSnowMode = !isBetaSnowMode;
+            const btn = document.getElementById('toggleBetaBtn');
+            if (isBetaSnowMode) {
+                document.body.classList.add('beta-snow-mode');
+                if (btn) btn.classList.add('active');
+            } else {
+                document.body.classList.remove('beta-snow-mode');
+                if (btn) btn.classList.remove('active');
+            }
+            if (btn) btn.blur();
+        }
 
-            // کانڤاسی شاراوە بۆ کێشانی ئاڵای کوردستان بە ڕوونی بەرز
-            const offCanvas = document.createElement('canvas');
-            const offCtx = offCanvas.getContext('2d');
-            const srcW = 600;
-            const srcH = 180;
-            offCanvas.width = srcW;
-            offCanvas.height = srcH;
+        (function initBetaSnowfall() {
+            const snowCanvas = document.getElementById('beta-snow-canvas');
+            if (!snowCanvas) return;
+            const sCtx = snowCanvas.getContext('2d');
 
-            function drawStaticKurdistanFlag() {
-                const stripeH = srcH / 3;
-                // سوور (سەرەوە)
-                offCtx.fillStyle = '#ED2024';
-                offCtx.fillRect(0, 0, srcW, stripeH);
-                // سپی (ناوەڕاست)
-                offCtx.fillStyle = '#FFFFFF';
-                offCtx.fillRect(0, stripeH, srcW, stripeH);
-                // سەوز (خوارەوە)
-                offCtx.fillStyle = '#278E43';
-                offCtx.fillRect(0, stripeH * 2, srcW, stripeH);
+            let sW = window.innerWidth;
+            let sH = window.innerHeight;
+            let sDpr = Math.min(window.devicePixelRatio || 1, 2);
+            let flakes = [];
 
-                // خۆری 21 تیشکی کوردستان لە ناوەڕاست
-                const cx = srcW / 2;
-                const cy = srcH / 2;
-                const outerR = srcH * 0.295;
-                const innerR = srcH * 0.145;
-                const rays = 21;
-
-                offCtx.save();
-                offCtx.translate(cx, cy);
-                offCtx.fillStyle = '#FEBD11';
-                offCtx.beginPath();
-                for (let i = 0; i < rays * 2; i++) {
-                    const angle = (Math.PI * i) / rays - Math.PI / 2;
-                    const r = i % 2 === 0 ? outerR : innerR;
-                    const px = Math.cos(angle) * r;
-                    const py = Math.sin(angle) * r;
-                    if (i === 0) offCtx.moveTo(px, py);
-                    else offCtx.lineTo(px, py);
-                }
-                offCtx.closePath();
-                offCtx.fill();
-
-                offCtx.beginPath();
-                offCtx.arc(0, 0, innerR * 0.94, 0, Math.PI * 2);
-                offCtx.fill();
-                offCtx.restore();
+            function createFlake(randomY) {
+                const depth = Math.random(); // 0 = far/small, 1 = close/big
+                return {
+                    x: Math.random() * sW,
+                    y: randomY ? Math.random() * sH : -10 - Math.random() * 20,
+                    r: 1.2 + depth * 3.6,
+                    vy: 0.45 + depth * 1.45,
+                    vxDrift: (Math.random() - 0.5) * 0.35,
+                    sway: Math.random() * Math.PI * 2,
+                    swaySpeed: 0.008 + Math.random() * 0.016,
+                    swayAmp: 0.35 + depth * 0.85,
+                    alpha: 0.4 + depth * 0.55
+                };
             }
 
-            drawStaticKurdistanFlag();
+            function resizeSnow() {
+                sDpr = Math.min(window.devicePixelRatio || 1, 2);
+                sW = window.innerWidth;
+                sH = window.innerHeight;
+                snowCanvas.width = sW * sDpr;
+                snowCanvas.height = sH * sDpr;
+                sCtx.setTransform(sDpr, 0, 0, sDpr, 0, 0);
 
-            let fW = 508;
-            let fH = 82;
-
-            function resizeFlag() {
-                const parent = flagCanvas.parentElement;
-                if (!parent) return;
-                const rect = parent.getBoundingClientRect();
-                if (rect.width <= 0 || rect.height <= 0) return;
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                fW = Math.round(rect.width);
-                fH = Math.round(rect.height);
-                flagCanvas.width = fW * dpr;
-                flagCanvas.height = fH * dpr;
-                fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(180, Math.max(95, Math.floor((sW * sH) / 9500)));
+                flakes = Array.from({ length: count }, () => createFlake(true));
             }
 
-            resizeFlag();
-            window.addEventListener('resize', resizeFlag);
+            resizeSnow();
+            window.addEventListener('resize', resizeSnow);
 
-            function renderFlag(now) {
-                if (fW > 0 && fH > 0) {
-                    const t = now * 0.0042;
-                    fCtx.clearRect(0, 0, fW, fH);
+            function renderSnow() {
+                if (isBetaSnowMode && !isRoverOpen) {
+                    sCtx.clearRect(0, 0, sW, sH);
+                    const isLight = document.body.getAttribute('data-theme') === 'light';
 
-                    const sliceW = 2;
-                    const amp = 5.5;
+                    for (const f of flakes) {
+                        f.sway += f.swaySpeed;
+                        f.x += f.vxDrift + Math.sin(f.sway) * f.swayAmp;
+                        f.y += f.vy;
 
-                    for (let x = 0; x < fW; x += sliceW) {
-                        const nx = x / fW; // 0 (چەپ) بۆ 1 (ڕاست)
-                        // جوڵەی شەپۆلی با لە چەپەوە بۆ ڕاست
-                        const envelope = 0.25 + 0.75 * Math.sin(nx * Math.PI * 0.92 + 0.1);
-                        const wave = Math.sin(nx * 10.5 - t) * amp * envelope;
-                        const slope = Math.cos(nx * 10.5 - t) * envelope;
-
-                        const sx = (x / fW) * srcW;
-                        const sw = Math.max(1, (sliceW / fW) * srcW);
-
-                        fCtx.drawImage(
-                            offCanvas,
-                            sx, 0, sw, srcH,
-                            x, wave, sliceW + 0.6, fH
-                        );
-
-                        // سێبەر و ڕووناکیی چرچەکانی ئاڵا بۆ ئەوەی وەک قوماشی ڕاستی لە با دا بجوڵێت
-                        if (slope > 0) {
-                            fCtx.fillStyle = `rgba(255, 255, 255, ${(slope * 0.20).toFixed(3)})`;
-                        } else {
-                            fCtx.fillStyle = `rgba(0, 0, 0, ${(-slope * 0.24).toFixed(3)})`;
+                        if (f.y > sH + 12) {
+                            f.y = -10;
+                            f.x = Math.random() * sW;
                         }
-                        fCtx.fillRect(x, wave, sliceW + 0.6, fH);
+                        if (f.x < -12) f.x = sW + 12;
+                        if (f.x > sW + 12) f.x = -12;
+
+                        sCtx.beginPath();
+                        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        if (isLight) {
+                            sCtx.save();
+                            sCtx.shadowColor = 'rgba(71, 85, 105, 0.35)';
+                            sCtx.shadowBlur = 3;
+                            sCtx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.12).toFixed(3)})`;
+                            sCtx.fill();
+                            sCtx.restore();
+                        } else {
+                            sCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(3)})`;
+                            sCtx.fill();
+                        }
+                    }
+                } else {
+                    sCtx.clearRect(0, 0, sW, sH);
+                }
+
+                requestAnimationFrame(renderSnow);
+            }
+
+            requestAnimationFrame(renderSnow);
+        })();
+        /* ==================== بەشی beta: کچ و کوڕێک بە جلی کوردی (زەرد و قاوەیی)، یەکجار یاری دەکەن، سێڵفی دەگرن و دواتر بە ئاڵای کوردستانەوە بایبای دەکەن ==================== */
+        (function initBetaKidsSnowmanScene() {
+            const scCanvas = document.getElementById('beta-scene-canvas');
+            if (!scCanvas) return;
+            const c = scCanvas.getContext('2d');
+
+            let cW = window.innerWidth;
+            let cH = window.innerHeight;
+            let cDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            function resizeScene() {
+                cDpr = Math.min(window.devicePixelRatio || 1, 2);
+                cW = window.innerWidth;
+                cH = window.innerHeight;
+                scCanvas.width = cW * cDpr;
+                scCanvas.height = cH * cDpr;
+                c.setTransform(cDpr, 0, 0, cDpr, 0, 0);
+            }
+            resizeScene();
+            window.addEventListener('resize', resizeScene);
+
+            let sceneStarted = false;
+            let sceneStart = 0;
+
+            const snowPuffs = [];
+            const flyingBalls = [];
+            let lastThrowIdx = -1;
+            let hasTakenPhoto = false;
+            let photoCapturedAt = 0;
+
+            function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+            function lerp(a, b, t) { return a + (b - a) * t; }
+            function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+            function spawnPuff(x, y, count) {
+                for (let i = 0; i < count; i++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = 0.8 + Math.random() * 2.4;
+                    snowPuffs.push({
+                        x, y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 1.1,
+                        r: 1.5 + Math.random() * 2.6,
+                        life: 1
+                    });
+                }
+            }
+
+            // Draw a waving Kurdistan flag on a small pole
+            function drawMiniKurdistanFlag(poleX, poleY, now, scale) {
+                c.save();
+                c.translate(poleX, poleY);
+                c.scale(scale || 1, scale || 1);
+
+                const wave = Math.sin(now * 0.008) * 2.2;
+                const fw = 28;
+                const fh = 18;
+
+                // Pole
+                c.strokeStyle = '#cbd5e1';
+                c.lineWidth = 2;
+                c.lineCap = 'round';
+                c.beginPath();
+                c.moveTo(0, 6);
+                c.lineTo(0, -fh - 10);
+                c.stroke();
+
+                // Gold finial knob
+                c.fillStyle = '#facc15';
+                c.beginPath();
+                c.arc(0, -fh - 11, 2.2, 0, Math.PI * 2);
+                c.fill();
+
+                const fy = -fh - 8;
+                const sh = fh / 3;
+
+                // Red stripe (top)
+                c.fillStyle = '#ed2024';
+                c.beginPath();
+                c.moveTo(0, fy);
+                c.quadraticCurveTo(fw * 0.5, fy + wave, fw, fy + wave * 0.45);
+                c.lineTo(fw, fy + sh + wave * 0.45);
+                c.quadraticCurveTo(fw * 0.5, fy + sh + wave, 0, fy + sh);
+                c.closePath();
+                c.fill();
+
+                // White stripe (middle)
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.moveTo(0, fy + sh);
+                c.quadraticCurveTo(fw * 0.5, fy + sh + wave, fw, fy + sh + wave * 0.45);
+                c.lineTo(fw, fy + sh * 2 + wave * 0.45);
+                c.quadraticCurveTo(fw * 0.5, fy + sh * 2 + wave, 0, fy + sh * 2);
+                c.closePath();
+                c.fill();
+
+                // Green stripe (bottom)
+                c.fillStyle = '#278e43';
+                c.beginPath();
+                c.moveTo(0, fy + sh * 2);
+                c.quadraticCurveTo(fw * 0.5, fy + sh * 2 + wave, fw, fy + sh * 2 + wave * 0.45);
+                c.lineTo(fw, fy + fh + wave * 0.45);
+                c.quadraticCurveTo(fw * 0.5, fy + fh + wave, 0, fy + fh);
+                c.closePath();
+                c.fill();
+
+                // Crisp border outline
+                c.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+                c.lineWidth = 0.6;
+                c.beginPath();
+                c.moveTo(0, fy);
+                c.quadraticCurveTo(fw * 0.5, fy + wave, fw, fy + wave * 0.45);
+                c.lineTo(fw, fy + fh + wave * 0.45);
+                c.quadraticCurveTo(fw * 0.5, fy + fh + wave, 0, fy + fh);
+                c.closePath();
+                c.stroke();
+
+                // Kurdistan 21-ray golden sun in center
+                const sx = fw * 0.5;
+                const sy = fy + fh * 0.5 + wave * 0.55;
+                c.save();
+                c.translate(sx, sy);
+                c.fillStyle = '#febd11';
+                const rays = 21;
+                const outerR = 4.6;
+                const innerR = 2.4;
+                c.beginPath();
+                for (let i = 0; i < rays * 2; i++) {
+                    const a = (Math.PI * i) / rays - Math.PI / 2;
+                    const r = i % 2 === 0 ? outerR : innerR;
+                    if (i === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+                    else c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                }
+                c.closePath();
+                c.fill();
+                c.beginPath();
+                c.arc(0, 0, innerR * 0.9, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+
+                c.restore();
+            }
+
+            // Draw boy (dark brown Kurdish Rank u Chogha) & girl (bright yellow Kurdish Kras u Sakhma)
+            function drawKurdishPerson(x, groundY, opts) {
+                const {
+                    gender = 'boy',
+                    dir = 1,
+                    walkPhase = 0,
+                    action = 'idle', // 'roll', 'throw', 'duck', 'cheer', 'walk', 'selfie', 'pose', 'bye'
+                    jumpY = 0,
+                    hitFlash = 0,
+                    holdFlag = false,
+                    now = 0
+                } = opts;
+
+                c.save();
+                c.translate(x, groundY + jumpY);
+
+                // Ground shadow
+                c.fillStyle = 'rgba(71, 85, 105, 0.28)';
+                c.beginPath();
+                c.ellipse(0, 1 - jumpY, 11.5, 3.2, 0, 0, Math.PI * 2);
+                c.fill();
+
+                c.scale(dir, 1);
+                if (action === 'duck') {
+                    c.translate(0, 6);
+                }
+
+                const legSwing = (action === 'walk' || action === 'roll') ? Math.sin(walkPhase) * 4.2 : 0;
+
+                if (gender === 'boy') {
+                    // ---------- کوڕ: جلی کوردی قاوەیی تۆخ (ڕانک و چۆغە و پشتێن و جامانە) ----------
+                    // Wide traditional Kurdish trousers (ڕانک - brown)
+                    c.fillStyle = '#4a2e19';
+                    c.beginPath();
+                    c.moveTo(-8.5, -14.5);
+                    c.lineTo(-10 - legSwing * 0.6, -2);
+                    c.lineTo(-1.2 - legSwing * 0.6, -2);
+                    c.lineTo(0, -10.5);
+                    c.lineTo(1.2 + legSwing * 0.6, -2);
+                    c.lineTo(10 + legSwing * 0.6, -2);
+                    c.lineTo(8.5, -14.5);
+                    c.closePath();
+                    c.fill();
+
+                    // Trousers seam shading
+                    c.strokeStyle = '#361f0e';
+                    c.lineWidth = 0.8;
+                    c.beginPath();
+                    c.moveTo(-5.5 - legSwing * 0.3, -13);
+                    c.lineTo(-5.5 - legSwing * 0.6, -2.5);
+                    c.moveTo(5.5 + legSwing * 0.3, -13);
+                    c.lineTo(5.5 + legSwing * 0.6, -2.5);
+                    c.stroke();
+
+                    // White traditional Klash shoes (کڵاش)
+                    c.fillStyle = '#f8fafc';
+                    c.strokeStyle = '#94a3b8';
+                    c.lineWidth = 0.6;
+                    c.beginPath();
+                    c.ellipse(-4.8 - legSwing * 0.6, -1.2, 4, 2.1, 0, 0, Math.PI * 2);
+                    c.fill(); c.stroke();
+                    c.beginPath();
+                    c.ellipse(4.8 + legSwing * 0.6, -1.2, 4, 2.1, 0, 0, Math.PI * 2);
+                    c.fill(); c.stroke();
+
+                    // Tailored brown Chogha jacket (چۆغە - warm brown)
+                    c.fillStyle = '#6b4226';
+                    c.beginPath();
+                    c.roundRect(-8.2, -26.5, 16.4, 14, 5);
+                    c.fill();
+
+                    // Cream shirt collar V
+                    c.fillStyle = '#fef3c7';
+                    c.beginPath();
+                    c.moveTo(-2.5, -26.5);
+                    c.lineTo(2.5, -26.5);
+                    c.lineTo(0.8, -19.5);
+                    c.lineTo(-0.8, -19.5);
+                    c.closePath();
+                    c.fill();
+
+                    // Classic woven Kurdish waist sash (پشتێن)
+                    c.fillStyle = '#7f1d1d';
+                    c.beginPath();
+                    c.roundRect(-8.8, -16, 17.6, 5.2, 2.2);
+                    c.fill();
+                    c.strokeStyle = '#facc15';
+                    c.lineWidth = 1;
+                    c.beginPath();
+                    c.moveTo(-8, -14.2);
+                    c.lineTo(8, -14.2);
+                    c.moveTo(-8, -12.2);
+                    c.lineTo(8, -12.2);
+                    c.stroke();
+
+                    // Back arm (holding Kurdistan flag when requested)
+                    if (holdFlag) {
+                        c.strokeStyle = '#6b4226';
+                        c.lineWidth = 3.6;
+                        c.lineCap = 'round';
+                        c.beginPath();
+                        c.moveTo(-4, -22);
+                        c.lineTo(-10, -25);
+                        c.stroke();
+                        c.fillStyle = '#fde2c4';
+                        c.beginPath();
+                        c.arc(-10, -25, 2.2, 0, Math.PI * 2);
+                        c.fill();
+                        // Draw waving Kurdistan flag upright in hand
+                        c.save();
+                        c.translate(-10, -25);
+                        c.scale(dir, 1); // keep flag facing right cleanly
+                        drawMiniKurdistanFlag(0, 0, now, 1.0);
+                        c.restore();
+                    }
+
+                    // Front arm
+                    c.strokeStyle = '#6b4226';
+                    c.lineWidth = 3.8;
+                    c.lineCap = 'round';
+                    let armX = 8.5, armY = -18;
+                    if (action === 'roll') {
+                        armX = 11; armY = -15 + Math.sin(walkPhase * 2) * 1.6;
+                    } else if (action === 'throw') {
+                        armX = 12; armY = -26;
+                    } else if (action === 'cheer') {
+                        armX = 9; armY = -31 + Math.sin(walkPhase) * 2;
+                    } else if (action === 'bye') {
+                        armX = 10 + Math.sin(now * 0.011) * 3.5;
+                        armY = -33 + Math.cos(now * 0.011) * 1.5;
+                    } else if (action === 'duck') {
+                        armX = 9; armY = -16;
+                    } else if (action === 'selfie') {
+                        armX = 13.5; armY = -31.5;
+                    }
+                    c.beginPath();
+                    c.moveTo(4.5, -22);
+                    c.lineTo(armX, armY);
+                    c.stroke();
+
+                    c.fillStyle = '#fde2c4';
+                    c.beginPath();
+                    c.arc(armX, armY, 2.4, 0, Math.PI * 2);
+                    c.fill();
+
+                    // Phone during selfie
+                    if (action === 'selfie') {
+                        c.fillStyle = '#0f172a';
+                        c.beginPath();
+                        c.roundRect(armX - 1, armY - 6, 4.4, 7.6, 1.2);
+                        c.fill();
+                        c.fillStyle = '#38bdf8';
+                        c.fillRect(armX - 0.3, armY - 5, 3, 5.4);
+                    }
+
+                    // Head
+                    c.fillStyle = '#fde2c4';
+                    c.beginPath();
+                    c.arc(0, -33, 6.9, 0, Math.PI * 2);
+                    c.fill();
+
+                    // Eye, eyebrow & warm smile
+                    c.fillStyle = '#1e293b';
+                    c.beginPath();
+                    c.arc(2.8, -33.6, 1.2, 0, Math.PI * 2);
+                    c.fill();
+                    c.strokeStyle = '#3e2723';
+                    c.lineWidth = 0.9;
+                    c.beginPath();
+                    c.moveTo(1.2, -35.6);
+                    c.lineTo(4.2, -35.8);
+                    c.stroke();
+                    c.strokeStyle = '#7c2d12';
+                    c.lineWidth = 1;
+                    c.beginPath();
+                    c.arc(2.1, -31.1, 2.3, 0.1, Math.PI * 0.72);
+                    c.stroke();
+
+                    // Traditional Kurdish Jamana / Meshki headwrap (جامانە)
+                    c.fillStyle = '#1e293b';
+                    c.beginPath();
+                    c.arc(0, -34.8, 7.3, Math.PI, 0);
+                    c.fill();
+
+                    c.fillStyle = '#f8fafc';
+                    c.beginPath();
+                    c.roundRect(-8, -38.2, 16, 4.6, 2.3);
+                    c.fill();
+                    c.strokeStyle = '#1e293b';
+                    c.lineWidth = 1.1;
+                    c.setLineDash([2.2, 1.8]);
+                    c.beginPath();
+                    c.moveTo(-6.8, -35.9);
+                    c.lineTo(6.8, -35.9);
+                    c.stroke();
+                    c.setLineDash([]);
+                } else {
+                    // ---------- کچ: جلی کوردی زەردی گەش و ڕازاوە (کراس و سەخمە و پشتێنی زێڕ و کڵاو) ----------
+                    const dressSway = (action === 'walk' || action === 'roll') ? Math.sin(walkPhase) * 2.5 : 0;
+
+                    // Flowing floor-length yellow Kurdish dress (کراس - bright golden yellow)
+                    const dressGrad = c.createLinearGradient(-10, -24, 12, -1);
+                    dressGrad.addColorStop(0, '#fde047');
+                    dressGrad.addColorStop(0.55, '#facc15');
+                    dressGrad.addColorStop(1, '#eab308');
+                    c.fillStyle = dressGrad;
+                    c.beginPath();
+                    c.moveTo(-6.8, -24.5);
+                    c.lineTo(6.8, -24.5);
+                    c.lineTo(12 + dressSway, -1.5);
+                    c.lineTo(-12 + dressSway, -1.5);
+                    c.closePath();
+                    c.fill();
+
+                    // Soft vertical dress pleats
+                    c.strokeStyle = 'rgba(180, 83, 9, 0.25)';
+                    c.lineWidth = 0.8;
+                    for (const px of [-4, 0, 4]) {
+                        c.beginPath();
+                        c.moveTo(px * 0.8, -14.5);
+                        c.lineTo(px * 1.6 + dressSway, -2);
+                        c.stroke();
+                    }
+
+                    // Gold embroidered bottom hem border
+                    c.strokeStyle = '#b45309';
+                    c.lineWidth = 1.4;
+                    c.beginPath();
+                    c.moveTo(-11 + dressSway, -4);
+                    c.lineTo(11 + dressSway, -4);
+                    c.stroke();
+
+                    // Delicate golden dots along hem
+                    c.fillStyle = '#fffbeb';
+                    for (const dx of [-7, -3.5, 0, 3.5, 7]) {
+                        c.beginPath();
+                        c.arc(dx + dressSway * 0.9, -2.7, 0.8, 0, Math.PI * 2);
+                        c.fill();
+                    }
+
+                    // Embroidered velvet short vest (سەخمە - deep amber/burgundy with gold trim)
+                    c.fillStyle = '#92400e';
+                    c.beginPath();
+                    c.roundRect(-7, -25.8, 14, 11.2, 3.5);
+                    c.fill();
+                    c.strokeStyle = '#fde047';
+                    c.lineWidth = 1.2;
+                    c.stroke();
+                    // Gold front seam + tiny buttons
+                    c.beginPath();
+                    c.moveTo(0, -25.5);
+                    c.lineTo(0, -14.8);
+                    c.stroke();
+
+                    // Ornate golden Kurdish waist belt (پشتێنی زێڕ)
+                    c.fillStyle = '#f59e0b';
+                    c.beginPath();
+                    c.roundRect(-7.8, -15.6, 15.6, 3.2, 1.5);
+                    c.fill();
+                    c.fillStyle = '#fef08a';
+                    c.beginPath();
+                    c.arc(0, -14, 2, 0, Math.PI * 2);
+                    c.fill();
+
+                    // Flowing sheer yellow Kurdish sleeve (فەقێیانە)
+                    c.strokeStyle = '#fde047';
+                    c.lineWidth = 4;
+                    c.lineCap = 'round';
+                    let armX = 8.5, armY = -17.5;
+                    if (action === 'roll') {
+                        armX = 11; armY = -15 + Math.sin(walkPhase * 2) * 1.6;
+                    } else if (action === 'throw') {
+                        armX = 12; armY = -26;
+                    } else if (action === 'cheer') {
+                        armX = 9; armY = -31 + Math.sin(walkPhase) * 2;
+                    } else if (action === 'bye') {
+                        armX = 10 + Math.sin(now * 0.011 + 1.0) * 3.5;
+                        armY = -32.5 + Math.cos(now * 0.011 + 1.0) * 1.5;
+                    } else if (action === 'duck') {
+                        armX = 9; armY = -15;
+                    } else if (action === 'pose') {
+                        armX = 8; armY = -26.5;
+                    }
+                    c.beginPath();
+                    c.moveTo(4.2, -22.5);
+                    c.lineTo(armX, armY);
+                    c.stroke();
+
+                    // Draped silk feqiyane wing under arm
+                    c.fillStyle = 'rgba(254, 240, 138, 0.58)';
+                    c.beginPath();
+                    c.moveTo(4.2, -22);
+                    c.lineTo(armX, armY);
+                    c.lineTo(armX - 3, armY + 9);
+                    c.closePath();
+                    c.fill();
+
+                    // Hand
+                    c.fillStyle = '#fde2c4';
+                    c.beginPath();
+                    c.arc(armX, armY, 2.2, 0, Math.PI * 2);
+                    c.fill();
+
+                    // Long silky dark hair behind shoulder
+                    c.fillStyle = '#1c1917';
+                    c.beginPath();
+                    c.ellipse(-2.8, -28.5, 5.4, 8.6, 0.14, 0, Math.PI * 2);
+                    c.fill();
+
+                    // Head
+                    c.fillStyle = '#fde2c4';
+                    c.beginPath();
+                    c.arc(0, -32.5, 6.7, 0, Math.PI * 2);
+                    c.fill();
+
+                    // Rosy cheek, eye & smile
+                    c.fillStyle = 'rgba(244, 63, 94, 0.32)';
+                    c.beginPath();
+                    c.arc(3.5, -31, 1.8, 0, Math.PI * 2);
+                    c.fill();
+                    c.fillStyle = '#1e293b';
+                    c.beginPath();
+                    c.arc(2.8, -33.2, 1.15, 0, Math.PI * 2);
+                    c.fill();
+                    c.strokeStyle = '#9f1239';
+                    c.lineWidth = 1;
+                    c.beginPath();
+                    c.arc(2, -30.7, 2.1, 0.1, Math.PI * 0.72);
+                    c.stroke();
+
+                    // Yellow Kurdish headscarf/kllaw with golden coin headband (کڵاو و زێڕ)
+                    c.fillStyle = '#fef08a';
+                    c.beginPath();
+                    c.arc(0, -34.6, 7.3, Math.PI, 0);
+                    c.fill();
+                    c.strokeStyle = '#ca8a04';
+                    c.lineWidth = 0.8;
+                    c.stroke();
+
+                    // Little golden coins along forehead band
+                    c.fillStyle = '#f59e0b';
+                    for (const cx of [-4.2, -1.5, 1.5, 4.2]) {
+                        c.beginPath();
+                        c.arc(cx, -34.6, 1.25, 0, Math.PI * 2);
+                        c.fill();
                     }
                 }
-                requestAnimationFrame(renderFlag);
+
+                // Snow hit puff
+                if (hitFlash > 0) {
+                    c.fillStyle = `rgba(255,255,255,${hitFlash.toFixed(2)})`;
+                    c.beginPath();
+                    c.arc(2, -28, 7 * hitFlash, 0, Math.PI * 2);
+                    c.fill();
+                }
+
+                c.restore();
             }
 
-            requestAnimationFrame(renderFlag);
+            function drawSnowball(x, y, r, outline) {
+                if (r <= 0.5) return;
+                c.save();
+                c.fillStyle = '#ffffff';
+                c.strokeStyle = outline ? 'rgba(148, 163, 184, 0.55)' : 'rgba(203, 213, 225, 0.6)';
+                c.lineWidth = 1;
+                c.shadowColor = 'rgba(100, 116, 139, 0.25)';
+                c.shadowBlur = 4;
+                c.beginPath();
+                c.arc(x, y, r, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+
+                c.shadowBlur = 0;
+                c.fillStyle = 'rgba(255,255,255,0.95)';
+                c.beginPath();
+                c.arc(x - r * 0.28, y - r * 0.28, r * 0.3, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+            }
+
+            function drawSnowman(cx, groundY, opts) {
+                const { bottom = 0, middle = 0, head = 0, extras = 0, wiggle = 0 } = opts;
+                if (bottom <= 0) return;
+
+                c.save();
+                c.translate(cx, groundY);
+                c.rotate(wiggle);
+
+                const bR = 13.5 * bottom;
+                const mR = 10 * middle;
+                const hR = 7.4 * head;
+
+                const bY = -bR + 2;
+                const mY = bY - bR - mR * 0.72;
+                const hY = mY - mR - hR * 0.74;
+
+                c.fillStyle = 'rgba(71, 85, 105, 0.24)';
+                c.beginPath();
+                c.ellipse(0, 2, bR * 1.1, 3.5, 0, 0, Math.PI * 2);
+                c.fill();
+
+                if (bottom > 0.05) drawSnowball(0, bY, bR, true);
+                if (middle > 0.05) drawSnowball(0, mY, mR, true);
+
+                if (extras > 0.1 && middle > 0.8) {
+                    c.save();
+                    c.globalAlpha = extras;
+                    c.strokeStyle = '#78350f';
+                    c.lineWidth = 2.2;
+                    c.lineCap = 'round';
+                    c.beginPath();
+                    c.moveTo(-mR + 1, mY - 1);
+                    c.lineTo(-mR - 11, mY - 8);
+                    c.moveTo(-mR - 7, mY - 5);
+                    c.lineTo(-mR - 10, mY - 11);
+                    c.stroke();
+                    c.beginPath();
+                    c.moveTo(mR - 1, mY - 1);
+                    c.lineTo(mR + 11, mY - 8);
+                    c.moveTo(mR + 7, mY - 5);
+                    c.lineTo(mR + 10, mY - 11);
+                    c.stroke();
+
+                    c.fillStyle = '#0f172a';
+                    for (const by of [mY - 3, mY + 2.5, bY - 4]) {
+                        c.beginPath();
+                        c.arc(0, by, 1.5, 0, Math.PI * 2);
+                        c.fill();
+                    }
+                    c.restore();
+                }
+
+                if (extras > 0.1 && head > 0.8) {
+                    c.save();
+                    c.globalAlpha = extras;
+                    c.fillStyle = '#e11d48';
+                    c.beginPath();
+                    c.roundRect(-8.2, hY + hR - 1.5, 16.4, 3.8, 2);
+                    c.fill();
+                    c.beginPath();
+                    c.roundRect(2.5, hY + hR + 1, 3.8, 9, 1.6);
+                    c.fill();
+                    c.restore();
+                }
+
+                if (head > 0.05) drawSnowball(0, hY, hR, true);
+
+                if (extras > 0.1 && head > 0.8) {
+                    c.save();
+                    c.globalAlpha = extras;
+
+                    c.fillStyle = '#0f172a';
+                    c.beginPath();
+                    c.arc(-2.6, hY - 1.8, 1.15, 0, Math.PI * 2);
+                    c.arc(2.6, hY - 1.8, 1.15, 0, Math.PI * 2);
+                    c.fill();
+
+                    c.fillStyle = '#f97316';
+                    c.beginPath();
+                    c.moveTo(0, hY - 0.5);
+                    c.lineTo(7.2, hY + 0.8);
+                    c.lineTo(0, hY + 2.1);
+                    c.closePath();
+                    c.fill();
+
+                    c.fillStyle = '#0f172a';
+                    for (const [sx, sy] of [[-2.5, 3.1], [0, 3.9], [2.5, 3.1]]) {
+                        c.beginPath();
+                        c.arc(sx, hY + sy, 0.75, 0, Math.PI * 2);
+                        c.fill();
+                    }
+
+                    const hatBaseY = hY - hR + 1.2;
+                    c.fillStyle = '#1e293b';
+                    c.beginPath();
+                    c.roundRect(-9.2, hatBaseY - 2, 18.4, 2.8, 1.4);
+                    c.fill();
+                    c.beginPath();
+                    c.roundRect(-6, hatBaseY - 12.5, 12, 11.2, 2);
+                    c.fill();
+                    c.fillStyle = '#e11d48';
+                    c.fillRect(-6, hatBaseY - 4.6, 12, 2.4);
+
+                    c.fillStyle = '#ffffff';
+                    c.beginPath();
+                    c.roundRect(-5.2, hatBaseY - 13.5, 10.4, 2.4, 1.2);
+                    c.fill();
+
+                    c.restore();
+                }
+
+                c.restore();
+            }
+
+            function drawSnowLedge(leftX, topY, width) {
+                const isLight = document.body.getAttribute('data-theme') === 'light';
+                c.save();
+                c.fillStyle = '#ffffff';
+                if (isLight) {
+                    c.shadowColor = 'rgba(100, 116, 139, 0.28)';
+                    c.shadowBlur = 4;
+                } else {
+                    c.shadowColor = 'rgba(255, 255, 255, 0.45)';
+                    c.shadowBlur = 6;
+                }
+
+                c.beginPath();
+                c.moveTo(leftX + 18, topY + 6);
+                const bumps = 9;
+                for (let i = 0; i <= bumps; i++) {
+                    const bx = leftX + 18 + (width - 36) * (i / bumps);
+                    const bh = (i % 2 === 0 ? 5.5 : 3.2);
+                    if (i === 0) c.lineTo(bx, topY + 6 - bh);
+                    else c.quadraticCurveTo(bx - (width - 36) / (bumps * 2), topY + 6 - bh - 3, bx, topY + 6 - bh);
+                }
+                c.lineTo(leftX + width - 18, topY + 9);
+                c.quadraticCurveTo(leftX + width * 0.5, topY + 13, leftX + 18, topY + 9);
+                c.closePath();
+                c.fill();
+                c.restore();
+            }
+
+            // Mini polaroid photo beside "Ērest grocery" showing the yellow & brown Kurdish couple + snowman
+            function drawMiniPolaroid(px, py, scale, rot) {
+                c.save();
+                c.translate(px, py);
+                c.rotate(rot);
+                c.scale(scale, scale);
+
+                const pw = 54;
+                const ph = 46;
+                c.shadowColor = 'rgba(0, 0, 0, 0.32)';
+                c.shadowBlur = 10;
+                c.shadowOffsetY = 3;
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.roundRect(-pw * 0.5, -ph * 0.5, pw, ph, 5);
+                c.fill();
+                c.shadowBlur = 0;
+                c.shadowOffsetY = 0;
+
+                const ix = -pw * 0.5 + 3.5;
+                const iy = -ph * 0.5 + 3.5;
+                const iw = pw - 7;
+                const ih = ph - 12;
+
+                c.save();
+                c.beginPath();
+                c.roundRect(ix, iy, iw, ih, 2.5);
+                c.clip();
+
+                const bg = c.createLinearGradient(0, iy, 0, iy + ih);
+                bg.addColorStop(0, '#1e3a8a');
+                bg.addColorStop(1, '#bae6fd');
+                c.fillStyle = bg;
+                c.fillRect(ix, iy, iw, ih);
+
+                c.fillStyle = '#ffffff';
+                c.fillRect(ix, iy + ih - 7, iw, 7);
+
+                c.fillStyle = 'rgba(255,255,255,0.85)';
+                for (const [fx, fy] of [[-14, -10], [-4, -14], [10, -11], [16, -6], [-18, -2]]) {
+                    c.beginPath();
+                    c.arc(fx, fy, 1.0, 0, Math.PI * 2);
+                    c.fill();
+                }
+
+                c.save();
+                c.translate(12, iy + ih - 6);
+                c.scale(0.45, 0.45);
+                drawSnowman(0, 0, { bottom: 1, middle: 1, head: 1, extras: 1, wiggle: 0 });
+                c.restore();
+
+                c.save();
+                c.translate(-12, iy + ih - 5);
+                c.scale(0.53, 0.53);
+                drawKurdishPerson(0, 0, { gender: 'girl', dir: 1, action: 'pose', now: 0 });
+                c.restore();
+
+                c.save();
+                c.translate(-1, iy + ih - 5);
+                c.scale(0.53, 0.53);
+                drawKurdishPerson(0, 0, { gender: 'boy', dir: -1, action: 'selfie', now: 0 });
+                c.restore();
+
+                c.restore();
+
+                c.fillStyle = '#b30000';
+                c.font = 'bold 6.5px sans-serif';
+                c.textAlign = 'center';
+                c.fillText('2027 ♥', 0, ph * 0.5 - 2.6);
+
+                c.restore();
+            }
+
+            function drawCameraFlash(fx, fy, strength) {
+                if (strength <= 0.01) return;
+                c.save();
+                const grad = c.createRadialGradient(fx, fy, 2, fx, fy, 110 * strength);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${strength.toFixed(3)})`);
+                grad.addColorStop(0.35, `rgba(254, 249, 195, ${(strength * 0.72).toFixed(3)})`);
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                c.fillStyle = grad;
+                c.beginPath();
+                c.arc(fx, fy, 110 * strength, 0, Math.PI * 2);
+                c.fill();
+
+                c.fillStyle = `rgba(255, 255, 255, ${(strength * 0.38).toFixed(3)})`;
+                c.fillRect(0, 0, cW, cH);
+
+                c.translate(fx, fy);
+                c.fillStyle = `rgba(255, 255, 255, ${strength.toFixed(3)})`;
+                for (let i = 0; i < 2; i++) {
+                    c.rotate(i * Math.PI * 0.5);
+                    c.beginPath();
+                    c.moveTo(0, -28 * strength);
+                    c.lineTo(3.2 * strength, 0);
+                    c.lineTo(0, 28 * strength);
+                    c.lineTo(-3.2 * strength, 0);
+                    c.closePath();
+                    c.fill();
+                }
+                c.restore();
+            }
+
+            function loop(now) {
+                c.clearRect(0, 0, cW, cH);
+
+                const active = (typeof isBetaSnowMode !== 'undefined' && isBetaSnowMode) &&
+                               !(typeof isRoverOpen !== 'undefined' && isRoverOpen);
+
+                if (!active) {
+                    requestAnimationFrame(loop);
+                    return;
+                }
+
+                // Start ONCE per page load (do NOT replay until page refresh!)
+                if (!sceneStarted) {
+                    sceneStarted = true;
+                    sceneStart = now;
+                }
+
+                const calc = document.querySelector('#calculator-view .lexus-led-wrapper');
+                const brandEl = document.getElementById('brandTitle');
+                if (!calc) {
+                    requestAnimationFrame(loop);
+                    return;
+                }
+
+                const cr = calc.getBoundingClientRect();
+                if (cr.width <= 0) {
+                    requestAnimationFrame(loop);
+                    return;
+                }
+
+                const groundY = cr.top + 3;
+                const centerX = cr.left + cr.width * 0.5;
+                const leftEdge = cr.left + 44;
+                const rightEdge = cr.right - 44;
+
+                let photoDockX = centerX + 55;
+                let photoDockY = cr.top - 78;
+                if (brandEl) {
+                    const br = brandEl.getBoundingClientRect();
+                    photoDockX = br.right + 42;
+                    photoDockY = br.top + br.height * 0.5;
+                }
+
+                drawSnowLedge(cr.left, cr.top, cr.width);
+
+                // Linear elapsed time (no modulo loop!)
+                const t = now - sceneStart;
+
+                let boy = { gender: 'boy', x: leftEdge, dir: 1, action: 'idle', jumpY: 0, walkPhase: now * 0.012, hitFlash: 0, holdFlag: false, now };
+                let girl = { gender: 'girl', x: rightEdge, dir: -1, action: 'idle', jumpY: 0, walkPhase: now * 0.012 + 1.2, hitFlash: 0, holdFlag: false, now };
+                let snowman = { bottom: 0, middle: 0, head: 0, extras: 0, wiggle: 0 };
+                let flashStrength = 0;
+                let flashPos = { x: centerX, y: groundY - 34 };
+                let flyingPhotoProgress = -1;
+
+                if (t < 3000) {
+                    // Phase 1a: Roll snowballs toward center
+                    const p = ease(t / 3000);
+                    boy.x = lerp(leftEdge, centerX - 30, p);
+                    boy.action = 'roll';
+                    boy.dir = 1;
+                    const ball1R = lerp(4, 13.5, p);
+                    drawSnowball(boy.x + 15 + ball1R * 0.35, groundY - ball1R + 2, ball1R, true);
+
+                    girl.x = lerp(rightEdge, centerX + 30, p);
+                    girl.action = 'roll';
+                    girl.dir = -1;
+                    const ball2R = lerp(3.5, 10, p);
+                    drawSnowball(girl.x - 15 - ball2R * 0.35, groundY - ball2R + 2, ball2R, true);
+                } else if (t < 5200) {
+                    // Phase 1b: Stack bottom & middle balls
+                    const p = ease((t - 3000) / 2200);
+                    boy.x = centerX - 32;
+                    boy.dir = 1;
+                    boy.action = p < 0.7 ? 'roll' : 'idle';
+                    girl.x = centerX + 32;
+                    girl.dir = -1;
+                    girl.action = p < 0.7 ? 'throw' : 'idle';
+
+                    snowman.bottom = 1;
+                    if (p < 0.5) {
+                        const lift = p / 0.5;
+                        drawSnowball(lerp(centerX + 22, centerX, lift), lerp(groundY - 8, groundY - 31, lift) - Math.sin(lift * Math.PI) * 14, 10, true);
+                    } else {
+                        snowman.middle = 1;
+                    }
+                } else if (t < 7200) {
+                    // Phase 1c: Place head & decorate snowman
+                    const p = ease((t - 5200) / 2000);
+                    boy.x = centerX - 34;
+                    boy.dir = 1;
+                    boy.action = p < 0.55 ? 'throw' : 'cheer';
+                    girl.x = centerX + 34;
+                    girl.dir = -1;
+                    girl.action = p < 0.7 ? 'throw' : 'cheer';
+
+                    snowman.bottom = 1;
+                    snowman.middle = 1;
+                    if (p < 0.45) {
+                        const lift = p / 0.45;
+                        drawSnowball(lerp(centerX - 20, centerX, lift), lerp(groundY - 22, groundY - 46, lift) - Math.sin(lift * Math.PI) * 12, 7.4, true);
+                    } else {
+                        snowman.head = 1;
+                        snowman.extras = clamp((p - 0.45) / 0.45, 0, 1);
+                    }
+                } else if (t < 8800) {
+                    // Phase 1d: Celebrate and move to sides
+                    snowman = { bottom: 1, middle: 1, head: 1, extras: 1, wiggle: Math.sin(now * 0.01) * 0.04 };
+                    const p = (t - 7200) / 1600;
+                    boy.x = lerp(centerX - 34, leftEdge + 10, ease(p));
+                    boy.dir = p < 0.4 ? 1 : -1;
+                    boy.action = p < 0.45 ? 'cheer' : 'walk';
+                    boy.jumpY = p < 0.45 ? -Math.abs(Math.sin(now * 0.014)) * 8 : 0;
+
+                    girl.x = lerp(centerX + 34, rightEdge - 10, ease(p));
+                    girl.dir = p < 0.4 ? -1 : 1;
+                    girl.action = p < 0.45 ? 'cheer' : 'walk';
+                    girl.jumpY = p < 0.45 ? -Math.abs(Math.sin(now * 0.014 + 0.8)) * 8 : 0;
+                } else if (t < 17800) {
+                    // Phase 2: Snowball Fight
+                    snowman = { bottom: 1, middle: 1, head: 1, extras: 1, wiggle: Math.sin(now * 0.008) * 0.03 };
+
+                    const ft = t - 8800;
+                    boy.x = leftEdge + 10 + Math.sin(ft * 0.002) * 14;
+                    boy.dir = 1;
+                    girl.x = rightEdge - 10 - Math.sin(ft * 0.0022) * 14;
+                    girl.dir = -1;
+
+                    const throwInterval = 1350;
+                    const throwIdx = Math.floor(ft / throwInterval);
+                    const localT = ft % throwInterval;
+
+                    if (throwIdx !== lastThrowIdx) {
+                        lastThrowIdx = throwIdx;
+                        const fromLeft = (throwIdx % 2 === 0);
+                        const startX = fromLeft ? boy.x + 12 : girl.x - 12;
+                        const endX = fromLeft ? girl.x : boy.x;
+                        flyingBalls.push({
+                            startX, startY: groundY - 26, endX, endY: groundY - 22,
+                            t: 0, dur: 660, arcH: 46 + Math.random() * 16
+                        });
+                    }
+
+                    const fromLeftNow = (throwIdx % 2 === 0);
+                    if (localT < 280) {
+                        if (fromLeftNow) boy.action = 'throw';
+                        else girl.action = 'throw';
+                    } else if (localT > 600 && localT < 920) {
+                        if (fromLeftNow) {
+                            girl.action = 'duck';
+                            girl.hitFlash = clamp(1 - (localT - 600) / 320, 0, 1);
+                        } else {
+                            boy.action = 'duck';
+                            boy.hitFlash = clamp(1 - (localT - 600) / 320, 0, 1);
+                        }
+                    }
+                } else if (t < 19600) {
+                    // Phase 3a: Walk close next to each other beside the snowman
+                    snowman = { bottom: 1, middle: 1, head: 1, extras: 1, wiggle: 0 };
+                    const p = ease((t - 17800) / 1800);
+                    boy.x = lerp(leftEdge + 10, centerX - 24, p);
+                    boy.dir = 1;
+                    boy.action = 'walk';
+                    girl.x = lerp(rightEdge - 10, centerX - 44, p);
+                    girl.dir = 1;
+                    girl.action = 'walk';
+                } else if (t < 21800) {
+                    // Phase 3b: Stand together, take selfie with mobile flash!
+                    snowman = { bottom: 1, middle: 1, head: 1, extras: 1, wiggle: Math.sin(now * 0.008) * 0.02 };
+                    boy.x = centerX - 24;
+                    boy.dir = 1;
+                    boy.action = 'selfie';
+                    girl.x = centerX - 44;
+                    girl.dir = 1;
+                    girl.action = 'pose';
+
+                    flashPos = { x: boy.x + 15, y: groundY - 35 };
+
+                    if (t >= 20400 && t < 21150) {
+                        const fp = (t - 20400) / 750;
+                        flashStrength = Math.sin(clamp(fp, 0, 1) * Math.PI);
+                        if (!hasTakenPhoto) {
+                            hasTakenPhoto = true;
+                            photoCapturedAt = now;
+                        }
+                    }
+
+                    if (t >= 20800) {
+                        flyingPhotoProgress = clamp((t - 20800) / 950, 0, 1);
+                    }
+                } else {
+                    // FINAL STATE (forever until page refresh): Stand beside snowman holding Kurdistan flag & waving bye-bye!
+                    snowman = { bottom: 1, middle: 1, head: 1, extras: 1, wiggle: Math.sin(now * 0.005) * 0.025 };
+                    boy.x = centerX - 26;
+                    boy.dir = 1;
+                    boy.action = 'bye';
+                    boy.holdFlag = true;
+                    girl.x = centerX - 48;
+                    girl.dir = 1;
+                    girl.action = 'bye';
+                    flyingPhotoProgress = 1;
+                }
+
+                // Draw snowman
+                drawSnowman(centerX, groundY, snowman);
+
+                // Draw boy & girl in yellow/brown Kurdish clothes
+                drawKurdishPerson(girl.x, groundY, girl);
+                drawKurdishPerson(boy.x, groundY, boy);
+
+                // Update & draw flying snowballs
+                for (let i = flyingBalls.length - 1; i >= 0; i--) {
+                    const b = flyingBalls[i];
+                    b.t += 16.7;
+                    const u = clamp(b.t / b.dur, 0, 1);
+                    const bx = lerp(b.startX, b.endX, u);
+                    const by = lerp(b.startY, b.endY, u) - Math.sin(u * Math.PI) * b.arcH;
+                    drawSnowball(bx, by, 4.4, true);
+
+                    if (u >= 1) {
+                        spawnPuff(bx, by, 10);
+                        flyingBalls.splice(i, 1);
+                    }
+                }
+
+                // Update & draw snow puff splashes
+                for (let i = snowPuffs.length - 1; i >= 0; i--) {
+                    const p = snowPuffs[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.14;
+                    p.life -= 0.032;
+                    if (p.life <= 0) {
+                        snowPuffs.splice(i, 1);
+                        continue;
+                    }
+                    c.save();
+                    c.globalAlpha = p.life;
+                    c.fillStyle = '#ffffff';
+                    c.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+                    c.lineWidth = 0.6;
+                    c.beginPath();
+                    c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    c.fill();
+                    c.stroke();
+                    c.restore();
+                }
+
+                // Mini photo next to "Ērest grocery"
+                if (flyingPhotoProgress >= 0 && flyingPhotoProgress < 1) {
+                    const ep = ease(flyingPhotoProgress);
+                    const px = lerp(centerX - 18, photoDockX, ep);
+                    const py = lerp(groundY - 30, photoDockY, ep) - Math.sin(ep * Math.PI) * 24;
+                    const sc = lerp(1.35, 0.92, ep);
+                    const rot = lerp(-0.14, 0.05, ep);
+                    drawMiniPolaroid(px, py, sc, rot);
+                } else if (hasTakenPhoto) {
+                    drawMiniPolaroid(photoDockX, photoDockY, 0.92, 0.05);
+                }
+
+                drawCameraFlash(flashPos.x, flashPos.y, flashStrength);
+
+                requestAnimationFrame(loop);
+            }
+
+            requestAnimationFrame(loop);
         })();
     </script>
 </body>
