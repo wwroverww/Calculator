@@ -804,6 +804,31 @@
             width: 100%;
         }
 
+
+        .display.discount-active {
+            align-items: stretch;
+            gap: 6px;
+        }
+
+        .display.discount-active #sub-display {
+            font-size: 19px;
+            font-weight: 800;
+            color: #000000;
+            direction: rtl;
+            text-align: right;
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 6px;
+            margin-bottom: 2px;
+        }
+
+        .display.discount-active #main-display {
+            font-size: 27px;
+            font-weight: 900;
+            color: #000000;
+            direction: rtl;
+            text-align: right;
+        }
+
         #main-display {
             font-size: 32px;
             color: var(--main-text);
@@ -864,11 +889,12 @@
         }
 
         .buttons .discount-btn {
-            color: var(--discount-text);
-            background: var(--discount-bg);
-            border: 1px solid var(--discount-border);
+            color: #ffffff;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border: 1px solid #ef4444;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
             font-weight: bold;
-            font-size: 15px;
+            font-size: 16px;
             height: 50px;
             border-radius: 16px !important;
             width: 100% !important;
@@ -2177,8 +2203,7 @@
                     <div id="main-display">0</div>
                 </div>
                 <div class="buttons">
-                    <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(5); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %5 </button>
-                    <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(10); this.blur();" style="grid-column: span 2; width: 100%;"> داشکانی %10 </button>
+                    <button type="button" class="discount-btn" tabindex="-1" onclick="applyDiscount(5); this.blur();" style="grid-column: span 4; width: 100%;"> داشکانی %5 </button>
 
                     <button type="button" class="operator" tabindex="-1" data-action="clear" id="clear">AC</button>
                     <button type="button" class="operator" tabindex="-1" data-action="delete">⌫</button>
@@ -2492,6 +2517,7 @@
         }
 
         logoBtn.addEventListener('click', () => {
+            clearDiscountDisplayStyle();
             subDisplay.style.fontSize = '11px';
             subDisplay.innerText = 'angilos by rover';
             mainDisplay.innerText = 'ērest grocery';
@@ -2500,7 +2526,15 @@
             logoBtn.blur();
         });
 
+        function clearDiscountDisplayStyle() {
+            const displayBox = document.querySelector('.display');
+            if (displayBox) displayBox.classList.remove('discount-active');
+            subDisplay.style.fontSize = '';
+            mainDisplay.style.fontSize = '32px';
+        }
+
         function handleNumber(num) {
+            clearDiscountDisplayStyle();
             if (showingCredits) {
                 subDisplay.innerText = '';
                 mainDisplay.innerText = '0';
@@ -2521,6 +2555,7 @@
         }
 
         function handleAction(action) {
+            clearDiscountDisplayStyle();
             if (showingCredits) {
                 subDisplay.innerText = '';
                 mainDisplay.innerText = '0';
@@ -2626,9 +2661,12 @@
             let discountAmount = (amount * percentage) / 100;
             let finalTotal = amount - discountAmount;
 
+            const displayBox = document.querySelector('.display');
+            if (displayBox) displayBox.classList.add('discount-active');
+            subDisplay.style.fontSize = '';
             subDisplay.innerText = `داشکان (${percentage}%): ${discountAmount.toLocaleString('en')}`;
-            mainDisplay.style.fontSize = '32px';
-            mainDisplay.innerText = finalTotal.toLocaleString('en');
+            mainDisplay.style.fontSize = '';
+            mainDisplay.innerText = `وەرگرتن: ${finalTotal.toLocaleString('en')}`;
             currentInput = finalTotal.toString();
         }
 
