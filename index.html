@@ -743,6 +743,180 @@
             overflow-y: auto;
         }
 
+        .shift-picker-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .shift-pick-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--container-border);
+            background: rgba(127, 127, 127, 0.08);
+            color: var(--main-text);
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .shift-pick-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .shift-pick-btn.is-a {
+            border-color: #16a34a;
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.2), rgba(21, 128, 61, 0.12));
+        }
+        .shift-pick-btn.is-a:hover {
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.38);
+        }
+
+        .shift-pick-btn.is-b {
+            border-color: #2563eb;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(29, 78, 216, 0.12));
+        }
+        .shift-pick-btn.is-b:hover {
+            box-shadow: 0 0 18px rgba(59, 130, 246, 0.38);
+        }
+
+        .shift-pick-btn.is-c {
+            border-color: #7c3aed;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(109, 40, 217, 0.12));
+        }
+        .shift-pick-btn.is-c:hover {
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.38);
+        }
+
+        .shift-pick-code {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        .shift-pick-btn.is-a .shift-pick-code { background: #16a34a; }
+        .shift-pick-btn.is-b .shift-pick-code { background: #2563eb; }
+        .shift-pick-btn.is-c .shift-pick-code { background: #7c3aed; }
+
+        .shift-pick-btn.is-r {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.14));
+        }
+        .shift-pick-btn.is-r:hover {
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.42);
+        }
+        .shift-pick-btn.is-r .shift-pick-code { background: #d97706; }
+
+        .shift-pick-btn.is-outside-hours {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .shift-pick-sub {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            opacity: 0.78;
+            direction: ltr;
+            text-align: right;
+            margin-top: 2px;
+        }
+
+        .top-left-controls > button.btn-admin-r {
+            display: none;
+            background: linear-gradient(135deg, #111827 0%, #374151 100%);
+            color: #fbbf24;
+            border: 1.5px solid #f59e0b;
+            border-radius: 999px;
+            padding: 7px 15px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.35), 0 0 14px rgba(245, 158, 11, 0.38);
+        }
+        .top-left-controls > button.btn-admin-r.visible {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #admin-data-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 70;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+        #admin-data-overlay.active {
+            display: flex;
+        }
+        .admin-data-card {
+            width: 680px;
+            max-width: 96vw;
+            max-height: 90vh;
+            background: var(--container-bg);
+            color: var(--main-text);
+            border: 1.5px solid #f59e0b;
+            border-radius: 22px;
+            box-shadow: inset 0 0 32px rgba(245, 158, 11, 0.14), 0 0 28px rgba(245, 158, 11, 0.25), 0 24px 60px rgba(0, 0, 0, 0.48);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            direction: rtl;
+        }
+        .admin-data-body {
+            padding: 12px 18px 14px;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .admin-sec-block {
+            border: 1px solid var(--container-border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: rgba(127, 127, 127, 0.05);
+        }
+        .admin-sec-head {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shift-back-link {
+            background: transparent;
+            border: none;
+            color: #f59e0b;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            padding: 2px 0;
+        }
+
+        .shift-back-link:hover {
+            text-decoration: underline;
+        }
+
         .shift-active-banner {
             background: rgba(245, 158, 11, 0.14);
             border: 1px solid rgba(245, 158, 11, 0.45);
@@ -1058,70 +1232,119 @@
             body.print-section-only #section-print-sheet {
                 display: block !important;
                 visibility: visible !important;
-                width: 100%;
-                max-width: 780px;
-                margin: 0 auto;
-                padding: 20px;
+                width: 82mm !important;
+                max-width: 88mm !important;
+                margin: 0 auto !important;
+                padding: 4mm 3mm !important;
                 direction: rtl;
-                color: #000000;
+                color: #000000 !important;
+                background: #ffffff !important;
                 font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+                font-weight: 400;
+                line-height: 1.4;
             }
-            .sps-header {
-                border-bottom: 2px solid #000000;
-                padding-bottom: 10px;
-                margin-bottom: 14px;
-                display: flex;
-                justify-content: space-between;
-                align-items: baseline;
-                gap: 12px;
+            .sps-receipt-head {
+                text-align: center;
+                border-bottom: 1px dashed #000000;
+                padding-bottom: 6px;
+                margin-bottom: 6px;
             }
-            .sps-title {
-                font-size: 22px;
-                font-weight: 900;
+            .sps-store {
+                font-size: 15px;
+                font-weight: 700;
                 margin: 0;
+                letter-spacing: 0.2px;
+            }
+            .sps-shift {
+                font-size: 13px;
+                font-weight: 400;
+                margin-top: 2px;
+            }
+            .sps-sec-title {
+                font-size: 13px;
+                font-weight: 700;
+                margin-top: 2px;
             }
             .sps-meta {
-                font-size: 12px;
-                color: #333333;
-            }
-            .sps-summary {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin-bottom: 14px;
-            }
-            .sps-stat {
-                border: 1px solid #000000;
-                border-radius: 8px;
-                padding: 8px 12px;
-                min-width: 130px;
-            }
-            .sps-stat-label {
-                font-size: 11px;
-                color: #333333;
-            }
-            .sps-stat-value {
-                font-size: 16px;
-                font-weight: 900;
+                font-size: 10px;
+                font-weight: 400;
+                color: #000000;
+                margin-top: 2px;
                 direction: ltr;
-                text-align: right;
             }
             .sps-table {
                 width: 100%;
                 border-collapse: collapse;
-                font-size: 13px;
+                font-size: 11px;
+                font-weight: 400;
             }
             .sps-table th,
             .sps-table td {
-                border: 1px solid #333333;
-                padding: 7px 8px;
+                border: 1px solid #000000;
+                padding: 4px 4px;
                 text-align: right;
+                font-weight: 400;
+                vertical-align: middle;
             }
             .sps-table th {
-                background: #f1f5f9 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                font-weight: 800;
+                font-weight: 700;
+                font-size: 10.5px;
+                background: #ffffff !important;
+            }
+            .sps-table td.sps-num {
+                direction: ltr;
+                text-align: right;
+                white-space: nowrap;
+            }
+            .sps-table td.sps-idx {
+                text-align: center;
+                width: 18px;
+                font-size: 10px;
+            }
+            .sps-table td.sps-time {
+                direction: ltr;
+                text-align: center;
+                font-size: 9.5px;
+                white-space: nowrap;
+            }
+            .sps-total-box {
+                margin-top: 7px;
+                padding-top: 6px;
+                border-top: 1px dashed #000000;
+                border-bottom: 1px dashed #000000;
+                padding-bottom: 6px;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+            }
+            .sps-total-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 12px;
+                font-weight: 400;
+            }
+            .sps-total-row.is-grand {
+                font-size: 13.5px;
+                font-weight: 700;
+            }
+            .sps-total-val {
+                direction: ltr;
+                font-weight: 700;
+            }
+            .sps-thanks {
+                text-align: center;
+                margin-top: 8px;
+                font-size: 12.5px;
+                font-weight: 400;
+            }
+            .sps-credit {
+                text-align: center;
+                margin-top: 3px;
+                font-size: 9px;
+                font-weight: 400;
+                letter-spacing: 0.4px;
+                color: #222222;
             }
         }
 
@@ -2396,13 +2619,41 @@
 
         /* لە کاتی Ctrl + P هەموو شتێکی شاشە دەشاردرێتەوە بۆ ئەوەی وەسڵ دەرنەچێت، بەڵام پرینتەکە دەڕوات و چەکمەجە دەکاتەوە */
         @media print {
-            html:not(.print-dollar-receipt),
-            body:not(.print-dollar-receipt) {
+            html:not(.print-dollar-receipt):not(.print-section-only),
+            body:not(.print-dollar-receipt):not(.print-section-only) {
                 background: #ffffff !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 height: 1px !important;
                 overflow: hidden !important;
+            }
+            html.print-section-only,
+            body.print-section-only {
+                background: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            body.print-section-only > *:not(#section-print-sheet) {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            body.print-section-only #section-print-sheet {
+                display: block !important;
+                visibility: visible !important;
+                position: static !important;
+                width: 82mm !important;
+                max-width: 88mm !important;
+                height: auto !important;
+                overflow: visible !important;
+                margin: 0 auto !important;
+                padding: 4mm 3mm !important;
+                background: #ffffff !important;
+                color: #000000 !important;
             }
             html.print-dollar-receipt,
             body.print-dollar-receipt {
@@ -2937,7 +3188,11 @@
             <span class="data-count-pill" id="dataCountPill">0</span>
         </button>
 
-        <button type="button" class="btn-shift-close" id="openShiftBtn" tabindex="-1" onclick="openShiftModal()">
+        <button type="button" class="btn-admin-r" id="openAdminDataBtn" tabindex="-1" onclick="openAdminDataModal()">
+            <span>👑 R · هەموو داتاکان</span>
+        </button>
+
+        <button type="button" class="btn-shift-close" id="openShiftBtn" tabindex="-1" onclick="handleCloseShiftClick()">
             <span>🔒 داخستنی شەفت</span>
             <span class="shift-name-pill" id="activeShiftPill">بەیانیان</span>
         </button>
@@ -3010,6 +3265,24 @@
         </div>
     </div>
 
+    <!-- پەنجەرەی هەژماری R: پیشاندانی هەموو داتاکان پێکەوە -->
+    <div id="admin-data-overlay" onclick="handleAdminOverlayClick(event)">
+        <div class="admin-data-card" role="dialog" aria-modal="true" aria-labelledby="adminDataTitle">
+            <div class="data-modal-header">
+                <div>
+                    <h2 class="data-modal-title" id="adminDataTitle" style="color:#d97706;">هەموو داتاکان (٢٤ کاتژمێر)</h2>
+                    <div class="data-modal-subtitle">FIB BANK · Masrufat · Dashkan %5 · شەفتە داخراوەکان</div>
+                </div>
+                <button type="button" class="data-close-x" onclick="closeAdminDataModal()" aria-label="داخستن">✕</button>
+            </div>
+            <div class="admin-data-body" id="adminDataBody"></div>
+            <div class="data-modal-footer">
+                <button type="button" class="data-print-btn" onclick="printAdminOverview()">🖨️ پرنتی گشتی</button>
+                <button type="button" class="data-close-btn" style="background:#d97706;" onclick="closeAdminDataModal()">داخستن</button>
+            </div>
+        </div>
+    </div>
+
     <div id="section-print-sheet" aria-hidden="true"></div>
 
     <!-- پەنجەرەی داخستن و کردنەوەی شەفت (٣ شەفت: بەیانیان 123 / شەو 456 / شەو تا بەیانی 789) -->
@@ -3024,7 +3297,22 @@
             </div>
 
             <div class="shift-lock-body">
-                <div class="shift-active-banner" id="shiftActiveBanner">شەفتی ئێستا: بەیانیان</div>
+                <div class="shift-active-banner" id="shiftActiveBanner">شەفتەکەت هەڵبژێرە</div>
+
+                <div class="shift-picker-grid" id="shiftPickerGrid">
+                    <button type="button" class="shift-pick-btn is-a" id="pickShiftA" onclick="selectShiftForLogin('morning')">
+                        <span>شەفتی بەیانیان<span class="shift-pick-sub" id="shiftSubA">07:30 - 17:00</span></span>
+                        <span class="shift-pick-code">A</span>
+                    </button>
+                    <button type="button" class="shift-pick-btn is-b" id="pickShiftB" onclick="selectShiftForLogin('night')">
+                        <span>شەفتی شەوان<span class="shift-pick-sub" id="shiftSubB">15:00 - 01:00</span></span>
+                        <span class="shift-pick-code">B</span>
+                    </button>
+                    <button type="button" class="shift-pick-btn is-c" id="pickShiftC" onclick="selectShiftForLogin('overnight')">
+                        <span>شەفتی شەو تا بەیانی<span class="shift-pick-sub" id="shiftSubC">23:40 - 09:00</span></span>
+                        <span class="shift-pick-code">C</span>
+                    </button>
+                </div>
 
                 <div class="shift-summary-mini" id="shiftSummaryMini">
                     <div class="shift-mini-box">
@@ -3041,10 +3329,11 @@
                     </div>
                 </div>
 
-                <form onsubmit="submitShiftPassword(event)" style="display:flex; flex-direction:column; gap:10px;">
-                    <input type="password" inputmode="numeric" maxlength="10" class="shift-pw-input" id="shiftPasswordInput" placeholder="•••" autocomplete="off" required>
+                <form id="shiftPasswordForm" onsubmit="submitShiftPassword(event)" style="display:flex; flex-direction:column; gap:10px;">
+                    <input type="password" maxlength="12" class="shift-pw-input" id="shiftPasswordInput" placeholder="•••" autocomplete="off" required>
                     <div class="shift-err-msg" id="shiftErrorMsg"></div>
                     <button type="submit" class="shift-submit-btn" id="shiftSubmitBtn">داخستنی شەفت</button>
+                    <button type="button" class="shift-back-link" id="shiftBackBtn" onclick="backToShiftPicker()" style="display:none;">← گەڕانەوە بۆ هەڵبژاردنی شەفت</button>
                 </form>
 
                 <div class="shift-log-section">
@@ -4111,23 +4400,41 @@
         }
 
         function runSectionPrint(htmlContent) {
+            if (!htmlContent || !String(htmlContent).trim()) {
+                alert('هیچ تۆمارێک نییە بۆ پرنتکردن!');
+                return;
+            }
             const sheet = document.getElementById('section-print-sheet');
             if (!sheet) return;
             sheet.innerHTML = htmlContent;
+            document.documentElement.classList.add('print-section-only');
             document.body.classList.add('print-section-only');
             const cleanup = () => {
+                document.documentElement.classList.remove('print-section-only');
                 document.body.classList.remove('print-section-only');
                 window.removeEventListener('afterprint', cleanup);
             };
             window.addEventListener('afterprint', cleanup);
             setTimeout(() => {
                 window.print();
-                setTimeout(cleanup, 1500);
-            }, 60);
+                setTimeout(cleanup, 2500);
+            }, 80);
+        }
+
+        function getReceiptShiftCodeLabel() {
+            if (typeof activeShiftId === 'undefined') return 'شەفتی A';
+            if (activeShiftId === 'night') return 'شەفتی B';
+            if (activeShiftId === 'overnight') return 'شەفتی C';
+            if (activeShiftId === 'admin') return 'هەژماری R';
+            return 'شەفتی A';
         }
 
         function printDiscountSection() {
             const list = loadDiscountData();
+            if (list.length === 0) {
+                alert('هیچ تۆمارێک لە Dashkan %5 نییە بۆ پرنتکردن!');
+                return;
+            }
             let totalAmount = 0, totalDiscount = 0, totalNet = 0;
             for (const item of list) {
                 totalAmount += Number(item.amount) || 0;
@@ -4135,36 +4442,48 @@
                 totalNet += Number(item.finalTotal) || 0;
             }
             const now = formatDiscountTimestamp(Date.now());
+            const shiftLabel = getReceiptShiftCodeLabel();
+            // Oldest -> newest so receipt reads in chronological order
+            const ordered = list.slice().reverse();
             let rows = '';
-            if (list.length === 0) {
-                rows = '<tr><td colspan="4" style="text-align:center; padding:18px;">هیچ داشکانێک تۆمار نەکراوە</td></tr>';
-            } else {
-                for (const item of list) {
-                    const ts = formatDiscountTimestamp(item.timestamp);
-                    const pct = item.percentage || 5;
-                    rows += `<tr>
-                        <td style="direction:ltr; text-align:right;">${ts.dateStr} ${ts.timeStr}</td>
-                        <td style="direction:ltr; text-align:right;">${formatMoneyValue(item.amount)}</td>
-                        <td style="direction:ltr; text-align:right;">${formatMoneyValue(item.discount)} (${pct}%)</td>
-                        <td style="direction:ltr; text-align:right; font-weight:800;">${formatMoneyValue(item.finalTotal)}</td>
-                    </tr>`;
-                }
-            }
+            ordered.forEach((item, idx) => {
+                const ts = formatDiscountTimestamp(item.timestamp);
+                const shortTime = ts.timeStr.slice(0, 5);
+                rows += `<tr>
+                    <td class="sps-idx">${idx + 1}</td>
+                    <td class="sps-time">${shortTime}</td>
+                    <td class="sps-num">${formatMoneyValue(item.amount)}</td>
+                    <td class="sps-num">${formatMoneyValue(item.discount)}</td>
+                    <td class="sps-num">${formatMoneyValue(item.finalTotal)}</td>
+                </tr>`;
+            });
             runSectionPrint(`
-                <div class="sps-header">
-                    <h1 class="sps-title">Ērest grocery — Dashkan %5</h1>
+                <div class="sps-receipt-head">
+                    <div class="sps-store">Ērest grocery</div>
+                    <div class="sps-shift">${shiftLabel}</div>
+                    <div class="sps-sec-title">Dashkan %5</div>
                     <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
                 </div>
-                <div class="sps-summary">
-                    <div class="sps-stat"><div class="sps-stat-label">ژمارەی داشکان</div><div class="sps-stat-value">${list.length.toLocaleString('en')}</div></div>
-                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی پارە</div><div class="sps-stat-value">${formatMoneyValue(totalAmount)}</div></div>
-                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی داشکان</div><div class="sps-stat-value">${formatMoneyValue(totalDiscount)}</div></div>
-                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی وەرگرتن</div><div class="sps-stat-value">${formatMoneyValue(totalNet)}</div></div>
-                </div>
                 <table class="sps-table">
-                    <thead><tr><th>کات</th><th>بڕی پارە</th><th>داشکان</th><th>وەرگرتن</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th style="text-align:center;">#</th>
+                            <th style="text-align:center;">کات</th>
+                            <th>بڕی پارە</th>
+                            <th>داشکان</th>
+                            <th>وەرگرتن</th>
+                        </tr>
+                    </thead>
                     <tbody>${rows}</tbody>
                 </table>
+                <div class="sps-total-box">
+                    <div class="sps-total-row"><span>ژمارە:</span><span class="sps-total-val">${ordered.length.toLocaleString('en')}</span></div>
+                    <div class="sps-total-row"><span>کۆی پارە:</span><span class="sps-total-val">${formatMoneyValue(totalAmount)}</span></div>
+                    <div class="sps-total-row"><span>کۆی داشکان:</span><span class="sps-total-val">${formatMoneyValue(totalDiscount)}</span></div>
+                    <div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">${formatMoneyValue(totalNet)}</span></div>
+                </div>
+                <div class="sps-thanks">زۆر سپاس</div>
+                <div class="sps-credit">by rover</div>
             `);
         }
 
@@ -4172,52 +4491,61 @@
             const cat = activeMoneyTab;
             const title = MONEY_TAB_LABELS[cat] || cat;
             const list = loadMoneyData().filter((item) => item.category === cat);
+            if (list.length === 0) {
+                alert(`هیچ تۆمارێک لە ${title} نییە بۆ پرنتکردن!`);
+                return;
+            }
             let sum = 0;
             for (const item of list) sum += Number(item.amount) || 0;
             const now = formatDiscountTimestamp(Date.now());
+            const shiftLabel = getReceiptShiftCodeLabel();
             const isMasrufat = cat === 'masrufat';
+            const ordered = list.slice().reverse();
 
             let rows = '';
-            if (list.length === 0) {
-                rows = `<tr><td colspan="${isMasrufat ? 3 : 2}" style="text-align:center; padding:18px;">هیچ تۆمارێک بۆ ${title} نییە</td></tr>`;
-            } else {
-                for (const item of list) {
-                    const ts = formatDiscountTimestamp(item.timestamp);
-                    let reasonCell = '';
-                    if (isMasrufat) {
-                        const rLabel = MASRUFAT_REASON_LABELS[item.reason] || '—';
-                        let extra = '';
-                        if (item.reason === 'market') extra = ' (تەنها کاک حسین)';
-                        else if (item.reason === 'xuardn') extra = ' (ڕۆژانی هەینی)';
-                        reasonCell = `<td>${rLabel}${extra}</td>`;
-                    }
-                    rows += `<tr>
-                        <td style="direction:ltr; text-align:right;">${ts.dateStr} ${ts.timeStr}</td>
-                        <td style="direction:ltr; text-align:right; font-weight:800;">${formatMoneyValue(item.amount)}</td>
-                        ${reasonCell}
-                    </tr>`;
+            ordered.forEach((item, idx) => {
+                const ts = formatDiscountTimestamp(item.timestamp);
+                const shortTime = ts.timeStr.slice(0, 5);
+                let reasonCell = '';
+                if (isMasrufat) {
+                    const rLabel = MASRUFAT_REASON_LABELS[item.reason] || '—';
+                    let extra = '';
+                    if (item.reason === 'market') extra = ' (کاک حسین)';
+                    else if (item.reason === 'xuardn') extra = ' (هەینی)';
+                    reasonCell = `<td>${rLabel}${extra}</td>`;
                 }
-            }
+                rows += `<tr>
+                    <td class="sps-idx">${idx + 1}</td>
+                    <td class="sps-time">${shortTime}</td>
+                    ${reasonCell}
+                    <td class="sps-num">${formatMoneyValue(item.amount)}</td>
+                </tr>`;
+            });
 
             runSectionPrint(`
-                <div class="sps-header">
-                    <h1 class="sps-title">Ērest grocery — ${title}</h1>
+                <div class="sps-receipt-head">
+                    <div class="sps-store">Ērest grocery</div>
+                    <div class="sps-shift">${shiftLabel}</div>
+                    <div class="sps-sec-title">${title}</div>
                     <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
-                </div>
-                <div class="sps-summary">
-                    <div class="sps-stat"><div class="sps-stat-label">ژمارەی تۆمار</div><div class="sps-stat-value">${list.length.toLocaleString('en')}</div></div>
-                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی ${title}</div><div class="sps-stat-value">${formatMoneyValue(sum)}</div></div>
                 </div>
                 <table class="sps-table">
                     <thead>
                         <tr>
-                            <th>کات</th>
+                            <th style="text-align:center;">#</th>
+                            <th style="text-align:center;">کات</th>
+                            ${isMasrufat ? '<th>هۆکار</th>' : ''}
                             <th>بڕی پارە</th>
-                            ${isMasrufat ? '<th>هۆکاری مەسروفات</th>' : ''}
                         </tr>
                     </thead>
                     <tbody>${rows}</tbody>
                 </table>
+                <div class="sps-total-box">
+                    <div class="sps-total-row"><span>ژمارە:</span><span class="sps-total-val">${ordered.length.toLocaleString('en')}</span></div>
+                    <div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">${formatMoneyValue(sum)}</span></div>
+                </div>
+                <div class="sps-thanks">زۆر سپاس</div>
+                <div class="sps-credit">by rover</div>
             `);
         }
 
@@ -4471,13 +4799,239 @@
         const SHIFT_LOCKED_KEY = 'erest_shift_locked_v1';
 
         const SHIFT_DEFS = [
-            { id: 'morning',   name: 'بەیانیان',      password: '123' },
-            { id: 'night',     name: 'شەو',           password: '456' },
-            { id: 'overnight', name: 'شەو تا بەیانی', password: '789' }
+            { id: 'morning',   code: 'A', name: 'بەیانیان',      password: '123', startMin: 7 * 60 + 30,  endMin: 17 * 60,     hoursText: '07:30 - 17:00' },
+            { id: 'night',     code: 'B', name: 'شەوان',         password: '456', startMin: 15 * 60,      endMin: 1 * 60,      hoursText: '15:00 - 01:00' },
+            { id: 'overnight', code: 'C', name: 'شەو تا بەیانی', password: '789', startMin: 23 * 60 + 40, endMin: 9 * 60,      hoursText: '23:40 - 09:00' },
+            { id: 'admin',     code: 'R', name: 'ئەدمین',        password: 'A99', alwaysOpen: true,                             hoursText: '24/7' }
         ];
 
+        let isAdminDataOpen = false;
+
+        function isShiftOpenNow(shiftObj) {
+            if (!shiftObj) return false;
+            if (shiftObj.alwaysOpen) return true;
+            const now = new Date();
+            const curMin = now.getHours() * 60 + now.getMinutes();
+            if (shiftObj.startMin <= shiftObj.endMin) {
+                return curMin >= shiftObj.startMin && curMin < shiftObj.endMin;
+            }
+            // Window spans midnight (e.g., 15:00 -> 01:00 or 23:40 -> 09:00)
+            return curMin >= shiftObj.startMin || curMin < shiftObj.endMin;
+        }
+
+        function updateShiftPickerAvailability() {
+            const map = { morning: ['pickShiftA', 'shiftSubA'], night: ['pickShiftB', 'shiftSubB'], overnight: ['pickShiftC', 'shiftSubC'] };
+            for (const s of SHIFT_DEFS) {
+                if (!map[s.id]) continue;
+                const [btnId, subId] = map[s.id];
+                const btn = document.getElementById(btnId);
+                const sub = document.getElementById(subId);
+                const open = isShiftOpenNow(s);
+                if (btn) btn.classList.toggle('is-outside-hours', !open);
+                if (sub) sub.innerText = open ? `${s.hoursText} (کراوەیە)` : `${s.hoursText} (داخراوە)`;
+            }
+        }
+
+        function updateAdminButtonVisibility() {
+            const admBtn = document.getElementById('openAdminDataBtn');
+            if (admBtn) {
+                admBtn.classList.toggle('visible', !isShiftScreenLocked && activeShiftId === 'admin');
+            }
+        }
+
+        function handleCloseShiftClick() {
+            // Instant close on click — no password needed to close!
+            if (isShiftScreenLocked) {
+                openShiftModal();
+                return;
+            }
+            const cur = getShiftById(activeShiftId);
+            if (cur && !cur.alwaysOpen) {
+                const totals = getCurrentShiftTotals();
+                const log = loadShiftLog();
+                log.unshift({
+                    id: Date.now().toString(36),
+                    shiftId: cur.id,
+                    shiftName: `${cur.code} · ${cur.name}`,
+                    fib: totals.fib,
+                    exp: totals.exp,
+                    disc: totals.disc,
+                    timestamp: Date.now()
+                });
+                saveShiftLog(log);
+            }
+            closeAdminDataModal();
+            isShiftScreenLocked = true;
+            pendingLoginShiftId = null;
+            saveShiftState();
+            updateAdminButtonVisibility();
+            openShiftModal();
+        }
+
+        function silentAutoCloseIfOutsideWindow() {
+            if (isShiftScreenLocked) {
+                updateShiftPickerAvailability();
+                return;
+            }
+            const cur = getShiftById(activeShiftId);
+            if (!cur || cur.alwaysOpen) return;
+            if (!isShiftOpenNow(cur)) {
+                // Silently log closing and return to shift picker with no popup
+                const totals = getCurrentShiftTotals();
+                const log = loadShiftLog();
+                log.unshift({
+                    id: Date.now().toString(36),
+                    shiftId: cur.id,
+                    shiftName: `${cur.code} · ${cur.name}`,
+                    fib: totals.fib,
+                    exp: totals.exp,
+                    disc: totals.disc,
+                    timestamp: Date.now()
+                });
+                saveShiftLog(log);
+                isShiftScreenLocked = true;
+                pendingLoginShiftId = null;
+                saveShiftState();
+                updateAdminButtonVisibility();
+                openShiftModal();
+            }
+        }
+
+        function openAdminDataModal() {
+            isAdminDataOpen = true;
+            renderAdminDataModal();
+            const ov = document.getElementById('admin-data-overlay');
+            if (ov) ov.classList.add('active');
+            const b = document.getElementById('openAdminDataBtn');
+            if (b) b.blur();
+        }
+
+        function closeAdminDataModal() {
+            isAdminDataOpen = false;
+            const ov = document.getElementById('admin-data-overlay');
+            if (ov) ov.classList.remove('active');
+        }
+
+        function handleAdminOverlayClick(e) {
+            if (e.target && e.target.id === 'admin-data-overlay') closeAdminDataModal();
+        }
+
+        function renderAdminDataModal() {
+            const body = document.getElementById('adminDataBody');
+            if (!body) return;
+            const mList = loadMoneyData();
+            const dList = loadDiscountData();
+            const sList = loadShiftLog();
+
+            const fibList = mList.filter((i) => i.category === 'fib');
+            const expList = mList.filter((i) => i.category === 'masrufat');
+            const sumFib = fibList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            const sumExp = expList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            const sumDisc = dList.reduce((a, b) => a + (Number(b.discount) || 0), 0);
+            const sumNet = sumFib - sumExp;
+
+            let htmlOut = `
+                <div class="data-summary-grid" style="padding:0;">
+                    <div class="data-stat-card"><div class="data-stat-label">FIB BANK</div><div class="data-stat-value money-stat-fib">${formatMoneyValue(sumFib)}</div></div>
+                    <div class="data-stat-card"><div class="data-stat-label">Masrufat</div><div class="data-stat-value money-stat-exp">${formatMoneyValue(sumExp)}</div></div>
+                    <div class="data-stat-card"><div class="data-stat-label">Dashkan %5</div><div class="data-stat-value is-discount">${formatMoneyValue(sumDisc)}</div></div>
+                    <div class="data-stat-card"><div class="data-stat-label">ماوە (صافی)</div><div class="data-stat-value money-stat-net">${formatMoneyValue(sumNet)}</div></div>
+                </div>`;
+
+            // Closed shifts
+            let shiftRows = sList.length === 0
+                ? '<tr><td colspan="4" style="text-align:center; padding:8px;">هیچ شەفتێک دانەخراوە</td></tr>'
+                : sList.map((e) => {
+                    const ts = formatDiscountTimestamp(e.timestamp);
+                    return `<tr><td>${e.shiftName}</td><td class="data-time-cell">${ts.timeStr.slice(0,5)}</td><td class="data-num-cell net-col">${formatMoneyValue(e.fib)}</td><td class="data-num-cell discount-col">${formatMoneyValue(e.exp)}</td></tr>`;
+                }).join('');
+            htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span>شەفتە داخراوەکان</span><span>${sList.length}</span></div><table class="data-table"><thead><tr><th>شەفت</th><th>کات</th><th>FIB</th><th>Masrufat</th></tr></thead><tbody>${shiftRows}</tbody></table></div>`;
+
+            // FIB entries
+            let fibRows = fibList.length === 0
+                ? '<tr><td colspan="2" style="text-align:center; padding:8px;">نییە</td></tr>'
+                : fibList.map((e) => {
+                    const ts = formatDiscountTimestamp(e.timestamp);
+                    return `<tr><td class="data-time-cell">${ts.timeStr.slice(0,5)}</td><td class="data-num-cell net-col">${formatMoneyValue(e.amount)}</td></tr>`;
+                }).join('');
+            htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span style="color:#16a34a;">FIB BANK</span><span>${formatMoneyValue(sumFib)}</span></div><table class="data-table"><thead><tr><th>کات</th><th>بڕی پارە</th></tr></thead><tbody>${fibRows}</tbody></table></div>`;
+
+            // Masrufat entries
+            let expRows = expList.length === 0
+                ? '<tr><td colspan="3" style="text-align:center; padding:8px;">نییە</td></tr>'
+                : expList.map((e) => {
+                    const ts = formatDiscountTimestamp(e.timestamp);
+                    const rl = MASRUFAT_REASON_LABELS[e.reason] || '—';
+                    return `<tr><td class="data-time-cell">${ts.timeStr.slice(0,5)}</td><td><span class="reason-badge">${rl}</span></td><td class="data-num-cell discount-col">${formatMoneyValue(e.amount)}</td></tr>`;
+                }).join('');
+            htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span style="color:#dc2626;">Masrufat</span><span>${formatMoneyValue(sumExp)}</span></div><table class="data-table"><thead><tr><th>کات</th><th>هۆکار</th><th>بڕی پارە</th></tr></thead><tbody>${expRows}</tbody></table></div>`;
+
+            // Dashkan entries
+            let dRows = dList.length === 0
+                ? '<tr><td colspan="4" style="text-align:center; padding:8px;">نییە</td></tr>'
+                : dList.map((e) => {
+                    const ts = formatDiscountTimestamp(e.timestamp);
+                    return `<tr><td class="data-time-cell">${ts.timeStr.slice(0,5)}</td><td class="data-num-cell">${formatMoneyValue(e.amount)}</td><td class="data-num-cell discount-col">${formatMoneyValue(e.discount)}</td><td class="data-num-cell net-col">${formatMoneyValue(e.finalTotal)}</td></tr>`;
+                }).join('');
+            htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span style="color:#dc2626;">Dashkan %5</span><span>${formatMoneyValue(sumDisc)}</span></div><table class="data-table"><thead><tr><th>کات</th><th>بڕ</th><th>داشکان</th><th>وەرگرتن</th></tr></thead><tbody>${dRows}</tbody></table></div>`;
+
+            body.innerHTML = htmlOut;
+        }
+
+        function printAdminOverview() {
+            const mList = loadMoneyData();
+            const dList = loadDiscountData();
+            const fibList = mList.filter((i) => i.category === 'fib');
+            const expList = mList.filter((i) => i.category === 'masrufat');
+            if (fibList.length === 0 && expList.length === 0 && dList.length === 0) {
+                alert('هیچ داتایەک نییە بۆ پرنتکردن!');
+                return;
+            }
+            const sumFib = fibList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            const sumExp = expList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            const sumDisc = dList.reduce((a, b) => a + (Number(b.discount) || 0), 0);
+            const now = formatDiscountTimestamp(Date.now());
+            runSectionPrint(`
+                <div class="sps-receipt-head">
+                    <div class="sps-store">Ērest grocery</div>
+                    <div class="sps-shift">ڕاپۆرتی گشتی</div>
+                    <div class="sps-sec-title">ڕاپۆرتی گشتی (٢٤ کاتژمێر)</div>
+                    <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
+                </div>
+                <div class="sps-total-box">
+                    <div class="sps-total-row"><span>FIB BANK (${fibList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumFib)}</span></div>
+                    <div class="sps-total-row"><span>Masrufat (${expList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumExp)}</span></div>
+                    <div class="sps-total-row"><span>Dashkan %5 (${dList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumDisc)}</span></div>
+                    <div class="sps-total-row is-grand"><span>ماوە (صافی):</span><span class="sps-total-val">${formatMoneyValue(sumFib - sumExp)}</span></div>
+                </div>
+                <div class="sps-thanks">زۆر سپاس</div>
+                <div class="sps-credit">by rover</div>
+            `);
+        }
+
+        // Hidden secret keyboard trigger: ABC99 (or ABC 99, case-insensitive) opens All Data dashboard
+        let abc99SecretBuffer = '';
+        document.addEventListener('keydown', (e) => {
+            if (!e.key || e.ctrlKey || e.metaKey || e.altKey) return;
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            if (e.key === ' ') return;
+            if (e.key.length === 1) {
+                abc99SecretBuffer = (abc99SecretBuffer + e.key.toUpperCase()).slice(-8);
+                if (abc99SecretBuffer.endsWith('ABC99')) {
+                    abc99SecretBuffer = '';
+                    openAdminDataModal();
+                }
+            }
+        });
+
+        // Silent time check every 15 seconds
+        setInterval(silentAutoCloseIfOutsideWindow, 15000);
+
+        const SHIFT_SESSION_KEY = 'erest_shift_session_unlocked_v1';
         let isShiftModalOpen = false;
-        let isShiftScreenLocked = false;
+        let isShiftScreenLocked = true;
+        let pendingLoginShiftId = null;
         let memoryShiftLogFallback = [];
         let activeShiftId = 'morning';
 
@@ -4486,7 +5040,8 @@
         }
 
         function getShiftByPassword(pw) {
-            return SHIFT_DEFS.find((s) => s.password === String(pw || '').trim()) || null;
+            const clean = String(pw || '').trim().toUpperCase();
+            return SHIFT_DEFS.find((s) => s.password.toUpperCase() === clean) || null;
         }
 
         function loadShiftState() {
@@ -4495,8 +5050,13 @@
                 if (savedId && SHIFT_DEFS.some((s) => s.id === savedId)) {
                     activeShiftId = savedId;
                 }
-                isShiftScreenLocked = localStorage.getItem(SHIFT_LOCKED_KEY) === '1';
-            } catch (err) {}
+                // Fresh link open => always ask for shift (A / B / C) + password
+                const sessionOk = sessionStorage.getItem(SHIFT_SESSION_KEY) === '1';
+                const hardLocked = localStorage.getItem(SHIFT_LOCKED_KEY) === '1';
+                isShiftScreenLocked = hardLocked || !sessionOk;
+            } catch (err) {
+                isShiftScreenLocked = true;
+            }
             updateActiveShiftPill();
         }
 
@@ -4504,8 +5064,33 @@
             try {
                 localStorage.setItem(SHIFT_ACTIVE_KEY, activeShiftId);
                 localStorage.setItem(SHIFT_LOCKED_KEY, isShiftScreenLocked ? '1' : '0');
+                if (isShiftScreenLocked) {
+                    sessionStorage.removeItem(SHIFT_SESSION_KEY);
+                } else {
+                    sessionStorage.setItem(SHIFT_SESSION_KEY, '1');
+                }
             } catch (err) {}
             updateActiveShiftPill();
+        }
+
+        function selectShiftForLogin(id) {
+            const target = getShiftById(id);
+            if (!isShiftOpenNow(target)) {
+                const errEl = document.getElementById('shiftErrorMsg');
+                if (errEl) errEl.innerText = `شەفتی ${target.code} تەنها لە ${target.hoursText} دەکرێتەوە.`;
+                return;
+            }
+            pendingLoginShiftId = id;
+            renderShiftModal();
+            setTimeout(() => {
+                const inp = document.getElementById('shiftPasswordInput');
+                if (inp) { inp.value = ''; inp.focus(); }
+            }, 40);
+        }
+
+        function backToShiftPicker() {
+            pendingLoginShiftId = null;
+            renderShiftModal();
         }
 
         function loadShiftLog() {
@@ -4537,7 +5122,7 @@
             const pill = document.getElementById('activeShiftPill');
             if (!pill) return;
             const s = getShiftById(activeShiftId);
-            pill.innerText = isShiftScreenLocked ? 'داخراوە' : s.name;
+            pill.innerText = isShiftScreenLocked ? 'داخراوە' : `${s.code} · ${s.name}`;
         }
 
         function getCurrentShiftTotals() {
@@ -4571,19 +5156,44 @@
             if (elD) elD.innerText = formatMoneyValue(totals.disc);
 
             if (errEl) errEl.innerText = '';
+            updateShiftPickerAvailability();
+
+            const pickerEl = document.getElementById('shiftPickerGrid');
+            const summaryEl = document.getElementById('shiftSummaryMini');
+            const pwFormEl = document.getElementById('shiftPasswordForm');
+            const backBtn = document.getElementById('shiftBackBtn');
 
             if (isShiftScreenLocked) {
-                if (titleEl) titleEl.innerText = 'کردنەوەی شەفتی نوێ';
-                if (subEl) subEl.innerText = 'پاسۆردی شەفتەکەت بنووسە بۆ دەستپێکردن';
-                if (bannerEl) bannerEl.innerText = 'شەفت داخراوە — تکایە پاسۆردی خۆت بنووسە';
-                if (submitBtn) submitBtn.innerText = 'کردنەوەی شەفت';
                 if (closeX) closeX.style.display = 'none';
+                if (summaryEl) summaryEl.style.display = 'none';
+                if (!pendingLoginShiftId) {
+                    if (titleEl) titleEl.innerText = 'هەڵبژاردنی شەفت';
+                    if (subEl) subEl.innerText = 'بۆ دەستپێکردن شەفتی خۆت هەڵبژێرە';
+                    if (bannerEl) bannerEl.innerText = 'Ērest grocery — A / B / C';
+                    if (pickerEl) pickerEl.style.display = 'grid';
+                    if (pwFormEl) pwFormEl.style.display = 'none';
+                    if (backBtn) backBtn.style.display = 'none';
+                } else {
+                    const target = getShiftById(pendingLoginShiftId);
+                    if (titleEl) titleEl.innerText = `شەفتی ${target.code} · ${target.name}`;
+                    if (subEl) subEl.innerText = 'پاسۆردی ئەم شەفتە بنووسە بۆ چوونەژوورەوە';
+                    if (bannerEl) bannerEl.innerText = `تکایە پاسۆردی شەفتی ${target.code} (${target.name}) بنووسە`;
+                    if (pickerEl) pickerEl.style.display = 'none';
+                    if (pwFormEl) pwFormEl.style.display = 'flex';
+                    if (backBtn) backBtn.style.display = 'block';
+                    if (submitBtn) submitBtn.innerText = `چوونەژوورەوە — شەفتی ${target.code}`;
+                }
             } else {
+                pendingLoginShiftId = null;
                 const cur = getShiftById(activeShiftId);
-                if (titleEl) titleEl.innerText = 'داخستنی شەفت (٣ شەفت)';
-                if (subEl) subEl.innerText = `بۆ داخستنی شەفتی ${cur.name} پاسۆردی شەفتەکەت بنووسە`;
-                if (bannerEl) bannerEl.innerText = `شەفتی ئێستا: ${cur.name}`;
-                if (submitBtn) submitBtn.innerText = `داخستنی شەفتی ${cur.name}`;
+                if (titleEl) titleEl.innerText = 'داخستنی شەفت';
+                if (subEl) subEl.innerText = `بۆ داخستنی شەفتی ${cur.code} (${cur.name}) پاسۆرد بنووسە`;
+                if (bannerEl) bannerEl.innerText = `شەفتی ئێستا: ${cur.code} · ${cur.name}`;
+                if (pickerEl) pickerEl.style.display = 'none';
+                if (summaryEl) summaryEl.style.display = 'grid';
+                if (pwFormEl) pwFormEl.style.display = 'flex';
+                if (backBtn) backBtn.style.display = 'none';
+                if (submitBtn) submitBtn.innerText = `داخستنی شەفتی ${cur.code}`;
                 if (closeX) closeX.style.display = 'inline-flex';
             }
 
@@ -4647,12 +5257,27 @@
             }
 
             if (isShiftScreenLocked) {
-                // Unlock & switch to the shift that entered its password
+                if (pendingLoginShiftId && matchedShift.id !== pendingLoginShiftId) {
+                    const target = getShiftById(pendingLoginShiftId);
+                    if (errEl) errEl.innerText = `ئەمە پاسۆردی شەفتی ${target.code} (${target.name}) نییە!`;
+                    inp.select();
+                    return;
+                }
+                if (!isShiftOpenNow(matchedShift)) {
+                    if (errEl) errEl.innerText = `شەفتی ${matchedShift.code} تەنها لە ${matchedShift.hoursText} دەکرێتەوە.`;
+                    inp.select();
+                    return;
+                }
                 activeShiftId = matchedShift.id;
+                pendingLoginShiftId = null;
                 isShiftScreenLocked = false;
                 saveShiftState();
+                updateAdminButtonVisibility();
                 inp.value = '';
                 closeShiftModal();
+                if (matchedShift.id === 'admin') {
+                    openAdminDataModal();
+                }
                 return;
             }
 
@@ -4685,6 +5310,8 @@
         }
 
         loadShiftState();
+        silentAutoCloseIfOutsideWindow();
+        updateAdminButtonVisibility();
         if (isShiftScreenLocked) {
             setTimeout(() => openShiftModal(), 40);
         }
@@ -6126,6 +6753,13 @@
                 return;
             }
 
+            if (typeof isAdminDataOpen !== 'undefined' && isAdminDataOpen) {
+                if (e.key === "Escape") {
+                    closeAdminDataModal();
+                }
+                return;
+            }
+
             if (typeof isSilkFlowersOpen !== 'undefined' && isSilkFlowersOpen) return;
             if (typeof isSnowmanBuilderOpen !== 'undefined' && isSnowmanBuilderOpen) return;
 
@@ -6736,7 +7370,14 @@
             if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
                 if (isDollarModalOpen || isReceiptEditorOpen) {
                     prepareDollarReceiptForPrint();
+                } else if (typeof isDataModalOpen !== 'undefined' && isDataModalOpen) {
+                    e.preventDefault();
+                    printDiscountSection();
+                } else if (typeof isMoneyModalOpen !== 'undefined' && isMoneyModalOpen) {
+                    e.preventDefault();
+                    printCurrentMoneySection();
                 } else {
+                    e.preventDefault();
                     clearDollarReceiptPrintMode();
                 }
                 return;
@@ -7688,7 +8329,8 @@
                                          (typeof isSnowmanBuilderOpen !== 'undefined' && isSnowmanBuilderOpen) ||
                                          (typeof isDataModalOpen !== 'undefined' && isDataModalOpen) ||
                                          (typeof isMoneyModalOpen !== 'undefined' && isMoneyModalOpen) ||
-                                         (typeof isShiftModalOpen !== 'undefined' && isShiftModalOpen);
+                                         (typeof isShiftModalOpen !== 'undefined' && isShiftModalOpen) ||
+                                         (typeof isAdminDataOpen !== 'undefined' && isAdminDataOpen);
                 if (isOverlayInFront) {
                     if (frozenAt === null) frozenAt = now;
                 } else {
