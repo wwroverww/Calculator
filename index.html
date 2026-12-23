@@ -4593,7 +4593,18 @@
             }
         }
 
-        let lastPreviewReceiptHtml = '';
+        function showPrintHintNotice() {
+            const existing = document.getElementById('print-hint-toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'print-hint-toast';
+            toast.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99;background:#111827;color:#ffffff;border:1.5px solid #f59e0b;border-radius:14px;padding:12px 18px;font-size:13.5px;font-weight:800;direction:rtl;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.5);max-width:92vw;';
+            toast.innerText = 'هیچ بەشێک نەکراوەتەوە بۆ پرنت — سەرەتا ئەو بەشەی دەتەوێت پرنتی بکەیت بکەرەوە (نرخی دۆلار / FIB BANK / Masrufat / Dashkan %5).';
+            document.body.appendChild(toast);
+            setTimeout(() => { if (toast && toast.parentNode) toast.remove(); }, 3600);
+        }
+
+                let lastPreviewReceiptHtml = '';
 
         function openReceiptPreview(htmlContent) {
             lastPreviewReceiptHtml = htmlContent;
@@ -4725,24 +4736,54 @@
                 <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div><div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>`);
         }
 
-        function previewAdminOverview() {
+        function buildGrandTotalReceiptHtml() {
+            const cfg = getSectionReceiptStyle();
             const mList = loadMoneyData();
             const dList = loadDiscountData();
-            const fibList = mList.filter((i) => i.category === 'fib');
-            const expList = mList.filter((i) => i.category === 'masrufat');
+            const fibList = mList.filter((i) => i.category === 'fib').slice().reverse();
+            const expList = mList.filter((i) => i.category === 'masrufat').slice().reverse();
+            const discList = dList.slice().reverse();
             const sumFib = fibList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
             const sumExp = expList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
-            const sumDisc = dList.reduce((a, b) => a + (Number(b.discount) || 0), 0);
+            const sumDisc = discList.reduce((a, b) => a + (Number(b.discount) || 0), 0);
+            const grandTotal = sumFib + sumDisc - sumExp;
             const now = formatDiscountTimestamp(Date.now());
-            openReceiptPreview(`
-                <div class="sps-receipt-head"><div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div><div class="sps-shift">ڕاپۆرتی گشتی</div><div class="sps-sec-title">٢٤ کاتژمێر</div><div class="sps-meta">${now.dateStr} · ${now.timeStr}</div></div>
-                <div class="sps-total-box">
-                    <div class="sps-total-row"><span>FIB BANK (${fibList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumFib)}</span></div>
-                    <div class="sps-total-row"><span>Masrufat (${expList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumExp)}</span></div>
-                    <div class="sps-total-row"><span>Dashkan %5 (${dList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumDisc)}</span></div>
-                    <div class="sps-total-row is-grand"><span>ماوە (صافی):</span><span class="sps-total-val">${formatMoneyValue(sumFib - sumExp)}</span></div>
+
+            let detailsHtml = '';
+            if (cfg.showDetailsInGrand !== false) {
+                if (fibList.length > 0) {
+                    const r = fibList.map((e, i) => `<tr><td class="sps-idx rc-dyn-idx">${i+1}</td><td class="sps-time rc-dyn-time">${formatDiscountTimestamp(e.timestamp).timeStr.slice(0,5)}</td><td class="sps-num">${formatMoneyValue(e.amount)}</td></tr>`).join('');
+                    detailsHtml += `<div class="sps-sec-title" style="margin-top:6px;">FIB BANK</div><table class="sps-table"><thead><tr><th class="rc-dyn-idx" style="text-align:center;">#</th><th class="rc-dyn-time" style="text-align:center;">کات</th><th>بڕی پارە</th></tr></thead><tbody>${r}</tbody></table>`;
+                }
+                if (discList.length > 0) {
+                    const r = discList.map((e, i) => `<tr><td class="sps-idx rc-dyn-idx">${i+1}</td><td class="sps-time rc-dyn-time">${formatDiscountTimestamp(e.timestamp).timeStr.slice(0,5)}</td><td class="sps-num">${formatMoneyValue(e.discount)}</td></tr>`).join('');
+                    detailsHtml += `<div class="sps-sec-title" style="margin-top:6px;">Dashkan %5</div><table class="sps-table"><thead><tr><th class="rc-dyn-idx" style="text-align:center;">#</th><th class="rc-dyn-time" style="text-align:center;">کات</th><th>داشکان</th></tr></thead><tbody>${r}</tbody></table>`;
+                }
+                if (expList.length > 0) {
+                    const r = expList.map((e, i) => `<tr><td class="sps-idx rc-dyn-idx">${i+1}</td><td class="sps-time rc-dyn-time">${formatDiscountTimestamp(e.timestamp).timeStr.slice(0,5)}</td><td>${MASRUFAT_REASON_LABELS[e.reason] || '—'}</td><td class="sps-num">${formatMoneyValue(e.amount)}</td></tr>`).join('');
+                    detailsHtml += `<div class="sps-sec-title" style="margin-top:6px;">Masrufat</div><table class="sps-table"><thead><tr><th class="rc-dyn-idx" style="text-align:center;">#</th><th class="rc-dyn-time" style="text-align:center;">کات</th><th>هۆکار</th><th>بڕی پارە</th></tr></thead><tbody>${r}</tbody></table>`;
+                }
+            }
+
+            return `
+                <div class="sps-receipt-head">
+                    <div class="sps-store">${escapeMoneyHtml(cfg.storeName)}</div>
+                    <div class="sps-shift">وەسڵی کۆی گشتی</div>
+                    <div class="sps-meta">${now.dateStr} · ${now.timeStr} · ${cfg.paperSize}</div>
                 </div>
-                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div><div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>`);
+                ${detailsHtml}
+                <div class="sps-total-box">
+                    <div class="sps-total-row"><span>FIB BANK:</span><span class="sps-total-val">${formatMoneyValue(sumFib)}</span></div>
+                    <div class="sps-total-row"><span>Dashkan %5:</span><span class="sps-total-val">${formatMoneyValue(sumDisc)}</span></div>
+                    <div class="sps-total-row"><span>Masrufat:</span><span class="sps-total-val">${formatMoneyValue(sumExp)}</span></div>
+                    <div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">${formatMoneyValue(grandTotal)}</span></div>
+                </div>
+                <div class="sps-thanks">${escapeMoneyHtml(cfg.thanksText)}</div>
+                <div class="sps-credit">${escapeMoneyHtml(cfg.creditText)}</div>`;
+        }
+
+        function previewAdminOverview() {
+            openReceiptPreview(buildGrandTotalReceiptHtml());
         }
 
                 function runSectionPrint(htmlContent) {
@@ -4750,9 +4791,28 @@
                 alert('هیچ تۆمارێک نییە بۆ پرنتکردن!');
                 return;
             }
+            const cfg = getSectionReceiptStyle();
+            const pageSizeCss = cfg.paperSize === 'A4' ? 'A4 portrait' : (cfg.paperSize === 'A5' ? 'A5 portrait' : `${getEffectivePaperWidthMm(cfg) + 6}mm auto`);
+            const wrapped = wrapReceiptWithStyle(htmlContent);
+
+            // Try clean dedicated print window first (100% isolated from calculator CSS)
+            let pop = null;
+            try {
+                pop = window.open('', '_blank', 'width=460,height=680');
+            } catch (err) {
+                pop = null;
+            }
+            if (pop && pop.document) {
+                pop.document.open();
+                pop.document.write(`<!DOCTYPE html><html lang="ckb" dir="rtl"><head><meta charset="utf-8"><title>${escapeMoneyHtml(cfg.storeName)}</title><style>@page{size:${pageSizeCss};margin:4mm;}html,body{margin:0;padding:0;background:#fff;color:#000;}</style></head><body>${wrapped}<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},120);};<\/script></body></html>`);
+                pop.document.close();
+                return;
+            }
+
+            // Fallback: print inline sheet if popup blocked
             const sheet = document.getElementById('section-print-sheet');
             if (!sheet) return;
-            sheet.innerHTML = wrapReceiptWithStyle(htmlContent);
+            sheet.innerHTML = wrapped;
             document.documentElement.classList.add('print-section-only');
             document.body.classList.add('print-section-only');
             const cleanup = () => {
@@ -4773,12 +4833,14 @@
             shiftPrefix: 'شەفتی',
             thanksText: 'زۆر سپاس',
             creditText: 'by rover',
+            paperSize: '88mm',
             widthMm: 82,
             fontSize: 11,
             fontWeight: '400',
             showBorders: true,
             showTime: true,
-            showIndex: true
+            showIndex: true,
+            showDetailsInGrand: true
         };
         let memoryReceiptStyleFallback = null;
 
@@ -4802,12 +4864,14 @@
                 shiftPrefix: (document.getElementById('rcEdShiftPrefix')?.value || '').trim() || DEFAULT_SECTION_RECEIPT_STYLE.shiftPrefix,
                 thanksText: (document.getElementById('rcEdThanksText')?.value || '').trim() || DEFAULT_SECTION_RECEIPT_STYLE.thanksText,
                 creditText: (document.getElementById('rcEdCreditText')?.value || '').trim(),
-                widthMm: Math.min(88, Math.max(52, parseInt(document.getElementById('rcEdWidthMm')?.value || '82', 10) || 82)),
-                fontSize: Math.min(18, Math.max(8, parseInt(document.getElementById('rcEdFontSize')?.value || '11', 10) || 11)),
+                paperSize: document.getElementById('rcEdPaperSize')?.value || '88mm',
+                widthMm: Math.min(210, Math.max(52, parseInt(document.getElementById('rcEdWidthMm')?.value || '82', 10) || 82)),
+                fontSize: Math.min(24, Math.max(8, parseInt(document.getElementById('rcEdFontSize')?.value || '11', 10) || 11)),
                 fontWeight: document.getElementById('rcEdFontWeight')?.value === '700' ? '700' : '400',
                 showBorders: !!document.getElementById('rcEdShowBorders')?.checked,
                 showTime: !!document.getElementById('rcEdShowTime')?.checked,
-                showIndex: !!document.getElementById('rcEdShowIndex')?.checked
+                showIndex: !!document.getElementById('rcEdShowIndex')?.checked,
+                showDetailsInGrand: !!document.getElementById('rcEdShowDetails')?.checked
             };
             memoryReceiptStyleFallback = cfg;
             try {
@@ -4828,16 +4892,41 @@
             renderAdminDataModal();
         }
 
+        function getEffectivePaperWidthMm(cfg) {
+            if (cfg.paperSize === 'A4') return 190;
+            if (cfg.paperSize === 'A5') return 134;
+            if (cfg.paperSize === '58mm') return 54;
+            if (cfg.paperSize === '80mm') return 74;
+            if (cfg.paperSize === '88mm') return Math.min(84, cfg.widthMm || 82);
+            return cfg.widthMm || 82;
+        }
+
         function wrapReceiptWithStyle(innerHtml) {
             const cfg = getSectionReceiptStyle();
+            const wMm = getEffectivePaperWidthMm(cfg);
             const bStyle = cfg.showBorders ? 'border:1px solid #000;' : 'border:none; border-bottom:1px dashed #666;';
             const hideIdx = cfg.showIndex ? '' : '.rc-dyn-idx{display:none!important;}';
             const hideTime = cfg.showTime ? '' : '.rc-dyn-time{display:none!important;}';
+            const fSize = cfg.paperSize === 'A4' ? Math.max(cfg.fontSize, 13) : (cfg.paperSize === 'A5' ? Math.max(cfg.fontSize, 12) : cfg.fontSize);
             return `<style>
-                .rc-styled-root { width: ${cfg.widthMm}mm; max-width: 88mm; margin: 0 auto; font-size: ${cfg.fontSize}px; font-weight: ${cfg.fontWeight}; color: #000; background: #fff; }
-                .rc-styled-root .sps-table { font-size: ${cfg.fontSize}px; font-weight: ${cfg.fontWeight}; }
-                .rc-styled-root .sps-table th, .rc-styled-root .sps-table td { ${bStyle} font-weight: ${cfg.fontWeight}; }
+                .rc-styled-root { width: ${wMm}mm; max-width: 100%; margin: 0 auto; font-size: ${fSize}px; font-weight: ${cfg.fontWeight}; color: #000; background: #fff; direction: rtl; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; line-height: 1.45; }
+                .rc-styled-root .sps-receipt-head { text-align: center; border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 8px; }
+                .rc-styled-root .sps-store { font-size: ${fSize + 5}px; font-weight: 700; margin: 0; }
+                .rc-styled-root .sps-shift { font-size: ${fSize + 2}px; margin-top: 2px; }
+                .rc-styled-root .sps-sec-title { font-size: ${fSize + 2}px; font-weight: 700; margin-top: 2px; }
+                .rc-styled-root .sps-meta { font-size: ${Math.max(9, fSize - 1)}px; direction: ltr; margin-top: 2px; }
+                .rc-styled-root .sps-table { width: 100%; border-collapse: collapse; font-size: ${fSize}px; font-weight: ${cfg.fontWeight}; margin-bottom: 6px; }
+                .rc-styled-root .sps-table th, .rc-styled-root .sps-table td { ${bStyle} padding: 4px 6px; text-align: right; font-weight: ${cfg.fontWeight}; }
                 .rc-styled-root .sps-table th { font-weight: 700; }
+                .rc-styled-root .sps-num { direction: ltr; text-align: right; white-space: nowrap; }
+                .rc-styled-root .sps-idx { text-align: center; width: 20px; }
+                .rc-styled-root .sps-time { direction: ltr; text-align: center; white-space: nowrap; }
+                .rc-styled-root .sps-total-box { margin-top: 8px; padding: 6px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; display: flex; flex-direction: column; gap: 4px; }
+                .rc-styled-root .sps-total-row { display: flex; justify-content: space-between; font-size: ${fSize + 1}px; }
+                .rc-styled-root .sps-total-row.is-grand { font-size: ${fSize + 3}px; font-weight: 700; border-top: 1px solid #000; padding-top: 4px; margin-top: 2px; }
+                .rc-styled-root .sps-total-val { direction: ltr; font-weight: 700; }
+                .rc-styled-root .sps-thanks { text-align: center; margin-top: 10px; font-size: ${fSize + 1}px; }
+                .rc-styled-root .sps-credit { text-align: center; margin-top: 3px; font-size: 9px; color: #333; letter-spacing: 0.4px; }
                 ${hideIdx}
                 ${hideTime}
             </style><div class="rc-styled-root">${innerHtml}</div>`;
@@ -5406,7 +5495,16 @@
                     <div class="rc-field"><label>پێشگری ناوی شەفت</label><input type="text" id="rcEdShiftPrefix" value="${escapeMoneyHtml(rc.shiftPrefix)}"></div>
                     <div class="rc-field"><label>نووسینی خوارەوە</label><input type="text" id="rcEdThanksText" value="${escapeMoneyHtml(rc.thanksText)}"></div>
                     <div class="rc-field"><label>نووسینی بچووکی ئیمزا</label><input type="text" id="rcEdCreditText" value="${escapeMoneyHtml(rc.creditText)}"></div>
-                    <div class="rc-field"><label>پانی وەسڵ (mm)</label><input type="number" id="rcEdWidthMm" min="52" max="88" value="${rc.widthMm}"></div>
+                    <div class="rc-field"><label>قەبارەی وەسڵ / کاغەز</label>
+                        <select id="rcEdPaperSize">
+                            <option value="58mm" ${rc.paperSize === '58mm' ? 'selected' : ''}>58mm (بچووک)</option>
+                            <option value="80mm" ${rc.paperSize === '80mm' ? 'selected' : ''}>80mm (مامناوەند)</option>
+                            <option value="88mm" ${rc.paperSize === '88mm' ? 'selected' : ''}>88mm (گەورە)</option>
+                            <option value="A5" ${rc.paperSize === 'A5' ? 'selected' : ''}>A5 (نیوەی A4)</option>
+                            <option value="A4" ${rc.paperSize === 'A4' ? 'selected' : ''}>A4 (لاپەڕەی گەورە)</option>
+                        </select>
+                    </div>
+                    <div class="rc-field"><label>پانی وەسڵ (mm)</label><input type="number" id="rcEdWidthMm" min="52" max="210" value="${rc.widthMm}"></div>
                     <div class="rc-field"><label>قەبارەی فۆنت (px)</label><input type="number" id="rcEdFontSize" min="8" max="18" value="${rc.fontSize}"></div>
                     <div class="rc-field"><label>ئەستووری نووسین</label>
                         <select id="rcEdFontWeight">
@@ -5419,6 +5517,7 @@
                     <label><input type="checkbox" id="rcEdShowBorders" ${rc.showBorders ? 'checked' : ''}> هێڵی خشتە</label>
                     <label><input type="checkbox" id="rcEdShowTime" ${rc.showTime ? 'checked' : ''}> پیشاندانی کات</label>
                     <label><input type="checkbox" id="rcEdShowIndex" ${rc.showIndex ? 'checked' : ''}> پیشاندانی ژمارە (#)</label>
+                    <label><input type="checkbox" id="rcEdShowDetails" ${rc.showDetailsInGrand !== false ? 'checked' : ''}> وردەکاری دانە دانە لە کۆی گشتی</label>
                 </div>
                 <div class="rc-editor-actions">
                     <button type="button" class="rc-save-btn" onclick="saveSectionReceiptStyleFromEditor()">✓ پاشەکەوتکردن بۆ هەمووان</button>
@@ -5431,34 +5530,7 @@
         }
 
         function printAdminOverview() {
-            const mList = loadMoneyData();
-            const dList = loadDiscountData();
-            const fibList = mList.filter((i) => i.category === 'fib');
-            const expList = mList.filter((i) => i.category === 'masrufat');
-            if (fibList.length === 0 && expList.length === 0 && dList.length === 0) {
-                alert('هیچ داتایەک نییە بۆ پرنتکردن!');
-                return;
-            }
-            const sumFib = fibList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
-            const sumExp = expList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
-            const sumDisc = dList.reduce((a, b) => a + (Number(b.discount) || 0), 0);
-            const now = formatDiscountTimestamp(Date.now());
-            runSectionPrint(`
-                <div class="sps-receipt-head">
-                    <div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div>
-                    <div class="sps-shift">ڕاپۆرتی گشتی</div>
-                    <div class="sps-sec-title">ڕاپۆرتی گشتی (٢٤ کاتژمێر)</div>
-                    <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
-                </div>
-                <div class="sps-total-box">
-                    <div class="sps-total-row"><span>FIB BANK (${fibList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumFib)}</span></div>
-                    <div class="sps-total-row"><span>Masrufat (${expList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumExp)}</span></div>
-                    <div class="sps-total-row"><span>Dashkan %5 (${dList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumDisc)}</span></div>
-                    <div class="sps-total-row is-grand"><span>ماوە (صافی):</span><span class="sps-total-val">${formatMoneyValue(sumFib - sumExp)}</span></div>
-                </div>
-                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div>
-                <div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>
-            `);
+            runSectionPrint(buildGrandTotalReceiptHtml());
         }
 
         // Hidden secret keyboard trigger: ABC99 (or ABC 99, case-insensitive) opens All Data dashboard
@@ -7179,6 +7251,9 @@
         /* کۆنترۆڵکردنی کیبۆرد بە جیا بۆ حاسیبە، پەنجەرەی دۆلار و هەردوو یارییەکە */
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+                if (!isDollarModalOpen && !isReceiptEditorOpen) {
+                    e.preventDefault();
+                }
                 return;
             }
 
@@ -7822,6 +7897,9 @@
             if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
                 if (isDollarModalOpen || isReceiptEditorOpen) {
                     prepareDollarReceiptForPrint();
+                } else if (typeof isAdminDataOpen !== 'undefined' && isAdminDataOpen) {
+                    e.preventDefault();
+                    printAdminOverview();
                 } else if (typeof isDataModalOpen !== 'undefined' && isDataModalOpen) {
                     e.preventDefault();
                     printDiscountSection();
@@ -7831,6 +7909,7 @@
                 } else {
                     e.preventDefault();
                     clearDollarReceiptPrintMode();
+                    showPrintHintNotice();
                 }
                 return;
             }
