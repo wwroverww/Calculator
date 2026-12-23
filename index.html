@@ -4367,7 +4367,27 @@
         let isDataModalOpen = false;
         let memoryDiscountFallback = [];
 
-        function loadDiscountData() {
+        function getActiveShiftScopeId() {
+            return (typeof activeShiftId !== 'undefined' && activeShiftId) ? activeShiftId : 'morning';
+        }
+
+        function matchesCurrentShift(item) {
+            if (!item) return false;
+            const cur = getActiveShiftScopeId();
+            if (cur === 'admin') return true;
+            // Legacy items created before shift tagging belong to Shift A ('morning')
+            const itemShift = item.shiftId || 'morning';
+            return itemShift === cur;
+        }
+
+        function getShiftShortCode(shiftId) {
+            if (shiftId === 'night') return 'B';
+            if (shiftId === 'overnight') return 'C';
+            if (shiftId === 'admin') return 'R';
+            return 'A';
+        }
+
+        function loadAllDiscountDataRaw() {
             const now = Date.now();
             let list = memoryDiscountFallback.slice();
             try {
@@ -4391,10 +4411,16 @@
             return fresh;
         }
 
+        function loadDiscountData(allShifts) {
+            const raw = loadAllDiscountDataRaw();
+            return allShifts ? raw : raw.filter(matchesCurrentShift);
+        }
+
         function saveDiscountEntry(amount, discountAmount, finalTotal, percentage) {
-            const list = loadDiscountData();
+            const list = loadAllDiscountDataRaw();
             list.unshift({
                 id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                shiftId: getActiveShiftScopeId(),
                 amount: Number(amount),
                 discount: Number(discountAmount),
                 finalTotal: Number(finalTotal),
@@ -4405,7 +4431,7 @@
             try {
                 localStorage.setItem(DISCOUNT_DATA_STORAGE_KEY, JSON.stringify(list));
             } catch (err) {}
-            updateDataBadgeCount(list.length);
+            updateDataBadgeCount();
             if (isDataModalOpen) {
                 renderDiscountDataModal();
             }
@@ -4512,10 +4538,11 @@
 
         function clearDiscountData() {
             if (loadDiscountData().length === 0) return;
-            if (confirm('دڵنیایت دەتەوێت هەموو داتای داشکانەکان بسڕیتەوە؟')) {
+            if (confirm('دڵنیایت دەتەوێت داتای داشکانەکانی ئەم شەفتە بسڕیتەوە؟')) {
+                const keepOthers = loadAllDiscountDataRaw().filter((item) => !matchesCurrentShift(item));
+                memoryDiscountFallback = keepOthers.slice();
                 try {
-                    memoryDiscountFallback = [];
-                    localStorage.removeItem(DISCOUNT_DATA_STORAGE_KEY);
+                    localStorage.setItem(DISCOUNT_DATA_STORAGE_KEY, JSON.stringify(keepOthers));
                 } catch (err) {}
                 renderDiscountDataModal();
             }
@@ -4759,8 +4786,8 @@
 
         function buildGrandTotalReceiptHtml() {
             const cfg = getSectionReceiptStyle();
-            const mList = loadMoneyData();
-            const dList = loadDiscountData();
+            const mList = loadMoneyData(true);
+            const dList = loadDiscountData(true);
             const fibList = mList.filter((i) => i.category === 'fib').slice().reverse();
             const expList = mList.filter((i) => i.category === 'masrufat').slice().reverse();
             const discList = dList.slice().reverse();
@@ -5084,7 +5111,7 @@
 
         let memoryMoneyFallback = [];
 
-        function loadMoneyData() {
+        function loadAllMoneyDataRaw() {
             const now = Date.now();
             let list = memoryMoneyFallback.slice();
             try {
@@ -5106,6 +5133,11 @@
                 } catch (err) {}
             }
             return fresh;
+        }
+
+        function loadMoneyData(allShifts) {
+            const raw = loadAllMoneyDataRaw();
+            return allShifts ? raw : raw.filter(matchesCurrentShift);
         }
 
         function saveMoneyList(list) {
@@ -5160,9 +5192,10 @@
                 }
             }
 
-            const list = loadMoneyData();
+            const list = loadAllMoneyDataRaw();
             list.unshift({
                 id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                shiftId: getActiveShiftScopeId(),
                 category: activeMoneyTab,
                 reason: reason,
                 amount: amount,
@@ -5177,18 +5210,19 @@
         }
 
         function deleteMoneyEntry(id) {
-            const list = loadMoneyData().filter((item) => item.id !== id);
+            const list = loadAllMoneyDataRaw().filter((item) => item.id !== id);
             saveMoneyList(list);
             renderMoneyModal();
         }
 
         function clearCurrentMoneyCategory() {
-            const list = loadMoneyData();
-            const countInCat = list.filter((item) => item.category === activeMoneyTab).length;
+            const scoped = loadMoneyData();
+            const countInCat = scoped.filter((item) => item.category === activeMoneyTab).length;
             if (countInCat === 0) return;
             const label = MONEY_TAB_LABELS[activeMoneyTab] || activeMoneyTab;
-            if (confirm(`دڵنیایت دەتەوێت هەموو تۆمارەکانی ${label} بسڕیتەوە؟`)) {
-                saveMoneyList(list.filter((item) => item.category !== activeMoneyTab));
+            if (confirm(`دڵنیایت دەتەوێت تۆمارەکانی ${label}ی ئەم شەفتە بسڕیتەوە؟`)) {
+                const keep = loadAllMoneyDataRaw().filter((item) => !(item.category === activeMoneyTab && matchesCurrentShift(item)));
+                saveMoneyList(keep);
                 renderMoneyModal();
             }
         }
@@ -5452,8 +5486,8 @@
         function renderAdminDataModal() {
             const body = document.getElementById('adminDataBody');
             if (!body) return;
-            const mList = loadMoneyData();
-            const dList = loadDiscountData();
+            const mList = loadMoneyData(true);
+            const dList = loadDiscountData(true);
             const sList = loadShiftLog();
 
             const fibList = mList.filter((i) => i.category === 'fib');
@@ -5485,7 +5519,7 @@
                 ? '<tr><td colspan="2" style="text-align:center; padding:8px;">نییە</td></tr>'
                 : fibList.map((e) => {
                     const ts = formatDiscountTimestamp(e.timestamp);
-                    return `<tr><td class="data-time-cell">${ts.timeStr.slice(0,5)}</td><td class="data-num-cell net-col">${formatMoneyValue(e.amount)}</td></tr>`;
+                    return `<tr><td class="data-time-cell">${getShiftShortCode(e.shiftId)} · ${ts.timeStr.slice(0,5)}</td><td class="data-num-cell net-col">${formatMoneyValue(e.amount)}</td></tr>`;
                 }).join('');
             htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span style="color:#16a34a;">FIB BANK</span><span>${formatMoneyValue(sumFib)}</span></div><table class="data-table"><thead><tr><th>کات</th><th>بڕی پارە</th></tr></thead><tbody>${fibRows}</tbody></table></div>`;
 
@@ -5495,7 +5529,7 @@
                 : expList.map((e) => {
                     const ts = formatDiscountTimestamp(e.timestamp);
                     const rl = MASRUFAT_REASON_LABELS[e.reason] || '—';
-                    return `<tr><td class="data-time-cell">${ts.timeStr.slice(0,5)}</td><td><span class="reason-badge">${rl}</span></td><td class="data-num-cell discount-col">${formatMoneyValue(e.amount)}</td></tr>`;
+                    return `<tr><td class="data-time-cell">${getShiftShortCode(e.shiftId)} · ${ts.timeStr.slice(0,5)}</td><td><span class="reason-badge">${rl}</span></td><td class="data-num-cell discount-col">${formatMoneyValue(e.amount)}</td></tr>`;
                 }).join('');
             htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span style="color:#dc2626;">Masrufat</span><span>${formatMoneyValue(sumExp)}</span></div><table class="data-table"><thead><tr><th>کات</th><th>هۆکار</th><th>بڕی پارە</th></tr></thead><tbody>${expRows}</tbody></table></div>`;
 
@@ -5504,7 +5538,7 @@
                 ? '<tr><td colspan="4" style="text-align:center; padding:8px;">نییە</td></tr>'
                 : dList.map((e) => {
                     const ts = formatDiscountTimestamp(e.timestamp);
-                    return `<tr><td class="data-time-cell">${ts.timeStr.slice(0,5)}</td><td class="data-num-cell">${formatMoneyValue(e.amount)}</td><td class="data-num-cell discount-col">${formatMoneyValue(e.discount)}</td><td class="data-num-cell net-col">${formatMoneyValue(e.finalTotal)}</td></tr>`;
+                    return `<tr><td class="data-time-cell">${getShiftShortCode(e.shiftId)} · ${ts.timeStr.slice(0,5)}</td><td class="data-num-cell">${formatMoneyValue(e.amount)}</td><td class="data-num-cell discount-col">${formatMoneyValue(e.discount)}</td><td class="data-num-cell net-col">${formatMoneyValue(e.finalTotal)}</td></tr>`;
                 }).join('');
             htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span style="color:#dc2626;">Dashkan %5</span><span>${formatMoneyValue(sumDisc)}</span></div><table class="data-table"><thead><tr><th>کات</th><th>بڕ</th><th>داشکان</th><th>وەرگرتن</th></tr></thead><tbody>${dRows}</tbody></table></div>`;
 
@@ -5742,6 +5776,8 @@
                 if (closeX) closeX.style.display = 'inline-flex';
             }
 
+            const logSection = document.querySelector('.shift-log-section');
+            if (logSection) logSection.style.display = 'none';
             const logWrap = document.getElementById('shiftLogList');
             if (!logWrap) return;
             const log = loadShiftLog();
@@ -5818,6 +5854,7 @@
                 isShiftScreenLocked = false;
                 saveShiftState();
                 updateAdminButtonVisibility();
+                updateDataBadgeCount();
                 inp.value = '';
                 closeShiftModal();
                 if (matchedShift.id === 'admin') {
