@@ -638,10 +638,232 @@
 
         .money-form {
             display: grid;
-            grid-template-columns: 1fr 1.2fr auto;
+            grid-template-columns: 1fr auto;
             gap: 8px;
             padding: 10px 18px 10px;
             border-bottom: 1px solid var(--container-border);
+        }
+
+        .section-bottom-total {
+            margin: 0 18px 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 800;
+            border: 1.5px solid #16a34a;
+            background: rgba(22, 163, 74, 0.12);
+            color: var(--main-text);
+        }
+
+        .section-bottom-total.is-red {
+            border-color: #dc2626;
+            background: rgba(220, 38, 38, 0.12);
+        }
+
+        .section-bottom-total-val {
+            direction: ltr;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        @keyframes erestLedPulseAmber {
+            0%, 100% { box-shadow: inset 0 0 12px rgba(253, 224, 71, 0.5), 0 0 14px rgba(245, 158, 11, 0.52); }
+            50%      { box-shadow: inset 0 0 22px rgba(254, 240, 138, 0.88), 0 0 24px rgba(245, 158, 11, 0.86); }
+        }
+
+        .top-left-controls > button.btn-shift-close {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 55%, #b45309 100%);
+            color: #ffffff;
+            border: 1.5px solid #fcd34d;
+            border-radius: 999px;
+            padding: 7px 15px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            animation: erestLedPulseAmber 2.6s ease-in-out infinite;
+        }
+
+        .top-left-controls > button.btn-shift-close:hover {
+            background: linear-gradient(135deg, #d97706, #92400e);
+        }
+
+        .shift-name-pill {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            line-height: 1.2;
+        }
+
+        #shift-lock-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(10px);
+            z-index: 65;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        #shift-lock-overlay.active {
+            display: flex;
+        }
+
+        .shift-lock-card {
+            width: 440px;
+            max-width: 96vw;
+            max-height: 90vh;
+            background: var(--container-bg);
+            color: var(--main-text);
+            border: 1.5px solid rgba(245, 158, 11, 0.78);
+            border-radius: 22px;
+            box-shadow: inset 0 0 32px rgba(245, 158, 11, 0.16), 0 0 32px rgba(245, 158, 11, 0.28), 0 24px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        .shift-lock-body {
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+        }
+
+        .shift-active-banner {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .shift-summary-mini {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .shift-mini-box {
+            background: rgba(127, 127, 127, 0.08);
+            border: 1px solid var(--container-border);
+            border-radius: 10px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .shift-mini-label {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.75;
+        }
+
+        .shift-mini-val {
+            font-size: 14px;
+            font-weight: 900;
+            direction: ltr;
+            margin-top: 2px;
+        }
+
+        .shift-pw-input {
+            background: rgba(127, 127, 127, 0.1);
+            color: var(--main-text);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 20px;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 6px;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+            direction: ltr;
+        }
+
+        .shift-pw-input:focus {
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+        }
+
+        .shift-err-msg {
+            font-size: 12px;
+            font-weight: 800;
+            color: #dc2626;
+            text-align: center;
+            min-height: 16px;
+        }
+
+        .shift-submit-btn {
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 16px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .shift-submit-btn:hover {
+            background: linear-gradient(135deg, #d97706, #92400e);
+        }
+
+        .shift-log-section {
+            border-top: 1px solid var(--container-border);
+            padding-top: 10px;
+        }
+
+        .shift-log-title {
+            font-size: 12px;
+            font-weight: 800;
+            opacity: 0.78;
+            margin-bottom: 6px;
+        }
+
+        .shift-log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+
+        .shift-log-item {
+            background: rgba(127, 127, 127, 0.08);
+            border: 1px solid var(--container-border);
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .shift-log-item-main {
+            font-weight: 800;
+        }
+
+        .shift-log-item-meta {
+            opacity: 0.72;
+            direction: ltr;
+            white-space: nowrap;
         }
 
         .money-input {
@@ -910,12 +1132,7 @@
             }
 
             .money-form {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .money-add-btn {
-                grid-column: span 2;
-                width: 100%;
+                grid-template-columns: 1fr auto;
             }
         }
 
@@ -2720,6 +2937,11 @@
             <span class="data-count-pill" id="dataCountPill">0</span>
         </button>
 
+        <button type="button" class="btn-shift-close" id="openShiftBtn" tabindex="-1" onclick="openShiftModal()">
+            <span>🔒 داخستنی شەفت</span>
+            <span class="shift-name-pill" id="activeShiftPill">بەیانیان</span>
+        </button>
+
     </div>
 
     <!-- پەنجەرەی بەشی پارە (FIB / Nass Pay / مەسروفات - ٢٤ کاتژمێر) -->
@@ -2767,12 +2989,16 @@
             </div>
 
             <form class="money-form" onsubmit="submitMoneyEntry(event)">
-                <input type="number" step="any" min="0" inputmode="decimal" class="money-input" id="moneyAmountInput" placeholder="بڕی پارە بنووسە..." required>
-                <input type="text" class="money-input" id="moneyNoteInput" placeholder="تێبینی (ئارەزوومەندانە)...">
+                <input type="number" step="any" min="0" inputmode="decimal" class="money-input" id="moneyAmountInput" placeholder="بڕی پارە بنووسە و Enter لێبدە..." required>
                 <button type="submit" class="money-add-btn" id="moneyAddSubmitBtn">+ زیادکردن</button>
             </form>
 
             <div class="data-list-wrap" id="moneyListWrap"></div>
+
+            <div class="section-bottom-total" id="moneyBottomTotalBar">
+                <span id="moneyBottomTotalLabel">کۆی گشتی FIB BANK:</span>
+                <span class="section-bottom-total-val" id="moneyBottomTotalVal">0</span>
+            </div>
 
             <div class="data-modal-footer">
                 <button type="button" class="data-clear-btn" onclick="clearCurrentMoneyCategory()">سڕینەوەی ئەم بەشە</button>
@@ -2785,6 +3011,49 @@
     </div>
 
     <div id="section-print-sheet" aria-hidden="true"></div>
+
+    <!-- پەنجەرەی داخستن و کردنەوەی شەفت (٣ شەفت: بەیانیان 123 / شەو 456 / شەو تا بەیانی 789) -->
+    <div id="shift-lock-overlay" onclick="handleShiftOverlayClick(event)">
+        <div class="shift-lock-card" role="dialog" aria-modal="true" aria-labelledby="shiftModalTitle">
+            <div class="data-modal-header">
+                <div>
+                    <h2 class="data-modal-title" id="shiftModalTitle" style="color:#d97706;">داخستنی شەفت (٣ شەفت)</h2>
+                    <div class="data-modal-subtitle" id="shiftModalSubtitle">پاسۆردی شەفتەکەت بنووسە بۆ داخستن</div>
+                </div>
+                <button type="button" class="data-close-x" id="shiftCloseX" onclick="closeShiftModal()" aria-label="داخستن">✕</button>
+            </div>
+
+            <div class="shift-lock-body">
+                <div class="shift-active-banner" id="shiftActiveBanner">شەفتی ئێستا: بەیانیان</div>
+
+                <div class="shift-summary-mini" id="shiftSummaryMini">
+                    <div class="shift-mini-box">
+                        <div class="shift-mini-label">FIB BANK</div>
+                        <div class="shift-mini-val money-stat-fib" id="shiftSumFib">0</div>
+                    </div>
+                    <div class="shift-mini-box">
+                        <div class="shift-mini-label">Masrufat</div>
+                        <div class="shift-mini-val money-stat-exp" id="shiftSumExp">0</div>
+                    </div>
+                    <div class="shift-mini-box">
+                        <div class="shift-mini-label">Dashkan %5</div>
+                        <div class="shift-mini-val" style="color:#dc2626;" id="shiftSumDisc">0</div>
+                    </div>
+                </div>
+
+                <form onsubmit="submitShiftPassword(event)" style="display:flex; flex-direction:column; gap:10px;">
+                    <input type="password" inputmode="numeric" maxlength="10" class="shift-pw-input" id="shiftPasswordInput" placeholder="•••" autocomplete="off" required>
+                    <div class="shift-err-msg" id="shiftErrorMsg"></div>
+                    <button type="submit" class="shift-submit-btn" id="shiftSubmitBtn">داخستنی شەفت</button>
+                </form>
+
+                <div class="shift-log-section">
+                    <div class="shift-log-title">دوایین شەفتە داخراوەکان (٢٤ کاتژمێر)</div>
+                    <div class="shift-log-list" id="shiftLogList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- پەنجەرەی داتای داشکانەکان (24 کاتژمێر) -->
     <div id="data-modal-overlay" onclick="handleDataOverlayClick(event)">
@@ -2817,6 +3086,11 @@
             </div>
 
             <div class="data-list-wrap" id="dataListWrap"></div>
+
+            <div class="section-bottom-total is-red" id="dataBottomTotalBar">
+                <span>کۆی گشتی داشکان / وەرگرتن:</span>
+                <span class="section-bottom-total-val" id="dataBottomTotalVal">0</span>
+            </div>
 
             <div class="data-modal-footer">
                 <button type="button" class="data-clear-btn" onclick="clearDiscountData()">سڕینەوەی داتا</button>
@@ -3608,10 +3882,11 @@
         const DISCOUNT_DATA_STORAGE_KEY = 'erest_discount_data_24h_v1';
         const DISCOUNT_DATA_TTL_MS = 24 * 60 * 60 * 1000;
         let isDataModalOpen = false;
+        let memoryDiscountFallback = [];
 
         function loadDiscountData() {
             const now = Date.now();
-            let list = [];
+            let list = memoryDiscountFallback.slice();
             try {
                 const raw = localStorage.getItem(DISCOUNT_DATA_STORAGE_KEY);
                 if (raw) {
@@ -3621,9 +3896,10 @@
                     }
                 }
             } catch (err) {
-                list = [];
+                list = memoryDiscountFallback.slice();
             }
             const fresh = list.filter((item) => item && typeof item.timestamp === 'number' && (now - item.timestamp) < DISCOUNT_DATA_TTL_MS);
+            memoryDiscountFallback = fresh.slice();
             if (fresh.length !== list.length) {
                 try {
                     localStorage.setItem(DISCOUNT_DATA_STORAGE_KEY, JSON.stringify(fresh));
@@ -3642,15 +3918,13 @@
                 percentage: Number(percentage),
                 timestamp: Date.now()
             });
+            memoryDiscountFallback = list.slice();
             try {
                 localStorage.setItem(DISCOUNT_DATA_STORAGE_KEY, JSON.stringify(list));
             } catch (err) {}
             updateDataBadgeCount(list.length);
             if (isDataModalOpen) {
                 renderDiscountDataModal();
-            }
-            if (isMoneyModalOpen) {
-                renderMoneyModal();
             }
         }
 
@@ -3698,6 +3972,8 @@
             if (elAmt) elAmt.innerText = formatMoneyValue(totalAmount);
             if (elDisc) elDisc.innerText = formatMoneyValue(totalDiscount);
             if (elNet) elNet.innerText = formatMoneyValue(totalNet);
+            const elDataBottom = document.getElementById('dataBottomTotalVal');
+            if (elDataBottom) elDataBottom.innerText = `${formatMoneyValue(totalDiscount)} / ${formatMoneyValue(totalNet)}`;
 
             if (!wrap) return;
             if (list.length === 0) {
@@ -3755,6 +4031,7 @@
             if (loadDiscountData().length === 0) return;
             if (confirm('دڵنیایت دەتەوێت هەموو داتای داشکانەکان بسڕیتەوە؟')) {
                 try {
+                    memoryDiscountFallback = [];
                     localStorage.removeItem(DISCOUNT_DATA_STORAGE_KEY);
                 } catch (err) {}
                 renderDiscountDataModal();
@@ -3791,6 +4068,21 @@
             const sel = document.getElementById('masrufatReasonSelect');
             const notice = document.getElementById('masrufatRuleNotice');
             if (!wrap || !sel || !notice) return;
+
+            // Lock خواردن option on every day except Friday
+            const xuardnOpt = sel.querySelector('option[value="xuardn"]');
+            if (xuardnOpt) {
+                if (isTodayFriday()) {
+                    xuardnOpt.disabled = false;
+                    xuardnOpt.textContent = 'خواردن (ئەمڕۆ هەینییە ✓)';
+                } else {
+                    xuardnOpt.disabled = true;
+                    xuardnOpt.textContent = 'خواردن 🔒 (تەنها ڕۆژانی هەینی)';
+                    if (sel.value === 'xuardn') {
+                        sel.value = 'baykari';
+                    }
+                }
+            }
 
             const isMasrufat = activeMoneyTab === 'masrufat';
             wrap.classList.toggle('active', isMasrufat);
@@ -3887,11 +4179,10 @@
 
             let rows = '';
             if (list.length === 0) {
-                rows = `<tr><td colspan="${isMasrufat ? 4 : 3}" style="text-align:center; padding:18px;">هیچ تۆمارێک بۆ ${title} نییە</td></tr>`;
+                rows = `<tr><td colspan="${isMasrufat ? 3 : 2}" style="text-align:center; padding:18px;">هیچ تۆمارێک بۆ ${title} نییە</td></tr>`;
             } else {
                 for (const item of list) {
                     const ts = formatDiscountTimestamp(item.timestamp);
-                    const noteText = item.note ? escapeMoneyHtml(item.note) : '—';
                     let reasonCell = '';
                     if (isMasrufat) {
                         const rLabel = MASRUFAT_REASON_LABELS[item.reason] || '—';
@@ -3904,7 +4195,6 @@
                         <td style="direction:ltr; text-align:right;">${ts.dateStr} ${ts.timeStr}</td>
                         <td style="direction:ltr; text-align:right; font-weight:800;">${formatMoneyValue(item.amount)}</td>
                         ${reasonCell}
-                        <td>${noteText}</td>
                     </tr>`;
                 }
             }
@@ -3924,7 +4214,6 @@
                             <th>کات</th>
                             <th>بڕی پارە</th>
                             ${isMasrufat ? '<th>هۆکاری مەسروفات</th>' : ''}
-                            <th>تێبینی</th>
                         </tr>
                     </thead>
                     <tbody>${rows}</tbody>
@@ -3932,9 +4221,11 @@
             `);
         }
 
+        let memoryMoneyFallback = [];
+
         function loadMoneyData() {
             const now = Date.now();
-            let list = [];
+            let list = memoryMoneyFallback.slice();
             try {
                 const raw = localStorage.getItem(MONEY_DATA_STORAGE_KEY);
                 if (raw) {
@@ -3944,9 +4235,10 @@
                     }
                 }
             } catch (err) {
-                list = [];
+                list = memoryMoneyFallback.slice();
             }
             const fresh = list.filter((item) => item && typeof item.timestamp === 'number' && (now - item.timestamp) < DISCOUNT_DATA_TTL_MS);
+            memoryMoneyFallback = fresh.slice();
             if (fresh.length !== list.length) {
                 try {
                     localStorage.setItem(MONEY_DATA_STORAGE_KEY, JSON.stringify(fresh));
@@ -3956,6 +4248,7 @@
         }
 
         function saveMoneyList(list) {
+            memoryMoneyFallback = list.slice();
             try {
                 localStorage.setItem(MONEY_DATA_STORAGE_KEY, JSON.stringify(list));
             } catch (err) {}
@@ -3987,7 +4280,6 @@
         function submitMoneyEntry(e) {
             if (e) e.preventDefault();
             const amtEl = document.getElementById('moneyAmountInput');
-            const noteEl = document.getElementById('moneyNoteInput');
             if (!amtEl) return;
 
             const amount = parseFloat(String(amtEl.value).replace(/,/g, ''));
@@ -3995,7 +4287,7 @@
                 amtEl.focus();
                 return;
             }
-            const note = noteEl ? noteEl.value.trim() : '';
+            const note = '';
             let reason = '';
             if (activeMoneyTab === 'masrufat') {
                 const reasonEl = document.getElementById('masrufatReasonSelect');
@@ -4019,7 +4311,6 @@
             saveMoneyList(list);
 
             amtEl.value = '';
-            if (noteEl) noteEl.value = '';
             amtEl.focus();
             renderMoneyModal();
         }
@@ -4068,6 +4359,17 @@
             if (elExp) elExp.innerText = formatMoneyValue(sumExp);
             if (elNet) elNet.innerText = formatMoneyValue(net);
 
+            // Update bottom total bar strictly for the currently open section
+            const botBar = document.getElementById('moneyBottomTotalBar');
+            const botLbl = document.getElementById('moneyBottomTotalLabel');
+            const botVal = document.getElementById('moneyBottomTotalVal');
+            if (botBar && botLbl && botVal) {
+                const isExpTab = activeMoneyTab === 'masrufat';
+                botBar.classList.toggle('is-red', isExpTab);
+                botLbl.innerText = isExpTab ? 'کۆی گشتی Masrufat:' : 'کۆی گشتی FIB BANK:';
+                botVal.innerText = formatMoneyValue(isExpTab ? sumExp : sumFib);
+            }
+
             const wrap = document.getElementById('moneyListWrap');
             if (!wrap) return;
 
@@ -4082,7 +4384,6 @@
             let rows = '';
             for (const item of catItems) {
                 const { timeStr, dateStr } = formatDiscountTimestamp(item.timestamp);
-                const noteText = item.note ? escapeMoneyHtml(item.note) : '<span style="opacity:0.45;">—</span>';
                 const numClass = isMasrufat ? 'discount-col' : 'net-col';
                 let reasonTd = '';
                 if (isMasrufat) {
@@ -4099,7 +4400,6 @@
                     <td class="data-time-cell">${timeStr}<span class="data-time-date">${dateStr}</span></td>
                     <td class="data-num-cell ${numClass}">${formatMoneyValue(item.amount)}</td>
                     ${reasonTd}
-                    <td class="money-note-cell">${noteText}</td>
                     <td style="text-align:center; width:34px;"><button type="button" class="money-del-row-btn" onclick="deleteMoneyEntry('${item.id}')" title="سڕینەوە">✕</button></td>
                 </tr>`;
             }
@@ -4110,7 +4410,6 @@
                         <th>کات</th>
                         <th>بڕی پارە</th>
                         ${isMasrufat ? '<th>هۆکاری مەسروفات</th>' : ''}
-                        <th>تێبینی</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -4165,6 +4464,230 @@
                 renderDiscountDataModal();
             }
         }, 60000);
+
+        /* ==================== قوفڵ و داخستنی ٣ شەفت (بەیانیان 123 / شەو 456 / شەو تا بەیانی 789) ==================== */
+        const SHIFT_ACTIVE_KEY = 'erest_active_shift_v1';
+        const SHIFT_LOG_KEY = 'erest_shift_log_24h_v1';
+        const SHIFT_LOCKED_KEY = 'erest_shift_locked_v1';
+
+        const SHIFT_DEFS = [
+            { id: 'morning',   name: 'بەیانیان',      password: '123' },
+            { id: 'night',     name: 'شەو',           password: '456' },
+            { id: 'overnight', name: 'شەو تا بەیانی', password: '789' }
+        ];
+
+        let isShiftModalOpen = false;
+        let isShiftScreenLocked = false;
+        let memoryShiftLogFallback = [];
+        let activeShiftId = 'morning';
+
+        function getShiftById(id) {
+            return SHIFT_DEFS.find((s) => s.id === id) || SHIFT_DEFS[0];
+        }
+
+        function getShiftByPassword(pw) {
+            return SHIFT_DEFS.find((s) => s.password === String(pw || '').trim()) || null;
+        }
+
+        function loadShiftState() {
+            try {
+                const savedId = localStorage.getItem(SHIFT_ACTIVE_KEY);
+                if (savedId && SHIFT_DEFS.some((s) => s.id === savedId)) {
+                    activeShiftId = savedId;
+                }
+                isShiftScreenLocked = localStorage.getItem(SHIFT_LOCKED_KEY) === '1';
+            } catch (err) {}
+            updateActiveShiftPill();
+        }
+
+        function saveShiftState() {
+            try {
+                localStorage.setItem(SHIFT_ACTIVE_KEY, activeShiftId);
+                localStorage.setItem(SHIFT_LOCKED_KEY, isShiftScreenLocked ? '1' : '0');
+            } catch (err) {}
+            updateActiveShiftPill();
+        }
+
+        function loadShiftLog() {
+            const now = Date.now();
+            let list = memoryShiftLogFallback.slice();
+            try {
+                const raw = localStorage.getItem(SHIFT_LOG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) list = parsed;
+                }
+            } catch (err) {
+                list = memoryShiftLogFallback.slice();
+            }
+            const fresh = list.filter((item) => item && typeof item.timestamp === 'number' && (now - item.timestamp) < DISCOUNT_DATA_TTL_MS);
+            memoryShiftLogFallback = fresh.slice();
+            if (fresh.length !== list.length) {
+                try { localStorage.setItem(SHIFT_LOG_KEY, JSON.stringify(fresh)); } catch (err) {}
+            }
+            return fresh;
+        }
+
+        function saveShiftLog(list) {
+            memoryShiftLogFallback = list.slice();
+            try { localStorage.setItem(SHIFT_LOG_KEY, JSON.stringify(list)); } catch (err) {}
+        }
+
+        function updateActiveShiftPill() {
+            const pill = document.getElementById('activeShiftPill');
+            if (!pill) return;
+            const s = getShiftById(activeShiftId);
+            pill.innerText = isShiftScreenLocked ? 'داخراوە' : s.name;
+        }
+
+        function getCurrentShiftTotals() {
+            const mList = loadMoneyData();
+            let fib = 0, exp = 0;
+            for (const it of mList) {
+                const v = Number(it.amount) || 0;
+                if (it.category === 'fib') fib += v;
+                else if (it.category === 'masrufat') exp += v;
+            }
+            const dList = loadDiscountData();
+            let disc = 0;
+            for (const it of dList) disc += Number(it.discount) || 0;
+            return { fib, exp, disc };
+        }
+
+        function renderShiftModal() {
+            const titleEl = document.getElementById('shiftModalTitle');
+            const subEl = document.getElementById('shiftModalSubtitle');
+            const bannerEl = document.getElementById('shiftActiveBanner');
+            const closeX = document.getElementById('shiftCloseX');
+            const submitBtn = document.getElementById('shiftSubmitBtn');
+            const errEl = document.getElementById('shiftErrorMsg');
+            const totals = getCurrentShiftTotals();
+
+            const elF = document.getElementById('shiftSumFib');
+            const elE = document.getElementById('shiftSumExp');
+            const elD = document.getElementById('shiftSumDisc');
+            if (elF) elF.innerText = formatMoneyValue(totals.fib);
+            if (elE) elE.innerText = formatMoneyValue(totals.exp);
+            if (elD) elD.innerText = formatMoneyValue(totals.disc);
+
+            if (errEl) errEl.innerText = '';
+
+            if (isShiftScreenLocked) {
+                if (titleEl) titleEl.innerText = 'کردنەوەی شەفتی نوێ';
+                if (subEl) subEl.innerText = 'پاسۆردی شەفتەکەت بنووسە بۆ دەستپێکردن';
+                if (bannerEl) bannerEl.innerText = 'شەفت داخراوە — تکایە پاسۆردی خۆت بنووسە';
+                if (submitBtn) submitBtn.innerText = 'کردنەوەی شەفت';
+                if (closeX) closeX.style.display = 'none';
+            } else {
+                const cur = getShiftById(activeShiftId);
+                if (titleEl) titleEl.innerText = 'داخستنی شەفت (٣ شەفت)';
+                if (subEl) subEl.innerText = `بۆ داخستنی شەفتی ${cur.name} پاسۆردی شەفتەکەت بنووسە`;
+                if (bannerEl) bannerEl.innerText = `شەفتی ئێستا: ${cur.name}`;
+                if (submitBtn) submitBtn.innerText = `داخستنی شەفتی ${cur.name}`;
+                if (closeX) closeX.style.display = 'inline-flex';
+            }
+
+            const logWrap = document.getElementById('shiftLogList');
+            if (!logWrap) return;
+            const log = loadShiftLog();
+            if (log.length === 0) {
+                logWrap.innerHTML = '<div style="text-align:center; font-size:12px; opacity:0.65; padding:10px;">هێشتا هیچ شەفتێک دانەخراوە</div>';
+                return;
+            }
+            let out = '';
+            for (const entry of log) {
+                const ts = formatDiscountTimestamp(entry.timestamp);
+                out += `<div class="shift-log-item">
+                    <span class="shift-log-item-main">شەفتی ${entry.shiftName} · FIB: ${formatMoneyValue(entry.fib)} · Masrufat: ${formatMoneyValue(entry.exp)}</span>
+                    <span class="shift-log-item-meta">${ts.timeStr}</span>
+                </div>`;
+            }
+            logWrap.innerHTML = out;
+        }
+
+        function openShiftModal() {
+            isShiftModalOpen = true;
+            renderShiftModal();
+            const overlay = document.getElementById('shift-lock-overlay');
+            if (overlay) overlay.classList.add('active');
+            const btn = document.getElementById('openShiftBtn');
+            if (btn) btn.blur();
+            setTimeout(() => {
+                const inp = document.getElementById('shiftPasswordInput');
+                if (inp) { inp.value = ''; inp.focus(); }
+            }, 60);
+        }
+
+        function closeShiftModal() {
+            if (isShiftScreenLocked) return;
+            isShiftModalOpen = false;
+            const overlay = document.getElementById('shift-lock-overlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        function handleShiftOverlayClick(e) {
+            if (isShiftScreenLocked) return;
+            if (e.target && e.target.id === 'shift-lock-overlay') {
+                closeShiftModal();
+            }
+        }
+
+        function submitShiftPassword(e) {
+            if (e) e.preventDefault();
+            const inp = document.getElementById('shiftPasswordInput');
+            const errEl = document.getElementById('shiftErrorMsg');
+            if (!inp) return;
+            const pw = inp.value.trim();
+            const matchedShift = getShiftByPassword(pw);
+
+            if (!matchedShift) {
+                if (errEl) errEl.innerText = 'پاسۆردەکە هەڵەیە! تکایە دووبارە هەوڵ بدە.';
+                inp.select();
+                return;
+            }
+
+            if (isShiftScreenLocked) {
+                // Unlock & switch to the shift that entered its password
+                activeShiftId = matchedShift.id;
+                isShiftScreenLocked = false;
+                saveShiftState();
+                inp.value = '';
+                closeShiftModal();
+                return;
+            }
+
+            // Closing the active shift: require the active shift's own password
+            if (matchedShift.id !== activeShiftId) {
+                const cur = getShiftById(activeShiftId);
+                if (errEl) errEl.innerText = `ئەمە پاسۆردی شەفتی ${cur.name} نییە!`;
+                inp.select();
+                return;
+            }
+
+            const totals = getCurrentShiftTotals();
+            const log = loadShiftLog();
+            log.unshift({
+                id: Date.now().toString(36),
+                shiftId: matchedShift.id,
+                shiftName: matchedShift.name,
+                fib: totals.fib,
+                exp: totals.exp,
+                disc: totals.disc,
+                timestamp: Date.now()
+            });
+            saveShiftLog(log);
+
+            isShiftScreenLocked = true;
+            saveShiftState();
+            inp.value = '';
+            renderShiftModal();
+            setTimeout(() => inp.focus(), 50);
+        }
+
+        loadShiftState();
+        if (isShiftScreenLocked) {
+            setTimeout(() => openShiftModal(), 40);
+        }
 
         function applyDiscount(percentage) {
             if (showingCredits) {
@@ -5592,6 +6115,13 @@
             if (typeof isMoneyModalOpen !== 'undefined' && isMoneyModalOpen) {
                 if (e.key === "Escape") {
                     closeMoneyModal();
+                }
+                return;
+            }
+
+            if (typeof isShiftModalOpen !== 'undefined' && isShiftModalOpen) {
+                if (e.key === "Escape" && !isShiftScreenLocked) {
+                    closeShiftModal();
                 }
                 return;
             }
@@ -7157,7 +7687,8 @@
                                          (typeof isReceiptEditorOpen !== 'undefined' && isReceiptEditorOpen) ||
                                          (typeof isSnowmanBuilderOpen !== 'undefined' && isSnowmanBuilderOpen) ||
                                          (typeof isDataModalOpen !== 'undefined' && isDataModalOpen) ||
-                                         (typeof isMoneyModalOpen !== 'undefined' && isMoneyModalOpen);
+                                         (typeof isMoneyModalOpen !== 'undefined' && isMoneyModalOpen) ||
+                                         (typeof isShiftModalOpen !== 'undefined' && isShiftModalOpen);
                 if (isOverlayInFront) {
                     if (frozenAt === null) frozenAt = now;
                 } else {
