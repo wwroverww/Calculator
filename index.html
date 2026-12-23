@@ -75,8 +75,128 @@
             left: 16px;
             z-index: 30;
             display: flex;
-            align-items: center;
-            gap: 10px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        @keyframes erestLedSweep {
+            0%   { transform: translateX(-135%) skewX(-22deg); opacity: 0; }
+            22%  { opacity: 0.72; }
+            55%  { opacity: 0.55; }
+            100% { transform: translateX(195%) skewX(-22deg); opacity: 0; }
+        }
+
+        @keyframes erestLedPulseGreen {
+            0%, 100% { box-shadow: inset 0 0 12px rgba(134, 239, 172, 0.55), 0 0 14px rgba(34, 197, 94, 0.55); }
+            50%      { box-shadow: inset 0 0 22px rgba(187, 247, 208, 0.9), 0 0 24px rgba(34, 197, 94, 0.85); }
+        }
+
+        @keyframes erestLedPulseRed {
+            0%, 100% { box-shadow: inset 0 0 12px rgba(252, 165, 165, 0.55), 0 0 14px rgba(239, 68, 68, 0.55); }
+            50%      { box-shadow: inset 0 0 22px rgba(254, 202, 202, 0.9), 0 0 24px rgba(239, 68, 68, 0.85); }
+        }
+
+        @keyframes erestLedPulseTeal {
+            0%, 100% { box-shadow: inset 0 0 10px rgba(94, 234, 212, 0.45), 0 0 12px rgba(20, 184, 166, 0.45); }
+            50%      { box-shadow: inset 0 0 18px rgba(153, 246, 228, 0.8), 0 0 22px rgba(20, 184, 166, 0.78); }
+        }
+
+        .top-left-controls > button {
+            position: relative;
+            overflow: hidden;
+            justify-content: center;
+            width: 100%;
+            min-width: 150px;
+            letter-spacing: 0.2px;
+        }
+
+        .top-left-controls > button > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .top-left-controls > button::after {
+            content: "";
+            position: absolute;
+            top: -10%;
+            bottom: -10%;
+            left: 0;
+            width: 46%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.48) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            z-index: 1;
+            animation: erestLedSweep 3.1s ease-in-out infinite;
+        }
+
+        .top-left-controls > button.dollar-badge-btn {
+            animation: erestLedPulseTeal 2.6s ease-in-out infinite;
+        }
+
+        .top-left-controls > button.btn-fib-bank {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 55%, #166534 100%);
+            color: #ffffff;
+            border: 1.5px solid #4ade80;
+            animation: erestLedPulseGreen 2.5s ease-in-out infinite;
+        }
+        .top-left-controls > button.btn-fib-bank:hover {
+            background: linear-gradient(135deg, #15803d, #14532d);
+        }
+
+        .top-left-controls > button.btn-masrufat {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 55%, #991b1b 100%);
+            color: #ffffff;
+            border: 1.5px solid #f87171;
+            animation: erestLedPulseRed 2.5s ease-in-out infinite;
+        }
+        .top-left-controls > button.btn-masrufat:hover {
+            background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+        }
+
+        .top-left-controls > button.btn-dashkan-5 {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #991b1b 100%);
+            color: #ffffff;
+            border: 1.5px solid #fca5a5;
+            animation: erestLedPulseRed 2.2s ease-in-out infinite;
+        }
+        .top-left-controls > button.btn-dashkan-5:hover {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+        }
+
+        .top-left-controls > button.btn-dashkan-5 .data-count-pill {
+            background: #ffffff;
+            color: #b91c1c;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+
+        @media (min-width: 520px) {
+            .data-summary-grid.money-summary-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* Inner LED glow inside modal cards & active tabs */
+        #data-modal-overlay .data-modal-card {
+            border-color: rgba(239, 68, 68, 0.65);
+            box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.16), 0 0 28px rgba(239, 68, 68, 0.25), 0 22px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        #money-modal-overlay .money-modal-card.theme-fib {
+            border-color: rgba(34, 197, 94, 0.72);
+            box-shadow: inset 0 0 30px rgba(34, 197, 94, 0.18), 0 0 28px rgba(34, 197, 94, 0.26), 0 22px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        #money-modal-overlay .money-modal-card.theme-masrufat {
+            border-color: rgba(239, 68, 68, 0.72);
+            box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.18), 0 0 28px rgba(239, 68, 68, 0.26), 0 22px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .money-tab-btn.active[data-cat="fib"] {
+            box-shadow: inset 0 0 14px rgba(187, 247, 208, 0.55), 0 0 14px rgba(34, 197, 94, 0.45);
+        }
+
+        .money-tab-btn.active[data-cat="masrufat"] {
+            box-shadow: inset 0 0 14px rgba(254, 202, 202, 0.55), 0 0 14px rgba(239, 68, 68, 0.45);
         }
 
         /* دوگمەی بچووکی rover */
@@ -140,6 +260,694 @@
 
         .dollar-badge-btn:active {
             transform: scale(0.95);
+        }
+
+        /* دوگمەی «داتا» تەنیشت نرخی دۆلار */
+        .data-badge-btn {
+            background: var(--container-bg);
+            color: #b91c1c;
+            border: 1.5px solid #dc2626;
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .data-badge-btn:hover {
+            transform: translateY(-1px);
+            background: #fef2f2;
+        }
+
+        .data-badge-btn:active {
+            transform: scale(0.95);
+        }
+
+        .data-count-pill {
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        /* پەنجەرەی داتای داشکانەکان (24 کاتژمێر) */
+        #data-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 48;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+
+        #data-modal-overlay.active {
+            display: flex;
+        }
+
+        .data-modal-card {
+            width: 560px;
+            max-width: 96vw;
+            max-height: 88vh;
+            background: var(--container-bg);
+            color: var(--main-text);
+            border: 1.5px solid var(--container-border);
+            border-radius: 20px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        .data-modal-header {
+            padding: 16px 18px 12px;
+            border-bottom: 1px solid var(--container-border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .data-modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .data-modal-subtitle {
+            font-size: 12px;
+            opacity: 0.72;
+            margin-top: 3px;
+        }
+
+        .data-close-x {
+            background: transparent;
+            color: var(--main-text);
+            border: 1px solid var(--container-border);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .data-close-x:hover {
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+
+        .data-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 14px 18px 10px;
+        }
+
+        @media (min-width: 520px) {
+            .data-summary-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .data-stat-card {
+            background: rgba(127, 127, 127, 0.08);
+            border: 1px solid var(--container-border);
+            border-radius: 12px;
+            padding: 10px 10px;
+            text-align: center;
+        }
+
+        .data-stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.78;
+            margin-bottom: 4px;
+        }
+
+        .data-stat-value {
+            font-size: 15px;
+            font-weight: 800;
+            direction: ltr;
+            word-break: break-word;
+        }
+
+        .data-stat-value.is-discount {
+            color: #dc2626;
+        }
+
+        .data-stat-value.is-net {
+            color: #059669;
+        }
+
+        .data-list-wrap {
+            padding: 4px 18px 14px;
+            overflow-y: auto;
+            flex: 1;
+            min-height: 120px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            position: sticky;
+            top: 0;
+            background: var(--container-bg);
+            border-bottom: 1.5px solid var(--container-border);
+            padding: 8px 6px;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: right;
+            z-index: 1;
+        }
+
+        .data-table td {
+            border-bottom: 1px solid rgba(127, 127, 127, 0.16);
+            padding: 9px 6px;
+            vertical-align: middle;
+        }
+
+        .data-time-cell {
+            font-size: 12px;
+            line-height: 1.35;
+            white-space: nowrap;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .data-time-date {
+            display: block;
+            font-size: 10px;
+            opacity: 0.65;
+        }
+
+        .data-num-cell {
+            font-weight: 700;
+            direction: ltr;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .data-num-cell.discount-col {
+            color: #dc2626;
+        }
+
+        .data-num-cell.net-col {
+            color: #059669;
+            font-weight: 800;
+        }
+
+        .data-empty-state {
+            text-align: center;
+            padding: 36px 16px;
+            font-size: 14px;
+            opacity: 0.72;
+            font-weight: 600;
+        }
+
+        .data-modal-footer {
+            padding: 12px 18px;
+            border-top: 1px solid var(--container-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .data-clear-btn {
+            background: transparent;
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.45);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .data-clear-btn:hover {
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .data-close-btn {
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .data-close-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* دوگمەی «پارە» (FIB / Nass Pay / مەسروفات) تەنیشت داتا */
+        .money-badge-btn {
+            background: var(--container-bg);
+            color: #1d4ed8;
+            border: 1.5px solid #3b82f6;
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .money-badge-btn:hover {
+            transform: translateY(-1px);
+            background: #eff6ff;
+        }
+
+        .money-badge-btn:active {
+            transform: scale(0.95);
+        }
+
+        #money-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 49;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+
+        #money-modal-overlay.active {
+            display: flex;
+        }
+
+        .money-modal-card {
+            width: 580px;
+            max-width: 96vw;
+            max-height: 90vh;
+            background: var(--container-bg);
+            color: var(--main-text);
+            border: 1.5px solid var(--container-border);
+            border-radius: 20px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        .money-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            padding: 10px 18px 4px;
+        }
+
+        .money-tab-btn {
+            background: rgba(127, 127, 127, 0.1);
+            color: var(--main-text);
+            border: 1.5px solid var(--container-border);
+            border-radius: 12px;
+            padding: 9px 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .money-tab-btn[data-cat="fib"] {
+            border-color: #16a34a;
+            color: #15803d;
+        }
+        .money-tab-btn.active[data-cat="fib"] {
+            background: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .money-tab-btn[data-cat="nasspay"] {
+            border-color: #7c3aed;
+            color: #6d28d9;
+        }
+        .money-tab-btn.active[data-cat="nasspay"] {
+            background: #7c3aed;
+            border-color: #7c3aed;
+            color: #ffffff;
+        }
+
+        .money-tab-btn[data-cat="masrufat"] {
+            border-color: #dc2626;
+            color: #b91c1c;
+        }
+        .money-tab-btn.active[data-cat="masrufat"] {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .money-form {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr auto;
+            gap: 8px;
+            padding: 10px 18px 10px;
+            border-bottom: 1px solid var(--container-border);
+        }
+
+        .money-input {
+            background: rgba(127, 127, 127, 0.08);
+            color: var(--main-text);
+            border: 1.5px solid var(--container-border);
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .money-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .money-add-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .money-add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .money-stat-fib { color: #16a34a; }
+        .money-stat-nass { color: #7c3aed; }
+        .money-stat-exp { color: #dc2626; }
+        .money-stat-net { color: #059669; }
+
+        .money-del-row-btn {
+            background: transparent;
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-radius: 7px;
+            width: 26px;
+            height: 26px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .money-del-row-btn:hover {
+            background: rgba(220, 38, 38, 0.12);
+        }
+
+        .money-note-cell {
+            font-size: 12px;
+            opacity: 0.85;
+            word-break: break-word;
+            max-width: 160px;
+        }
+
+        .masrufat-reason-wrap {
+            display: none;
+            padding: 8px 18px 0;
+            gap: 8px;
+            flex-direction: column;
+        }
+
+        .masrufat-reason-wrap.active {
+            display: flex;
+        }
+
+        .masrufat-reason-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .masrufat-reason-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #dc2626;
+            white-space: nowrap;
+        }
+
+        .masrufat-reason-select {
+            flex: 1;
+            background: rgba(127, 127, 127, 0.08);
+            color: var(--main-text);
+            border: 1.5px solid #dc2626;
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .masrufat-rule-notice {
+            display: none;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+        }
+
+        .masrufat-rule-notice.active {
+            display: block;
+        }
+
+        .masrufat-rule-notice.is-market {
+            background: rgba(245, 158, 11, 0.14);
+            color: #b45309;
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
+        .masrufat-rule-notice.is-food-ok {
+            background: rgba(22, 163, 74, 0.14);
+            color: #15803d;
+            border-color: rgba(22, 163, 74, 0.45);
+        }
+
+        .masrufat-rule-notice.is-food-block {
+            background: rgba(220, 38, 38, 0.12);
+            color: #b91c1c;
+            border-color: rgba(220, 38, 38, 0.45);
+        }
+
+        .reason-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(220, 38, 38, 0.12);
+            color: #b91c1c;
+            white-space: nowrap;
+        }
+
+        .reason-subnote {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            opacity: 0.78;
+            margin-top: 2px;
+        }
+
+        .data-print-btn {
+            background: #334155;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .data-print-btn:hover {
+            background: #1e293b;
+        }
+
+        .data-footer-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #section-print-sheet {
+            display: none;
+        }
+
+        @media print {
+            body.print-section-only > *:not(#section-print-sheet) {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            body.print-section-only {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                overflow: visible !important;
+            }
+            body.print-section-only #section-print-sheet {
+                display: block !important;
+                visibility: visible !important;
+                width: 100%;
+                max-width: 780px;
+                margin: 0 auto;
+                padding: 20px;
+                direction: rtl;
+                color: #000000;
+                font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+            }
+            .sps-header {
+                border-bottom: 2px solid #000000;
+                padding-bottom: 10px;
+                margin-bottom: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 12px;
+            }
+            .sps-title {
+                font-size: 22px;
+                font-weight: 900;
+                margin: 0;
+            }
+            .sps-meta {
+                font-size: 12px;
+                color: #333333;
+            }
+            .sps-summary {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+            .sps-stat {
+                border: 1px solid #000000;
+                border-radius: 8px;
+                padding: 8px 12px;
+                min-width: 130px;
+            }
+            .sps-stat-label {
+                font-size: 11px;
+                color: #333333;
+            }
+            .sps-stat-value {
+                font-size: 16px;
+                font-weight: 900;
+                direction: ltr;
+                text-align: right;
+            }
+            .sps-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+            .sps-table th,
+            .sps-table td {
+                border: 1px solid #333333;
+                padding: 7px 8px;
+                text-align: right;
+            }
+            .sps-table th {
+                background: #f1f5f9 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                font-weight: 800;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .money-badge-btn {
+                padding: 6px 11px;
+                font-size: 13px;
+            }
+
+            .money-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .money-add-btn {
+                grid-column: span 2;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .top-left-controls {
+                top: 10px;
+                left: 10px;
+                gap: 6px;
+            }
+
+            .top-left-controls > button {
+                min-width: 124px;
+            }
+            .dollar-badge-btn,
+            .data-badge-btn,
+            .money-badge-btn {
+                padding: 6px 11px;
+                font-size: 13px;
+            }
+
+            .data-table {
+                font-size: 12px;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 7px 4px;
+            }
+
+            .data-stat-value {
+                font-size: 14px;
+            }
         }
 
 
@@ -1899,6 +2707,125 @@
             <span>نرخی دۆلار</span>
         </button>
 
+        <button type="button" class="money-badge-btn btn-fib-bank" id="openFibBtn" tabindex="-1" onclick="openMoneyModal('fib')">
+            <span>FIB BANK</span>
+        </button>
+
+        <button type="button" class="money-badge-btn btn-masrufat" id="openMasrufatBtn" tabindex="-1" onclick="openMoneyModal('masrufat')">
+            <span>Masrufat</span>
+        </button>
+
+        <button type="button" class="data-badge-btn btn-dashkan-5" id="openDataBtn" tabindex="-1" onclick="openDataModal()">
+            <span>Dashkan %5</span>
+            <span class="data-count-pill" id="dataCountPill">0</span>
+        </button>
+
+    </div>
+
+    <!-- پەنجەرەی بەشی پارە (FIB / Nass Pay / مەسروفات - ٢٤ کاتژمێر) -->
+    <div id="money-modal-overlay" onclick="handleMoneyOverlayClick(event)">
+        <div class="money-modal-card" role="dialog" aria-modal="true" aria-labelledby="moneyModalTitle">
+            <div class="data-modal-header">
+                <div>
+                    <h2 class="data-modal-title" id="moneyModalTitle">FIB BANK · Masrufat (٢٤ کاتژمێر)</h2>
+                    <div class="data-modal-subtitle">FIB BANK · Masrufat — تەنها لەم ئامێرە پاشەکەوت دەبێت و دوای ٢٤ کاتژمێر خۆکارانە نوێ دەبێتەوە</div>
+                </div>
+                <button type="button" class="data-close-x" onclick="closeMoneyModal()" aria-label="داخستن">✕</button>
+            </div>
+
+            <div class="data-summary-grid" id="dataSummaryGrid">
+                <div class="data-stat-card">
+                    <div class="data-stat-label">FIB BANK</div>
+                    <div class="data-stat-value money-stat-fib" id="moneyTotalFib">0</div>
+                </div>
+                <div class="data-stat-card">
+                    <div class="data-stat-label">Masrufat</div>
+                    <div class="data-stat-value money-stat-exp" id="moneyTotalExp">0</div>
+                </div>
+                <div class="data-stat-card">
+                    <div class="data-stat-label">ماوە (صافی)</div>
+                    <div class="data-stat-value money-stat-net" id="moneyTotalNet">0</div>
+                </div>
+            </div>
+
+            <div class="money-tabs">
+                <button type="button" class="money-tab-btn active" data-cat="fib" onclick="switchMoneyTab('fib')">FIB BANK</button>
+                <button type="button" class="money-tab-btn" data-cat="masrufat" onclick="switchMoneyTab('masrufat')">Masrufat</button>
+            </div>
+
+            <div class="masrufat-reason-wrap" id="masrufatReasonWrap">
+                <div class="masrufat-reason-row">
+                    <label class="masrufat-reason-label" for="masrufatReasonSelect">هۆکاری مەسروفات:</label>
+                    <select class="masrufat-reason-select" id="masrufatReasonSelect" onchange="updateMasrufatRuleNotice()">
+                        <option value="baykari">بایکەری</option>
+                        <option value="qasab">قەساب</option>
+                        <option value="market">مارکێت (تەنها کاک حسین)</option>
+                        <option value="xuardn">خواردن (تەنها ڕۆژانی هەینی)</option>
+                    </select>
+                </div>
+                <div class="masrufat-rule-notice" id="masrufatRuleNotice"></div>
+            </div>
+
+            <form class="money-form" onsubmit="submitMoneyEntry(event)">
+                <input type="number" step="any" min="0" inputmode="decimal" class="money-input" id="moneyAmountInput" placeholder="بڕی پارە بنووسە..." required>
+                <input type="text" class="money-input" id="moneyNoteInput" placeholder="تێبینی (ئارەزوومەندانە)...">
+                <button type="submit" class="money-add-btn" id="moneyAddSubmitBtn">+ زیادکردن</button>
+            </form>
+
+            <div class="data-list-wrap" id="moneyListWrap"></div>
+
+            <div class="data-modal-footer">
+                <button type="button" class="data-clear-btn" onclick="clearCurrentMoneyCategory()">سڕینەوەی ئەم بەشە</button>
+                <div class="data-footer-actions">
+                    <button type="button" class="data-print-btn" onclick="printCurrentMoneySection()">🖨️ پرنت</button>
+                    <button type="button" class="data-close-btn" style="background:#16a34a;" onclick="closeMoneyModal()">داخستن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="section-print-sheet" aria-hidden="true"></div>
+
+    <!-- پەنجەرەی داتای داشکانەکان (24 کاتژمێر) -->
+    <div id="data-modal-overlay" onclick="handleDataOverlayClick(event)">
+        <div class="data-modal-card" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+            <div class="data-modal-header">
+                <div>
+                    <h2 class="data-modal-title" id="dataModalTitle" style="color:#dc2626;">Dashkan %5 (٢٤ کاتژمێر)</h2>
+                    <div class="data-modal-subtitle">هەموو تۆمارەکان تەنها لەم ئامێرە پاشەکەوت دەبن و دوای ٢٤ کاتژمێر خۆکارانە نوێ دەبنەوە</div>
+                </div>
+                <button type="button" class="data-close-x" onclick="closeDataModal()" aria-label="داخستن">✕</button>
+            </div>
+
+            <div class="data-summary-grid money-summary-3">
+                <div class="data-stat-card">
+                    <div class="data-stat-label">ژمارەی داشکان</div>
+                    <div class="data-stat-value" id="dataTotalCount">0</div>
+                </div>
+                <div class="data-stat-card">
+                    <div class="data-stat-label">کۆی گشتی پارە</div>
+                    <div class="data-stat-value" id="dataTotalAmount">0</div>
+                </div>
+                <div class="data-stat-card">
+                    <div class="data-stat-label">کۆی گشتی داشکان</div>
+                    <div class="data-stat-value is-discount" id="dataTotalDiscount">0</div>
+                </div>
+                <div class="data-stat-card">
+                    <div class="data-stat-label">کۆی گشتی وەرگرتن</div>
+                    <div class="data-stat-value is-net" id="dataTotalNet">0</div>
+                </div>
+            </div>
+
+            <div class="data-list-wrap" id="dataListWrap"></div>
+
+            <div class="data-modal-footer">
+                <button type="button" class="data-clear-btn" onclick="clearDiscountData()">سڕینەوەی داتا</button>
+                <div class="data-footer-actions">
+                    <button type="button" class="data-print-btn" onclick="printDiscountSection()">🖨️ پرنت</button>
+                    <button type="button" class="data-close-btn" onclick="closeDataModal()">داخستن</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- پەنجەرەی نرخی دۆلار بە لیدی لێکززی (قوفڵکراوە تا rover لەسەر کیبۆرد نەنووسرێت) -->
@@ -2678,6 +3605,567 @@
             });
         });
 
+        const DISCOUNT_DATA_STORAGE_KEY = 'erest_discount_data_24h_v1';
+        const DISCOUNT_DATA_TTL_MS = 24 * 60 * 60 * 1000;
+        let isDataModalOpen = false;
+
+        function loadDiscountData() {
+            const now = Date.now();
+            let list = [];
+            try {
+                const raw = localStorage.getItem(DISCOUNT_DATA_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        list = parsed;
+                    }
+                }
+            } catch (err) {
+                list = [];
+            }
+            const fresh = list.filter((item) => item && typeof item.timestamp === 'number' && (now - item.timestamp) < DISCOUNT_DATA_TTL_MS);
+            if (fresh.length !== list.length) {
+                try {
+                    localStorage.setItem(DISCOUNT_DATA_STORAGE_KEY, JSON.stringify(fresh));
+                } catch (err) {}
+            }
+            return fresh;
+        }
+
+        function saveDiscountEntry(amount, discountAmount, finalTotal, percentage) {
+            const list = loadDiscountData();
+            list.unshift({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                amount: Number(amount),
+                discount: Number(discountAmount),
+                finalTotal: Number(finalTotal),
+                percentage: Number(percentage),
+                timestamp: Date.now()
+            });
+            try {
+                localStorage.setItem(DISCOUNT_DATA_STORAGE_KEY, JSON.stringify(list));
+            } catch (err) {}
+            updateDataBadgeCount(list.length);
+            if (isDataModalOpen) {
+                renderDiscountDataModal();
+            }
+            if (isMoneyModalOpen) {
+                renderMoneyModal();
+            }
+        }
+
+        function updateDataBadgeCount(count) {
+            const pill = document.getElementById('dataCountPill');
+            if (pill) {
+                const n = (typeof count === 'number') ? count : loadDiscountData().length;
+                pill.innerText = n.toLocaleString('en');
+            }
+        }
+
+        function formatDiscountTimestamp(ts) {
+            const d = new Date(ts);
+            const pad = (n) => String(n).padStart(2, '0');
+            const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+            const dateStr = `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
+            return { timeStr, dateStr };
+        }
+
+        function formatMoneyValue(num) {
+            const rounded = Math.round(Number(num) * 100) / 100;
+            return rounded.toLocaleString('en', { maximumFractionDigits: 2 });
+        }
+
+        function renderDiscountDataModal() {
+            const list = loadDiscountData();
+            updateDataBadgeCount(list.length);
+
+            let totalAmount = 0;
+            let totalDiscount = 0;
+            let totalNet = 0;
+            for (const item of list) {
+                totalAmount += Number(item.amount) || 0;
+                totalDiscount += Number(item.discount) || 0;
+                totalNet += Number(item.finalTotal) || 0;
+            }
+
+            const elCount = document.getElementById('dataTotalCount');
+            const elAmt = document.getElementById('dataTotalAmount');
+            const elDisc = document.getElementById('dataTotalDiscount');
+            const elNet = document.getElementById('dataTotalNet');
+            const wrap = document.getElementById('dataListWrap');
+
+            if (elCount) elCount.innerText = list.length.toLocaleString('en');
+            if (elAmt) elAmt.innerText = formatMoneyValue(totalAmount);
+            if (elDisc) elDisc.innerText = formatMoneyValue(totalDiscount);
+            if (elNet) elNet.innerText = formatMoneyValue(totalNet);
+
+            if (!wrap) return;
+            if (list.length === 0) {
+                wrap.innerHTML = '<div class="data-empty-state">هیچ داشکانێک لە ٢٤ کاتژمێری ڕابردوودا تۆمار نەکراوە</div>';
+                return;
+            }
+
+            let rows = '';
+            for (const item of list) {
+                const { timeStr, dateStr } = formatDiscountTimestamp(item.timestamp);
+                const pct = item.percentage || 5;
+                rows += `<tr>
+                    <td class="data-time-cell">${timeStr}<span class="data-time-date">${dateStr}</span></td>
+                    <td class="data-num-cell">${formatMoneyValue(item.amount)}</td>
+                    <td class="data-num-cell discount-col">${formatMoneyValue(item.discount)} (${pct}%)</td>
+                    <td class="data-num-cell net-col">${formatMoneyValue(item.finalTotal)}</td>
+                </tr>`;
+            }
+
+            wrap.innerHTML = `<table class="data-table">
+                <thead>
+                    <tr>
+                        <th>کات</th>
+                        <th>بڕی پارە</th>
+                        <th>داشکان</th>
+                        <th>وەرگرتن</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>`;
+        }
+
+        function openDataModal() {
+            isDataModalOpen = true;
+            renderDiscountDataModal();
+            const overlay = document.getElementById('data-modal-overlay');
+            if (overlay) overlay.classList.add('active');
+            const btn = document.getElementById('openDataBtn');
+            if (btn) btn.blur();
+        }
+
+        function closeDataModal() {
+            isDataModalOpen = false;
+            const overlay = document.getElementById('data-modal-overlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        function handleDataOverlayClick(e) {
+            if (e.target && e.target.id === 'data-modal-overlay') {
+                closeDataModal();
+            }
+        }
+
+        function clearDiscountData() {
+            if (loadDiscountData().length === 0) return;
+            if (confirm('دڵنیایت دەتەوێت هەموو داتای داشکانەکان بسڕیتەوە؟')) {
+                try {
+                    localStorage.removeItem(DISCOUNT_DATA_STORAGE_KEY);
+                } catch (err) {}
+                renderDiscountDataModal();
+            }
+        }
+
+        const MONEY_DATA_STORAGE_KEY = 'erest_money_data_24h_v1';
+        let isMoneyModalOpen = false;
+        let activeMoneyTab = 'fib';
+
+        const MONEY_TAB_LABELS = {
+            fib: 'FIB BANK',
+            masrufat: 'Masrufat'
+        };
+
+        const MONEY_TAB_COLORS = {
+            fib: '#16a34a',
+            masrufat: '#dc2626'
+        };
+
+        const MASRUFAT_REASON_LABELS = {
+            baykari: 'بایکەری',
+            qasab: 'قەساب',
+            market: 'مارکێت',
+            xuardn: 'خواردن'
+        };
+
+        function isTodayFriday() {
+            return new Date().getDay() === 5;
+        }
+
+        function updateMasrufatRuleNotice() {
+            const wrap = document.getElementById('masrufatReasonWrap');
+            const sel = document.getElementById('masrufatReasonSelect');
+            const notice = document.getElementById('masrufatRuleNotice');
+            if (!wrap || !sel || !notice) return;
+
+            const isMasrufat = activeMoneyTab === 'masrufat';
+            wrap.classList.toggle('active', isMasrufat);
+            if (!isMasrufat) {
+                notice.className = 'masrufat-rule-notice';
+                notice.innerText = '';
+                return;
+            }
+
+            const reason = sel.value;
+            if (reason === 'market') {
+                notice.className = 'masrufat-rule-notice active is-market';
+                notice.innerText = 'ئاگاداری: مەسروفاتی مارکێت تەنها کاک حسین ئاگادار بێت.';
+            } else if (reason === 'xuardn') {
+                if (isTodayFriday()) {
+                    notice.className = 'masrufat-rule-notice active is-food-ok';
+                    notice.innerText = 'ئەمڕۆ ڕۆژی هەینییە — دەتوانیت مەسروفاتی خواردن تۆمار بکەیت.';
+                } else {
+                    notice.className = 'masrufat-rule-notice active is-food-block';
+                    notice.innerText = 'مەسروفاتی خواردن تەنها بۆ ڕۆژانی هەینییە (ئەمڕۆ هەینی نییە).';
+                }
+            } else {
+                notice.className = 'masrufat-rule-notice';
+                notice.innerText = '';
+            }
+        }
+
+        function runSectionPrint(htmlContent) {
+            const sheet = document.getElementById('section-print-sheet');
+            if (!sheet) return;
+            sheet.innerHTML = htmlContent;
+            document.body.classList.add('print-section-only');
+            const cleanup = () => {
+                document.body.classList.remove('print-section-only');
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+            setTimeout(() => {
+                window.print();
+                setTimeout(cleanup, 1500);
+            }, 60);
+        }
+
+        function printDiscountSection() {
+            const list = loadDiscountData();
+            let totalAmount = 0, totalDiscount = 0, totalNet = 0;
+            for (const item of list) {
+                totalAmount += Number(item.amount) || 0;
+                totalDiscount += Number(item.discount) || 0;
+                totalNet += Number(item.finalTotal) || 0;
+            }
+            const now = formatDiscountTimestamp(Date.now());
+            let rows = '';
+            if (list.length === 0) {
+                rows = '<tr><td colspan="4" style="text-align:center; padding:18px;">هیچ داشکانێک تۆمار نەکراوە</td></tr>';
+            } else {
+                for (const item of list) {
+                    const ts = formatDiscountTimestamp(item.timestamp);
+                    const pct = item.percentage || 5;
+                    rows += `<tr>
+                        <td style="direction:ltr; text-align:right;">${ts.dateStr} ${ts.timeStr}</td>
+                        <td style="direction:ltr; text-align:right;">${formatMoneyValue(item.amount)}</td>
+                        <td style="direction:ltr; text-align:right;">${formatMoneyValue(item.discount)} (${pct}%)</td>
+                        <td style="direction:ltr; text-align:right; font-weight:800;">${formatMoneyValue(item.finalTotal)}</td>
+                    </tr>`;
+                }
+            }
+            runSectionPrint(`
+                <div class="sps-header">
+                    <h1 class="sps-title">Ērest grocery — Dashkan %5</h1>
+                    <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
+                </div>
+                <div class="sps-summary">
+                    <div class="sps-stat"><div class="sps-stat-label">ژمارەی داشکان</div><div class="sps-stat-value">${list.length.toLocaleString('en')}</div></div>
+                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی پارە</div><div class="sps-stat-value">${formatMoneyValue(totalAmount)}</div></div>
+                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی داشکان</div><div class="sps-stat-value">${formatMoneyValue(totalDiscount)}</div></div>
+                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی وەرگرتن</div><div class="sps-stat-value">${formatMoneyValue(totalNet)}</div></div>
+                </div>
+                <table class="sps-table">
+                    <thead><tr><th>کات</th><th>بڕی پارە</th><th>داشکان</th><th>وەرگرتن</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `);
+        }
+
+        function printCurrentMoneySection() {
+            const cat = activeMoneyTab;
+            const title = MONEY_TAB_LABELS[cat] || cat;
+            const list = loadMoneyData().filter((item) => item.category === cat);
+            let sum = 0;
+            for (const item of list) sum += Number(item.amount) || 0;
+            const now = formatDiscountTimestamp(Date.now());
+            const isMasrufat = cat === 'masrufat';
+
+            let rows = '';
+            if (list.length === 0) {
+                rows = `<tr><td colspan="${isMasrufat ? 4 : 3}" style="text-align:center; padding:18px;">هیچ تۆمارێک بۆ ${title} نییە</td></tr>`;
+            } else {
+                for (const item of list) {
+                    const ts = formatDiscountTimestamp(item.timestamp);
+                    const noteText = item.note ? escapeMoneyHtml(item.note) : '—';
+                    let reasonCell = '';
+                    if (isMasrufat) {
+                        const rLabel = MASRUFAT_REASON_LABELS[item.reason] || '—';
+                        let extra = '';
+                        if (item.reason === 'market') extra = ' (تەنها کاک حسین)';
+                        else if (item.reason === 'xuardn') extra = ' (ڕۆژانی هەینی)';
+                        reasonCell = `<td>${rLabel}${extra}</td>`;
+                    }
+                    rows += `<tr>
+                        <td style="direction:ltr; text-align:right;">${ts.dateStr} ${ts.timeStr}</td>
+                        <td style="direction:ltr; text-align:right; font-weight:800;">${formatMoneyValue(item.amount)}</td>
+                        ${reasonCell}
+                        <td>${noteText}</td>
+                    </tr>`;
+                }
+            }
+
+            runSectionPrint(`
+                <div class="sps-header">
+                    <h1 class="sps-title">Ērest grocery — ${title}</h1>
+                    <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
+                </div>
+                <div class="sps-summary">
+                    <div class="sps-stat"><div class="sps-stat-label">ژمارەی تۆمار</div><div class="sps-stat-value">${list.length.toLocaleString('en')}</div></div>
+                    <div class="sps-stat"><div class="sps-stat-label">کۆی گشتی ${title}</div><div class="sps-stat-value">${formatMoneyValue(sum)}</div></div>
+                </div>
+                <table class="sps-table">
+                    <thead>
+                        <tr>
+                            <th>کات</th>
+                            <th>بڕی پارە</th>
+                            ${isMasrufat ? '<th>هۆکاری مەسروفات</th>' : ''}
+                            <th>تێبینی</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `);
+        }
+
+        function loadMoneyData() {
+            const now = Date.now();
+            let list = [];
+            try {
+                const raw = localStorage.getItem(MONEY_DATA_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        list = parsed;
+                    }
+                }
+            } catch (err) {
+                list = [];
+            }
+            const fresh = list.filter((item) => item && typeof item.timestamp === 'number' && (now - item.timestamp) < DISCOUNT_DATA_TTL_MS);
+            if (fresh.length !== list.length) {
+                try {
+                    localStorage.setItem(MONEY_DATA_STORAGE_KEY, JSON.stringify(fresh));
+                } catch (err) {}
+            }
+            return fresh;
+        }
+
+        function saveMoneyList(list) {
+            try {
+                localStorage.setItem(MONEY_DATA_STORAGE_KEY, JSON.stringify(list));
+            } catch (err) {}
+        }
+
+        function switchMoneyTab(cat) {
+            if (cat !== 'fib' && cat !== 'masrufat') cat = 'fib';
+            activeMoneyTab = cat;
+            const mCard = document.querySelector('#money-modal-overlay .money-modal-card');
+            if (mCard) {
+                mCard.classList.toggle('theme-fib', cat === 'fib');
+                mCard.classList.toggle('theme-masrufat', cat === 'masrufat');
+            }
+            document.querySelectorAll('.money-tab-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+            });
+            const addBtn = document.getElementById('moneyAddSubmitBtn');
+            if (addBtn) {
+                addBtn.style.background = MONEY_TAB_COLORS[cat] || '#16a34a';
+            }
+            const closeBtn = document.querySelector('#money-modal-overlay .data-close-btn');
+            if (closeBtn) {
+                closeBtn.style.background = MONEY_TAB_COLORS[cat] || '#16a34a';
+            }
+            updateMasrufatRuleNotice();
+            renderMoneyModal();
+        }
+
+        function submitMoneyEntry(e) {
+            if (e) e.preventDefault();
+            const amtEl = document.getElementById('moneyAmountInput');
+            const noteEl = document.getElementById('moneyNoteInput');
+            if (!amtEl) return;
+
+            const amount = parseFloat(String(amtEl.value).replace(/,/g, ''));
+            if (isNaN(amount) || amount <= 0) {
+                amtEl.focus();
+                return;
+            }
+            const note = noteEl ? noteEl.value.trim() : '';
+            let reason = '';
+            if (activeMoneyTab === 'masrufat') {
+                const reasonEl = document.getElementById('masrufatReasonSelect');
+                reason = reasonEl ? reasonEl.value : 'baykari';
+                if (reason === 'xuardn' && !isTodayFriday()) {
+                    alert('مەسروفاتی خواردن تەنها بۆ ڕۆژانی هەینییە!');
+                    updateMasrufatRuleNotice();
+                    return;
+                }
+            }
+
+            const list = loadMoneyData();
+            list.unshift({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                category: activeMoneyTab,
+                reason: reason,
+                amount: amount,
+                note: note,
+                timestamp: Date.now()
+            });
+            saveMoneyList(list);
+
+            amtEl.value = '';
+            if (noteEl) noteEl.value = '';
+            amtEl.focus();
+            renderMoneyModal();
+        }
+
+        function deleteMoneyEntry(id) {
+            const list = loadMoneyData().filter((item) => item.id !== id);
+            saveMoneyList(list);
+            renderMoneyModal();
+        }
+
+        function clearCurrentMoneyCategory() {
+            const list = loadMoneyData();
+            const countInCat = list.filter((item) => item.category === activeMoneyTab).length;
+            if (countInCat === 0) return;
+            const label = MONEY_TAB_LABELS[activeMoneyTab] || activeMoneyTab;
+            if (confirm(`دڵنیایت دەتەوێت هەموو تۆمارەکانی ${label} بسڕیتەوە؟`)) {
+                saveMoneyList(list.filter((item) => item.category !== activeMoneyTab));
+                renderMoneyModal();
+            }
+        }
+
+        function escapeMoneyHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function renderMoneyModal() {
+            const list = loadMoneyData();
+            let sumFib = 0, sumExp = 0;
+            for (const item of list) {
+                const v = Number(item.amount) || 0;
+                if (item.category === 'fib') sumFib += v;
+                else if (item.category === 'masrufat') sumExp += v;
+            }
+            const net = sumFib - sumExp;
+
+            const elFib = document.getElementById('moneyTotalFib');
+            const elExp = document.getElementById('moneyTotalExp');
+            const elNet = document.getElementById('moneyTotalNet');
+            if (elFib) elFib.innerText = formatMoneyValue(sumFib);
+            if (elExp) elExp.innerText = formatMoneyValue(sumExp);
+            if (elNet) elNet.innerText = formatMoneyValue(net);
+
+            const wrap = document.getElementById('moneyListWrap');
+            if (!wrap) return;
+
+            const catItems = list.filter((item) => item.category === activeMoneyTab);
+            if (catItems.length === 0) {
+                const label = MONEY_TAB_LABELS[activeMoneyTab] || activeMoneyTab;
+                wrap.innerHTML = `<div class="data-empty-state">هیچ تۆمارێک بۆ ${label} لە ٢٤ کاتژمێری ڕابردوودا نییە</div>`;
+                return;
+            }
+
+            const isMasrufat = activeMoneyTab === 'masrufat';
+            let rows = '';
+            for (const item of catItems) {
+                const { timeStr, dateStr } = formatDiscountTimestamp(item.timestamp);
+                const noteText = item.note ? escapeMoneyHtml(item.note) : '<span style="opacity:0.45;">—</span>';
+                const numClass = isMasrufat ? 'discount-col' : 'net-col';
+                let reasonTd = '';
+                if (isMasrufat) {
+                    const rLabel = MASRUFAT_REASON_LABELS[item.reason] || '—';
+                    let subNote = '';
+                    if (item.reason === 'market') {
+                        subNote = '<span class="reason-subnote">تەنها کاک حسین</span>';
+                    } else if (item.reason === 'xuardn') {
+                        subNote = '<span class="reason-subnote">ڕۆژانی هەینی</span>';
+                    }
+                    reasonTd = `<td><span class="reason-badge">${rLabel}</span>${subNote}</td>`;
+                }
+                rows += `<tr>
+                    <td class="data-time-cell">${timeStr}<span class="data-time-date">${dateStr}</span></td>
+                    <td class="data-num-cell ${numClass}">${formatMoneyValue(item.amount)}</td>
+                    ${reasonTd}
+                    <td class="money-note-cell">${noteText}</td>
+                    <td style="text-align:center; width:34px;"><button type="button" class="money-del-row-btn" onclick="deleteMoneyEntry('${item.id}')" title="سڕینەوە">✕</button></td>
+                </tr>`;
+            }
+
+            wrap.innerHTML = `<table class="data-table">
+                <thead>
+                    <tr>
+                        <th>کات</th>
+                        <th>بڕی پارە</th>
+                        ${isMasrufat ? '<th>هۆکاری مەسروفات</th>' : ''}
+                        <th>تێبینی</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>`;
+        }
+
+        function openMoneyModal(cat) {
+            isMoneyModalOpen = true;
+            const targetCat = (cat && MONEY_TAB_LABELS[cat]) ? cat : activeMoneyTab;
+            switchMoneyTab(targetCat);
+            const overlay = document.getElementById('money-modal-overlay');
+            if (overlay) overlay.classList.add('active');
+            ['openFibBtn', 'openMasrufatBtn'].forEach((id) => {
+                const b = document.getElementById(id);
+                if (b) b.blur();
+            });
+            setTimeout(() => {
+                const inp = document.getElementById('moneyAmountInput');
+                if (inp) inp.focus();
+            }, 60);
+        }
+
+        function closeMoneyModal() {
+            isMoneyModalOpen = false;
+            const overlay = document.getElementById('money-modal-overlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        function handleMoneyOverlayClick(e) {
+            if (e.target && e.target.id === 'money-modal-overlay') {
+                closeMoneyModal();
+            }
+        }
+
+        // پشکنینی خۆکار لە کاتی کردنەوە و هەموو خولەکێک بۆ لابردنی تۆماری کۆنتر لە ٢٤ کاتژمێر
+        // و هاوکاتکردنەوەی داتا ئەگەر لینکەکە لە زیاتر لە تابێکدا کرابێتەوە
+        updateDataBadgeCount();
+        document.addEventListener('DOMContentLoaded', () => updateDataBadgeCount());
+        window.addEventListener('storage', (ev) => {
+            if (ev.key === DISCOUNT_DATA_STORAGE_KEY) {
+                updateDataBadgeCount();
+                if (isDataModalOpen) renderDiscountDataModal();
+            } else if (ev.key === MONEY_DATA_STORAGE_KEY) {
+                if (isMoneyModalOpen) renderMoneyModal();
+            }
+        });
+        setTimeout(() => updateDataBadgeCount(), 0);
+        setInterval(() => {
+            updateDataBadgeCount();
+            if (isDataModalOpen) {
+                renderDiscountDataModal();
+            }
+        }, 60000);
+
         function applyDiscount(percentage) {
             if (showingCredits) {
                 subDisplay.innerText = '';
@@ -2687,19 +4175,25 @@
                 showingCredits = false;
             }
 
+            const displayBox = document.querySelector('.display');
+            if (displayBox && displayBox.classList.contains('discount-active')) {
+                return;
+            }
+
             let amount = parseFloat(currentInput.replace(/,/g, ''));
-            if (isNaN(amount)) return;
+            if (isNaN(amount) || amount <= 0) return;
 
             let discountAmount = (amount * percentage) / 100;
             let finalTotal = amount - discountAmount;
 
-            const displayBox = document.querySelector('.display');
             if (displayBox) displayBox.classList.add('discount-active');
             subDisplay.style.fontSize = '';
-            subDisplay.innerText = `داشکان (${percentage}%): ${discountAmount.toLocaleString('en')}`;
+            subDisplay.innerText = `داشکان (${percentage}%): ${formatMoneyValue(discountAmount)}`;
             mainDisplay.style.fontSize = '';
-            mainDisplay.innerText = `وەرگرتن: ${finalTotal.toLocaleString('en')}`;
+            mainDisplay.innerText = `وەرگرتن: ${formatMoneyValue(finalTotal)}`;
             currentInput = finalTotal.toString();
+
+            saveDiscountEntry(amount, discountAmount, finalTotal, percentage);
         }
 
         /* ==================== کانڤاسی هاوبەش بۆ هەردوو یارییەکە ==================== */
@@ -4088,6 +5582,23 @@
 
             if (isReceiptEditorOpen) return;
 
+            if (typeof isDataModalOpen !== 'undefined' && isDataModalOpen) {
+                if (e.key === "Escape") {
+                    closeDataModal();
+                }
+                return;
+            }
+
+            if (typeof isMoneyModalOpen !== 'undefined' && isMoneyModalOpen) {
+                if (e.key === "Escape") {
+                    closeMoneyModal();
+                }
+                return;
+            }
+
+            if (typeof isSilkFlowersOpen !== 'undefined' && isSilkFlowersOpen) return;
+            if (typeof isSnowmanBuilderOpen !== 'undefined' && isSnowmanBuilderOpen) return;
+
             // ئەگەر پەنجەرەی نرخی دۆلار کراوە بێت
             if (isDollarModalOpen) {
                 if (e.key === "Escape") {
@@ -4152,7 +5663,20 @@
             } else if (e.key === '%') {
                 e.preventDefault();
                 handleAction('percent');
-            } else if (e.key === 'Enter' || e.key === '=') {
+            } else if (e.code === 'Space' || e.key === ' ') {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag !== 'input' && tag !== 'textarea') {
+                    e.preventDefault();
+                    applyDiscount(5);
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (operator === null && previousInput === null) {
+                    applyDiscount(5);
+                } else {
+                    handleAction('calculate');
+                }
+            } else if (e.key === '=') {
                 e.preventDefault();
                 handleAction('calculate');
             } else if (e.key === 'Backspace') {
@@ -4164,7 +5688,7 @@
             }
         });
 
-        /* ==================== پەپوولەی 8K: یەکسەر دەفڕێت بە هەموو شاشەکەدا بێ چوونە سەر حاسیبە و نووسینەکان ==================== */
+        /* ==================== پەپوولەی 8K: بە نەرمی دەفڕێت بە شوێنی کراوەدا بێ چوونە سەر حاسیبە و دوگمەکان ==================== */
         (function initErestButterflyAroundCalc() {
             const stage = document.getElementById('butterfly-stage');
             const wingL = document.getElementById('bfWingLeft');
@@ -4192,98 +5716,106 @@
             let lastTime = performance.now();
             let flapPhase = 0;
 
-            // Forbidden zone = full calculator column (banner + "Ērest grocery" header + calculator body)
-            function getForbiddenRect() {
+            function getForbiddenRects() {
+                const rects = [];
                 const els = [
                     document.querySelector('#calculator-view .top-banner-led'),
                     document.querySelector('#calculator-view .header-wrapper'),
                     document.querySelector('#calculator-view .lexus-led-wrapper')
                 ];
                 let minL = Infinity, maxR = -Infinity, minT = Infinity, maxB = -Infinity;
-                let found = false;
+                let foundCalc = false;
                 for (const el of els) {
                     if (!el) continue;
                     const r = el.getBoundingClientRect();
                     if (r.width <= 0 || r.height <= 0) continue;
-                    found = true;
+                    foundCalc = true;
                     minL = Math.min(minL, r.left);
                     maxR = Math.max(maxR, r.right);
                     minT = Math.min(minT, r.top);
                     maxB = Math.max(maxB, r.bottom);
                 }
-                if (!found) return null;
-                const pad = 44; // keep butterfly wings completely off text & calculator
-                return {
-                    left: minL - pad,
-                    right: maxR + pad,
-                    top: minT - pad,
-                    bottom: maxB + pad
-                };
+                if (foundCalc) {
+                    const pad = 34;
+                    rects.push({
+                        left: minL - pad,
+                        right: maxR + pad,
+                        top: minT - pad,
+                        bottom: maxB + pad
+                    });
+                }
+
+                // Also keep clear of stacked top-left buttons (نرخی دۆلار / داتا / پارە)
+                const ctrl = document.getElementById('topLeftControls');
+                if (ctrl) {
+                    const rc = ctrl.getBoundingClientRect();
+                    if (rc.width > 0 && rc.height > 0) {
+                        rects.push({
+                            left: rc.left - 24,
+                            right: rc.right + 28,
+                            top: rc.top - 24,
+                            bottom: rc.bottom + 28
+                        });
+                    }
+                }
+                return rects;
             }
 
-            // Pick a random open point on the screen outside the calculator/text area
+            function isInsideAnyRect(x, y, rects) {
+                for (const r of rects) {
+                    if (x > r.left && x < r.right && y > r.top && y < r.bottom) {
+                        return r;
+                    }
+                }
+                return null;
+            }
+
             function pickSafeTarget() {
-                const margin = 46;
-                const forb = getForbiddenRect();
-                for (let i = 0; i < 40; i++) {
+                const margin = 44;
+                const rects = getForbiddenRects();
+                for (let i = 0; i < 45; i++) {
                     const tx = margin + Math.random() * Math.max(40, bW - margin * 2);
                     const ty = margin + Math.random() * Math.max(40, bH - margin * 2);
-                    if (!forb || tx < forb.left || tx > forb.right || ty < forb.top || ty > forb.bottom) {
+                    if (!isInsideAnyRect(tx, ty, rects)) {
                         return { x: tx, y: ty };
                     }
                 }
-                // Fallback for narrow screens: fly along left or right edge
-                const side = Math.random() < 0.5 ? margin : Math.max(margin, bW - margin);
-                const ty = margin + Math.random() * Math.max(40, bH - margin * 2);
-                return { x: side, y: ty };
+                // Narrow screen fallback: right side or lower edge
+                return { x: Math.max(margin, bW - margin), y: margin + Math.random() * Math.max(40, bH - margin * 2) };
             }
 
-            let curX = Math.max(48, bW * 0.14);
-            let curY = Math.max(60, bH * 0.25);
+            let curX = Math.max(60, bW * 0.84);
+            let curY = Math.max(90, bH * 0.30);
             let curAngle = 0;
-            let vx = 1.6;
-            let vy = 1.1;
+            let vx = -1.4;
+            let vy = 0.9;
             let target = pickSafeTarget();
             let lastTargetTime = performance.now();
 
-            function pushOutOfForbidden(x, y) {
-                const forb = getForbiddenRect();
-                if (!forb) return { x, y, pushed: false };
-                if (x > forb.left && x < forb.right && y > forb.top && y < forb.bottom) {
-                    const dL = Math.abs(x - forb.left);
-                    const dR = Math.abs(forb.right - x);
-                    const dT = Math.abs(y - forb.top);
-                    const dB = Math.abs(forb.bottom - y);
-                    const m = Math.min(dL, dR, dT, dB);
-                    if (m === dL && forb.left >= 26) return { x: forb.left, y, pushed: true };
-                    if (m === dR && forb.right <= bW - 26) return { x: forb.right, y, pushed: true };
-                    if (m === dT && forb.top >= 26) return { x, y: forb.top, pushed: true };
-                    if (m === dB && forb.bottom <= bH - 26) return { x, y: forb.bottom, pushed: true };
-                    // Narrow mobile fallback: stick to outer side edge
-                    return { x: dL < dR ? 28 : bW - 28, y, pushed: true };
-                }
-                return { x, y, pushed: false };
-            }
-
             function spawnSparkle(x, y) {
-                if (particles.length > 60) return;
+                if (particles.length > 55) return;
                 particles.push({
                     x: x + (Math.random() - 0.5) * 14,
                     y: y + (Math.random() - 0.5) * 14,
-                    vx: (Math.random() - 0.5) * 0.9,
-                    vy: 0.2 + Math.random() * 0.55,
-                    r: 1.4 + Math.random() * 2.1,
+                    vx: (Math.random() - 0.5) * 0.85,
+                    vy: 0.2 + Math.random() * 0.5,
+                    r: 1.4 + Math.random() * 2.0,
                     life: 1
                 });
             }
 
             function animate(now) {
-                const dt = Math.min(50, now - lastTime);
+                const dt = Math.min(48, Math.max(1, now - lastTime));
                 lastTime = now;
 
                 tCtx.clearRect(0, 0, bW, bH);
 
-                if ((typeof isRoverOpen !== 'undefined' && isRoverOpen) || (typeof isBetaSnowMode !== 'undefined' && isBetaSnowMode)) {
+                const hideForMode =
+                    (typeof isRoverOpen !== 'undefined' && isRoverOpen) ||
+                    (typeof isBetaSnowMode !== 'undefined' && isBetaSnowMode) ||
+                    (typeof isSilkFlowersOpen !== 'undefined' && isSilkFlowersOpen);
+
+                if (hideForMode) {
                     stage.style.display = 'none';
                     requestAnimationFrame(animate);
                     return;
@@ -4292,79 +5824,84 @@
                 }
 
                 const isLight = document.body.getAttribute('data-theme') === 'light';
+                const rects = getForbiddenRects();
 
-                // Pick new destination when close or every few seconds
                 const distToTarget = Math.hypot(target.x - curX, target.y - curY);
-                if (distToTarget < 38 || (now - lastTargetTime) > 3600) {
+                if (distToTarget < 42 || (now - lastTargetTime) > 4200 || isInsideAnyRect(target.x, target.y, rects)) {
                     target = pickSafeTarget();
                     lastTargetTime = now;
                 }
 
-                // Smooth lively steering toward target with gentle flutter wobble
-                const speed = 2.6;
+                const speed = 2.4;
                 const desiredX = target.x - curX;
                 const desiredY = target.y - curY;
                 const dLen = Math.max(1, Math.hypot(desiredX, desiredY));
-                const txv = (desiredX / dLen) * speed + Math.sin(now * 0.005) * 0.5;
-                const tyv = (desiredY / dLen) * speed + Math.cos(now * 0.004) * 0.5;
+                const txv = (desiredX / dLen) * speed + Math.sin(now * 0.0045) * 0.45;
+                const tyv = (desiredY / dLen) * speed + Math.cos(now * 0.0038) * 0.45;
 
-                // Softly repel away from calculator/text bounding box so it steers around smoothly
-                const forb = getForbiddenRect();
                 let steerX = txv - vx;
                 let steerY = tyv - vy;
-                if (forb) {
-                    const repelPad = 52;
-                    if (curX > forb.left - repelPad && curX < forb.right + repelPad &&
-                        curY > forb.top - repelPad && curY < forb.bottom + repelPad) {
-                        const cxF = (forb.left + forb.right) * 0.5;
-                        const cyF = (forb.top + forb.bottom) * 0.5;
-                        const rx = curX - cxF;
-                        const ry = curY - cyF;
+
+                // Softly curve around calculator and top-left stacked buttons (no jitter!)
+                const repelPad = 42;
+                for (const r of rects) {
+                    if (curX > r.left - repelPad && curX < r.right + repelPad &&
+                        curY > r.top - repelPad && curY < r.bottom + repelPad) {
+                        const cx = (r.left + r.right) * 0.5;
+                        const cy = (r.top + r.bottom) * 0.5;
+                        const rx = curX - cx;
+                        const ry = curY - cy;
                         const rLen = Math.max(1, Math.hypot(rx, ry));
-                        steerX += (rx / rLen) * 1.4;
-                        steerY += (ry / rLen) * 1.4;
+                        steerX += (rx / rLen) * 1.1;
+                        steerY += (ry / rLen) * 1.1;
                     }
                 }
 
-                vx += steerX * 0.08;
-                vy += steerY * 0.08;
+                vx += steerX * 0.065;
+                vy += steerY * 0.065;
                 const vLen = Math.max(0.01, Math.hypot(vx, vy));
-                if (vLen > 3.8) {
-                    vx = (vx / vLen) * 3.8;
-                    vy = (vy / vLen) * 3.8;
+                const maxSpeed = 3.2;
+                if (vLen > maxSpeed) {
+                    vx = (vx / vLen) * maxSpeed;
+                    vy = (vy / vLen) * maxSpeed;
                 }
 
                 curX += vx * (dt / 16.67);
                 curY += vy * (dt / 16.67);
 
-                // Clamp inside viewport
-                const edgePad = 36;
+                // Clamp cleanly inside viewport
+                const edgePad = 38;
                 if (curX < edgePad) { curX = edgePad; vx = Math.abs(vx); }
                 if (curX > bW - edgePad) { curX = bW - edgePad; vx = -Math.abs(vx); }
                 if (curY < edgePad) { curY = edgePad; vy = Math.abs(vy); }
                 if (curY > bH - edgePad) { curY = bH - edgePad; vy = -Math.abs(vy); }
 
-                // Hard guarantee: never sit over the calculator or text
-                const safe = pushOutOfForbidden(curX, curY);
-                if (safe.pushed) {
-                    curX = safe.x;
-                    curY = safe.y;
-                    target = pickSafeTarget();
-                    lastTargetTime = now;
+                // Gentle velocity reflection if it still drifts inside a rect
+                const hit = isInsideAnyRect(curX, curY, rects);
+                if (hit) {
+                    const dL = Math.abs(curX - hit.left);
+                    const dR = Math.abs(hit.right - curX);
+                    const dT = Math.abs(curY - hit.top);
+                    const dB = Math.abs(hit.bottom - curY);
+                    const m = Math.min(dL, dR, dT, dB);
+                    if (m === dL) { curX = hit.left; vx = -Math.abs(vx || 1.2); }
+                    else if (m === dR) { curX = hit.right; vx = Math.abs(vx || 1.2); }
+                    else if (m === dT) { curY = hit.top; vy = -Math.abs(vy || 1.2); }
+                    else { curY = hit.bottom; vy = Math.abs(vy || 1.2); }
                 }
 
                 const targetAngle = (Math.atan2(vy, vx) * 180 / Math.PI) + 90;
                 const diff = ((targetAngle - curAngle + 540) % 360) - 180;
-                curAngle += diff * 0.14;
+                curAngle += diff * 0.12;
 
-                flapPhase += dt * 0.036;
-                const wingDeg = 6 + 64 * (0.5 + 0.5 * Math.sin(flapPhase));
+                flapPhase += dt * 0.032;
+                const wingDeg = 10 + 58 * (0.5 + 0.5 * Math.sin(flapPhase));
 
                 wingL.style.transform = `rotateY(${wingDeg}deg)`;
                 wingR.style.transform = `rotateY(${-wingDeg}deg)`;
                 stage.style.transform = `translate3d(${curX - 43}px, ${curY - 43}px, 0) rotate(${curAngle}deg)`;
 
-                if (Math.random() < 0.7) {
+                if (Math.random() < 0.65) {
                     spawnSparkle(curX, curY);
                 }
 
@@ -4372,7 +5909,7 @@
                     const pt = particles[i];
                     pt.x += pt.vx;
                     pt.y += pt.vy;
-                    pt.life -= 0.022;
+                    pt.life -= 0.024;
                     if (pt.life <= 0) {
                         particles.splice(i, 1);
                         continue;
@@ -5618,7 +7155,9 @@
                 // Pause characters completely whenever a modal/window is in front
                 const isOverlayInFront = (typeof isDollarModalOpen !== 'undefined' && isDollarModalOpen) ||
                                          (typeof isReceiptEditorOpen !== 'undefined' && isReceiptEditorOpen) ||
-                                         (typeof isSnowmanBuilderOpen !== 'undefined' && isSnowmanBuilderOpen);
+                                         (typeof isSnowmanBuilderOpen !== 'undefined' && isSnowmanBuilderOpen) ||
+                                         (typeof isDataModalOpen !== 'undefined' && isDataModalOpen) ||
+                                         (typeof isMoneyModalOpen !== 'undefined' && isMoneyModalOpen);
                 if (isOverlayInFront) {
                     if (frozenAt === null) frozenAt = now;
                 } else {
