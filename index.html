@@ -893,6 +893,91 @@
             padding: 10px 12px;
             background: rgba(127, 127, 127, 0.05);
         }
+        .rc-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (max-width: 520px) {
+            .rc-editor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .rc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .rc-field label {
+            font-size: 11px;
+            font-weight: 800;
+            opacity: 0.85;
+        }
+        .rc-field input[type="text"],
+        .rc-field input[type="number"],
+        .rc-field select {
+            background: rgba(127, 127, 127, 0.09);
+            color: var(--main-text);
+            border: 1.5px solid var(--container-border);
+            border-radius: 9px;
+            padding: 7px 9px;
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .rc-field input:focus,
+        .rc-field select:focus {
+            border-color: #f59e0b;
+        }
+        .rc-checks-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .rc-checks-row label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .rc-editor-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .rc-save-btn {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .rc-save-btn:hover { background: #15803d; }
+        .rc-reset-btn {
+            background: transparent;
+            color: var(--main-text);
+            border: 1px solid var(--container-border);
+            border-radius: 9px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .rc-save-toast {
+            font-size: 12px;
+            font-weight: 800;
+            color: #16a34a;
+            align-self: center;
+        }
         .admin-sec-head {
             font-size: 13px;
             font-weight: 800;
@@ -1215,6 +1300,102 @@
         #section-print-sheet {
             display: none;
         }
+
+        #receipt-preview-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 80;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        #receipt-preview-overlay.active {
+            display: flex;
+        }
+        .receipt-preview-shell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            max-height: 92vh;
+            width: 100%;
+            max-width: 380px;
+        }
+        .receipt-preview-paper {
+            width: 82mm;
+            max-width: 92vw;
+            max-height: 74vh;
+            overflow-y: auto;
+            background: #ffffff;
+            color: #000000;
+            padding: 14px 12px;
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            direction: rtl;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .receipt-preview-paper .sps-receipt-head {
+            text-align: center;
+            border-bottom: 1px dashed #000000;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+        .receipt-preview-paper .sps-store { font-size: 15px; font-weight: 700; margin: 0; }
+        .receipt-preview-paper .sps-shift { font-size: 13px; font-weight: 400; margin-top: 2px; }
+        .receipt-preview-paper .sps-sec-title { font-size: 13px; font-weight: 700; margin-top: 2px; }
+        .receipt-preview-paper .sps-meta { font-size: 10px; direction: ltr; margin-top: 2px; }
+        .receipt-preview-paper .sps-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .receipt-preview-paper .sps-table th,
+        .receipt-preview-paper .sps-table td {
+            border: 1px solid #000000;
+            padding: 4px;
+            text-align: right;
+            font-weight: 400;
+        }
+        .receipt-preview-paper .sps-table th { font-weight: 700; font-size: 10.5px; }
+        .receipt-preview-paper .sps-table td.sps-num { direction: ltr; text-align: right; white-space: nowrap; }
+        .receipt-preview-paper .sps-table td.sps-idx { text-align: center; width: 18px; font-size: 10px; }
+        .receipt-preview-paper .sps-table td.sps-time { direction: ltr; text-align: center; font-size: 9.5px; white-space: nowrap; }
+        .receipt-preview-paper .sps-total-box {
+            margin-top: 7px;
+            padding: 6px 0;
+            border-top: 1px dashed #000000;
+            border-bottom: 1px dashed #000000;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .receipt-preview-paper .sps-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+        .receipt-preview-paper .sps-total-row.is-grand { font-size: 13.5px; font-weight: 700; }
+        .receipt-preview-paper .sps-total-val { direction: ltr; font-weight: 700; }
+        .receipt-preview-paper .sps-thanks { text-align: center; margin-top: 8px; font-size: 12.5px; }
+        .receipt-preview-paper .sps-credit { text-align: center; margin-top: 3px; font-size: 9px; color: #333333; letter-spacing: 0.4px; }
+        .receipt-preview-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .data-preview-btn {
+            background: #475569;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .data-preview-btn:hover { background: #334155; }
 
         @media print {
             body.print-section-only > *:not(#section-print-sheet) {
@@ -3258,6 +3439,7 @@
             <div class="data-modal-footer">
                 <button type="button" class="data-clear-btn" onclick="clearCurrentMoneyCategory()">سڕینەوەی ئەم بەشە</button>
                 <div class="data-footer-actions">
+                    <button type="button" class="data-preview-btn" onclick="previewCurrentMoneySection()">👁️ بینینی وەسڵ</button>
                     <button type="button" class="data-print-btn" onclick="printCurrentMoneySection()">🖨️ پرنت</button>
                     <button type="button" class="data-close-btn" style="background:#16a34a;" onclick="closeMoneyModal()">داخستن</button>
                 </div>
@@ -3277,6 +3459,7 @@
             </div>
             <div class="admin-data-body" id="adminDataBody"></div>
             <div class="data-modal-footer">
+                <button type="button" class="data-preview-btn" onclick="previewAdminOverview()">👁️ بینینی وەسڵ</button>
                 <button type="button" class="data-print-btn" onclick="printAdminOverview()">🖨️ پرنتی گشتی</button>
                 <button type="button" class="data-close-btn" style="background:#d97706;" onclick="closeAdminDataModal()">داخستن</button>
             </div>
@@ -3284,6 +3467,16 @@
     </div>
 
     <div id="section-print-sheet" aria-hidden="true"></div>
+
+    <div id="receipt-preview-overlay" onclick="handleReceiptPreviewOverlayClick(event)">
+        <div class="receipt-preview-shell">
+            <div class="receipt-preview-paper" id="receiptPreviewPaper"></div>
+            <div class="receipt-preview-actions">
+                <button type="button" class="data-print-btn" onclick="printFromPreview()">🖨️ پرنت</button>
+                <button type="button" class="data-close-btn" style="background:#dc2626;" onclick="closeReceiptPreview()">داخستن</button>
+            </div>
+        </div>
+    </div>
 
     <!-- پەنجەرەی داخستن و کردنەوەی شەفت (٣ شەفت: بەیانیان 123 / شەو 456 / شەو تا بەیانی 789) -->
     <div id="shift-lock-overlay" onclick="handleShiftOverlayClick(event)">
@@ -3384,6 +3577,7 @@
             <div class="data-modal-footer">
                 <button type="button" class="data-clear-btn" onclick="clearDiscountData()">سڕینەوەی داتا</button>
                 <div class="data-footer-actions">
+                    <button type="button" class="data-preview-btn" onclick="previewDiscountSection()">👁️ بینینی وەسڵ</button>
                     <button type="button" class="data-print-btn" onclick="printDiscountSection()">🖨️ پرنت</button>
                     <button type="button" class="data-close-btn" onclick="closeDataModal()">داخستن</button>
                 </div>
@@ -4399,14 +4593,166 @@
             }
         }
 
-        function runSectionPrint(htmlContent) {
+        let lastPreviewReceiptHtml = '';
+
+        function openReceiptPreview(htmlContent) {
+            lastPreviewReceiptHtml = htmlContent;
+            const paper = document.getElementById('receiptPreviewPaper');
+            const ov = document.getElementById('receipt-preview-overlay');
+            if (paper) paper.innerHTML = wrapReceiptWithStyle(htmlContent);
+            if (ov) ov.classList.add('active');
+        }
+
+        function closeReceiptPreview() {
+            const ov = document.getElementById('receipt-preview-overlay');
+            if (ov) ov.classList.remove('active');
+        }
+
+        function handleReceiptPreviewOverlayClick(e) {
+            if (e.target && e.target.id === 'receipt-preview-overlay') closeReceiptPreview();
+        }
+
+        function printFromPreview() {
+            if (!lastPreviewReceiptHtml) return;
+            closeReceiptPreview();
+            runSectionPrint(lastPreviewReceiptHtml);
+        }
+
+        function buildSamplePreviewIfEmpty(title, isMasrufat, isDiscount) {
+            const now = formatDiscountTimestamp(Date.now());
+            const shiftLabel = getReceiptShiftCodeLabel();
+            if (isDiscount) {
+                return `
+                    <div class="sps-receipt-head">
+                        <div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div>
+                        <div class="sps-shift">${shiftLabel}</div>
+                        <div class="sps-sec-title">Dashkan %5 (نموونە)</div>
+                        <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
+                    </div>
+                    <table class="sps-table">
+                        <thead><tr><th class="rc-dyn-idx" style="text-align:center;">#</th><th class="rc-dyn-time" style="text-align:center;">کات</th><th>بڕی پارە</th><th>داشکان</th><th>وەرگرتن</th></tr></thead>
+                        <tbody>
+                            <tr><td class="sps-idx rc-dyn-idx">1</td><td class="sps-time rc-dyn-time">10:15</td><td class="sps-num">20,000</td><td class="sps-num">1,000</td><td class="sps-num">19,000</td></tr>
+                            <tr><td class="sps-idx rc-dyn-idx">2</td><td class="sps-time rc-dyn-time">10:42</td><td class="sps-num">10,000</td><td class="sps-num">500</td><td class="sps-num">9,500</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="sps-total-box">
+                        <div class="sps-total-row"><span>ژمارە:</span><span class="sps-total-val">2</span></div>
+                        <div class="sps-total-row"><span>کۆی پارە:</span><span class="sps-total-val">30,000</span></div>
+                        <div class="sps-total-row"><span>کۆی داشکان:</span><span class="sps-total-val">1,500</span></div>
+                        <div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">28,500</span></div>
+                    </div>
+                    <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div>
+                    <div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>`;
+            }
+            return `
+                <div class="sps-receipt-head">
+                    <div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div>
+                    <div class="sps-shift">${shiftLabel}</div>
+                    <div class="sps-sec-title">${title} (نموونە)</div>
+                    <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
+                </div>
+                <table class="sps-table">
+                    <thead><tr><th class="rc-dyn-idx" style="text-align:center;">#</th><th class="rc-dyn-time" style="text-align:center;">کات</th>${isMasrufat ? '<th>هۆکار</th>' : ''}<th>بڕی پارە</th></tr></thead>
+                    <tbody>
+                        <tr><td class="sps-idx rc-dyn-idx">1</td><td class="sps-time rc-dyn-time">10:12</td>${isMasrufat ? '<td>بایکەری</td>' : ''}<td class="sps-num">15,000</td></tr>
+                        <tr><td class="sps-idx rc-dyn-idx">2</td><td class="sps-time rc-dyn-time">10:50</td>${isMasrufat ? '<td>قەساب</td>' : ''}<td class="sps-num">25,000</td></tr>
+                    </tbody>
+                </table>
+                <div class="sps-total-box">
+                    <div class="sps-total-row"><span>ژمارە:</span><span class="sps-total-val">2</span></div>
+                    <div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">40,000</span></div>
+                </div>
+                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div>
+                <div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>`;
+        }
+
+        function previewDiscountSection() {
+            const list = loadDiscountData();
+            if (list.length === 0) {
+                openReceiptPreview(buildSamplePreviewIfEmpty('Dashkan %5', false, true));
+                return;
+            }
+            let totalAmount = 0, totalDiscount = 0, totalNet = 0;
+            for (const item of list) {
+                totalAmount += Number(item.amount) || 0;
+                totalDiscount += Number(item.discount) || 0;
+                totalNet += Number(item.finalTotal) || 0;
+            }
+            const now = formatDiscountTimestamp(Date.now());
+            const shiftLabel = getReceiptShiftCodeLabel();
+            const ordered = list.slice().reverse();
+            let rows = '';
+            ordered.forEach((item, idx) => {
+                const ts = formatDiscountTimestamp(item.timestamp);
+                rows += `<tr><td class="sps-idx rc-dyn-idx">${idx + 1}</td><td class="sps-time rc-dyn-time">${ts.timeStr.slice(0,5)}</td><td class="sps-num">${formatMoneyValue(item.amount)}</td><td class="sps-num">${formatMoneyValue(item.discount)}</td><td class="sps-num">${formatMoneyValue(item.finalTotal)}</td></tr>`;
+            });
+            openReceiptPreview(`
+                <div class="sps-receipt-head"><div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div><div class="sps-shift">${shiftLabel}</div><div class="sps-sec-title">Dashkan %5</div><div class="sps-meta">${now.dateStr} · ${now.timeStr}</div></div>
+                <table class="sps-table"><thead><tr><th class="rc-dyn-idx" style="text-align:center;">#</th><th class="rc-dyn-time" style="text-align:center;">کات</th><th>بڕی پارە</th><th>داشکان</th><th>وەرگرتن</th></tr></thead><tbody>${rows}</tbody></table>
+                <div class="sps-total-box"><div class="sps-total-row"><span>ژمارە:</span><span class="sps-total-val">${ordered.length}</span></div><div class="sps-total-row"><span>کۆی پارە:</span><span class="sps-total-val">${formatMoneyValue(totalAmount)}</span></div><div class="sps-total-row"><span>کۆی داشکان:</span><span class="sps-total-val">${formatMoneyValue(totalDiscount)}</span></div><div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">${formatMoneyValue(totalNet)}</span></div></div>
+                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div><div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>`);
+        }
+
+        function previewCurrentMoneySection() {
+            const cat = activeMoneyTab;
+            const title = MONEY_TAB_LABELS[cat] || cat;
+            const list = loadMoneyData().filter((item) => item.category === cat);
+            const isMasrufat = cat === 'masrufat';
+            if (list.length === 0) {
+                openReceiptPreview(buildSamplePreviewIfEmpty(title, isMasrufat, false));
+                return;
+            }
+            const sum = list.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            const now = formatDiscountTimestamp(Date.now());
+            const shiftLabel = getReceiptShiftCodeLabel();
+            const ordered = list.slice().reverse();
+            let rows = '';
+            ordered.forEach((item, idx) => {
+                const ts = formatDiscountTimestamp(item.timestamp);
+                let reasonCell = '';
+                if (isMasrufat) {
+                    const rLabel = MASRUFAT_REASON_LABELS[item.reason] || '—';
+                    let extra = item.reason === 'market' ? ' (کاک حسین)' : (item.reason === 'xuardn' ? ' (هەینی)' : '');
+                    reasonCell = `<td>${rLabel}${extra}</td>`;
+                }
+                rows += `<tr><td class="sps-idx rc-dyn-idx">${idx + 1}</td><td class="sps-time rc-dyn-time">${ts.timeStr.slice(0,5)}</td>${reasonCell}<td class="sps-num">${formatMoneyValue(item.amount)}</td></tr>`;
+            });
+            openReceiptPreview(`
+                <div class="sps-receipt-head"><div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div><div class="sps-shift">${shiftLabel}</div><div class="sps-sec-title">${title}</div><div class="sps-meta">${now.dateStr} · ${now.timeStr}</div></div>
+                <table class="sps-table"><thead><tr><th class="rc-dyn-idx" style="text-align:center;">#</th><th class="rc-dyn-time" style="text-align:center;">کات</th>${isMasrufat ? '<th>هۆکار</th>' : ''}<th>بڕی پارە</th></tr></thead><tbody>${rows}</tbody></table>
+                <div class="sps-total-box"><div class="sps-total-row"><span>ژمارە:</span><span class="sps-total-val">${ordered.length}</span></div><div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">${formatMoneyValue(sum)}</span></div></div>
+                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div><div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>`);
+        }
+
+        function previewAdminOverview() {
+            const mList = loadMoneyData();
+            const dList = loadDiscountData();
+            const fibList = mList.filter((i) => i.category === 'fib');
+            const expList = mList.filter((i) => i.category === 'masrufat');
+            const sumFib = fibList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            const sumExp = expList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            const sumDisc = dList.reduce((a, b) => a + (Number(b.discount) || 0), 0);
+            const now = formatDiscountTimestamp(Date.now());
+            openReceiptPreview(`
+                <div class="sps-receipt-head"><div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div><div class="sps-shift">ڕاپۆرتی گشتی</div><div class="sps-sec-title">٢٤ کاتژمێر</div><div class="sps-meta">${now.dateStr} · ${now.timeStr}</div></div>
+                <div class="sps-total-box">
+                    <div class="sps-total-row"><span>FIB BANK (${fibList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumFib)}</span></div>
+                    <div class="sps-total-row"><span>Masrufat (${expList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumExp)}</span></div>
+                    <div class="sps-total-row"><span>Dashkan %5 (${dList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumDisc)}</span></div>
+                    <div class="sps-total-row is-grand"><span>ماوە (صافی):</span><span class="sps-total-val">${formatMoneyValue(sumFib - sumExp)}</span></div>
+                </div>
+                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div><div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>`);
+        }
+
+                function runSectionPrint(htmlContent) {
             if (!htmlContent || !String(htmlContent).trim()) {
                 alert('هیچ تۆمارێک نییە بۆ پرنتکردن!');
                 return;
             }
             const sheet = document.getElementById('section-print-sheet');
             if (!sheet) return;
-            sheet.innerHTML = htmlContent;
+            sheet.innerHTML = wrapReceiptWithStyle(htmlContent);
             document.documentElement.classList.add('print-section-only');
             document.body.classList.add('print-section-only');
             const cleanup = () => {
@@ -4421,12 +4767,89 @@
             }, 80);
         }
 
-        function getReceiptShiftCodeLabel() {
-            if (typeof activeShiftId === 'undefined') return 'شەفتی A';
-            if (activeShiftId === 'night') return 'شەفتی B';
-            if (activeShiftId === 'overnight') return 'شەفتی C';
-            if (activeShiftId === 'admin') return 'هەژماری R';
-            return 'شەفتی A';
+        const SECTION_RECEIPT_STYLE_KEY = 'erest_section_receipt_style_v1';
+        const DEFAULT_SECTION_RECEIPT_STYLE = {
+            storeName: 'Ērest grocery',
+            shiftPrefix: 'شەفتی',
+            thanksText: 'زۆر سپاس',
+            creditText: 'by rover',
+            widthMm: 82,
+            fontSize: 11,
+            fontWeight: '400',
+            showBorders: true,
+            showTime: true,
+            showIndex: true
+        };
+        let memoryReceiptStyleFallback = null;
+
+        function getSectionReceiptStyle() {
+            let saved = memoryReceiptStyleFallback;
+            try {
+                const raw = localStorage.getItem(SECTION_RECEIPT_STYLE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') saved = parsed;
+                }
+            } catch (err) {}
+            const cfg = Object.assign({}, DEFAULT_SECTION_RECEIPT_STYLE, saved || {});
+            memoryReceiptStyleFallback = cfg;
+            return cfg;
+        }
+
+        function saveSectionReceiptStyleFromEditor() {
+            const cfg = {
+                storeName: (document.getElementById('rcEdStoreName')?.value || '').trim() || DEFAULT_SECTION_RECEIPT_STYLE.storeName,
+                shiftPrefix: (document.getElementById('rcEdShiftPrefix')?.value || '').trim() || DEFAULT_SECTION_RECEIPT_STYLE.shiftPrefix,
+                thanksText: (document.getElementById('rcEdThanksText')?.value || '').trim() || DEFAULT_SECTION_RECEIPT_STYLE.thanksText,
+                creditText: (document.getElementById('rcEdCreditText')?.value || '').trim(),
+                widthMm: Math.min(88, Math.max(52, parseInt(document.getElementById('rcEdWidthMm')?.value || '82', 10) || 82)),
+                fontSize: Math.min(18, Math.max(8, parseInt(document.getElementById('rcEdFontSize')?.value || '11', 10) || 11)),
+                fontWeight: document.getElementById('rcEdFontWeight')?.value === '700' ? '700' : '400',
+                showBorders: !!document.getElementById('rcEdShowBorders')?.checked,
+                showTime: !!document.getElementById('rcEdShowTime')?.checked,
+                showIndex: !!document.getElementById('rcEdShowIndex')?.checked
+            };
+            memoryReceiptStyleFallback = cfg;
+            try {
+                localStorage.setItem(SECTION_RECEIPT_STYLE_KEY, JSON.stringify(cfg));
+            } catch (err) {}
+            const toast = document.getElementById('rcSaveToast');
+            if (toast) {
+                toast.innerText = 'پاشەکەوت کرا بۆ هەموو شەفتەکان ✓';
+                setTimeout(() => { if (toast) toast.innerText = ''; }, 2600);
+            }
+        }
+
+        function resetSectionReceiptStyle() {
+            memoryReceiptStyleFallback = Object.assign({}, DEFAULT_SECTION_RECEIPT_STYLE);
+            try {
+                localStorage.removeItem(SECTION_RECEIPT_STYLE_KEY);
+            } catch (err) {}
+            renderAdminDataModal();
+        }
+
+        function wrapReceiptWithStyle(innerHtml) {
+            const cfg = getSectionReceiptStyle();
+            const bStyle = cfg.showBorders ? 'border:1px solid #000;' : 'border:none; border-bottom:1px dashed #666;';
+            const hideIdx = cfg.showIndex ? '' : '.rc-dyn-idx{display:none!important;}';
+            const hideTime = cfg.showTime ? '' : '.rc-dyn-time{display:none!important;}';
+            return `<style>
+                .rc-styled-root { width: ${cfg.widthMm}mm; max-width: 88mm; margin: 0 auto; font-size: ${cfg.fontSize}px; font-weight: ${cfg.fontWeight}; color: #000; background: #fff; }
+                .rc-styled-root .sps-table { font-size: ${cfg.fontSize}px; font-weight: ${cfg.fontWeight}; }
+                .rc-styled-root .sps-table th, .rc-styled-root .sps-table td { ${bStyle} font-weight: ${cfg.fontWeight}; }
+                .rc-styled-root .sps-table th { font-weight: 700; }
+                ${hideIdx}
+                ${hideTime}
+            </style><div class="rc-styled-root">${innerHtml}</div>`;
+        }
+
+                function getReceiptShiftCodeLabel() {
+            const pref = getSectionReceiptStyle().shiftPrefix || 'شەفتی';
+            if (typeof activeShiftId === 'undefined') return `${pref} A`;
+            if (activeShiftId === 'night') return `${pref} B`;
+            if (activeShiftId === 'overnight') return `${pref} C`;
+            if (activeShiftId === 'admin') return 'ڕاپۆرتی گشتی';
+            return `${pref} A`;
         }
 
         function printDiscountSection() {
@@ -4450,8 +4873,8 @@
                 const ts = formatDiscountTimestamp(item.timestamp);
                 const shortTime = ts.timeStr.slice(0, 5);
                 rows += `<tr>
-                    <td class="sps-idx">${idx + 1}</td>
-                    <td class="sps-time">${shortTime}</td>
+                    <td class="sps-idx rc-dyn-idx">${idx + 1}</td>
+                    <td class="sps-time rc-dyn-time">${shortTime}</td>
                     <td class="sps-num">${formatMoneyValue(item.amount)}</td>
                     <td class="sps-num">${formatMoneyValue(item.discount)}</td>
                     <td class="sps-num">${formatMoneyValue(item.finalTotal)}</td>
@@ -4459,7 +4882,7 @@
             });
             runSectionPrint(`
                 <div class="sps-receipt-head">
-                    <div class="sps-store">Ērest grocery</div>
+                    <div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div>
                     <div class="sps-shift">${shiftLabel}</div>
                     <div class="sps-sec-title">Dashkan %5</div>
                     <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
@@ -4467,8 +4890,8 @@
                 <table class="sps-table">
                     <thead>
                         <tr>
-                            <th style="text-align:center;">#</th>
-                            <th style="text-align:center;">کات</th>
+                            <th class="rc-dyn-idx" style="text-align:center;">#</th>
+                            <th class="rc-dyn-time" style="text-align:center;">کات</th>
                             <th>بڕی پارە</th>
                             <th>داشکان</th>
                             <th>وەرگرتن</th>
@@ -4482,8 +4905,8 @@
                     <div class="sps-total-row"><span>کۆی داشکان:</span><span class="sps-total-val">${formatMoneyValue(totalDiscount)}</span></div>
                     <div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">${formatMoneyValue(totalNet)}</span></div>
                 </div>
-                <div class="sps-thanks">زۆر سپاس</div>
-                <div class="sps-credit">by rover</div>
+                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div>
+                <div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>
             `);
         }
 
@@ -4515,8 +4938,8 @@
                     reasonCell = `<td>${rLabel}${extra}</td>`;
                 }
                 rows += `<tr>
-                    <td class="sps-idx">${idx + 1}</td>
-                    <td class="sps-time">${shortTime}</td>
+                    <td class="sps-idx rc-dyn-idx">${idx + 1}</td>
+                    <td class="sps-time rc-dyn-time">${shortTime}</td>
                     ${reasonCell}
                     <td class="sps-num">${formatMoneyValue(item.amount)}</td>
                 </tr>`;
@@ -4524,7 +4947,7 @@
 
             runSectionPrint(`
                 <div class="sps-receipt-head">
-                    <div class="sps-store">Ērest grocery</div>
+                    <div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div>
                     <div class="sps-shift">${shiftLabel}</div>
                     <div class="sps-sec-title">${title}</div>
                     <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
@@ -4532,8 +4955,8 @@
                 <table class="sps-table">
                     <thead>
                         <tr>
-                            <th style="text-align:center;">#</th>
-                            <th style="text-align:center;">کات</th>
+                            <th class="rc-dyn-idx" style="text-align:center;">#</th>
+                            <th class="rc-dyn-time" style="text-align:center;">کات</th>
                             ${isMasrufat ? '<th>هۆکار</th>' : ''}
                             <th>بڕی پارە</th>
                         </tr>
@@ -4544,8 +4967,8 @@
                     <div class="sps-total-row"><span>ژمارە:</span><span class="sps-total-val">${ordered.length.toLocaleString('en')}</span></div>
                     <div class="sps-total-row is-grand"><span>کۆی گشتی:</span><span class="sps-total-val">${formatMoneyValue(sum)}</span></div>
                 </div>
-                <div class="sps-thanks">زۆر سپاس</div>
-                <div class="sps-credit">by rover</div>
+                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div>
+                <div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>
             `);
         }
 
@@ -4975,7 +5398,36 @@
                 }).join('');
             htmlOut += `<div class="admin-sec-block"><div class="admin-sec-head"><span style="color:#dc2626;">Dashkan %5</span><span>${formatMoneyValue(sumDisc)}</span></div><table class="data-table"><thead><tr><th>کات</th><th>بڕ</th><th>داشکان</th><th>وەرگرتن</th></tr></thead><tbody>${dRows}</tbody></table></div>`;
 
-            body.innerHTML = htmlOut;
+            const rc = getSectionReceiptStyle();
+            const editorBlock = `<div class="admin-sec-block" style="border-color:rgba(245,158,11,0.65);">
+                <div class="admin-sec-head"><span style="color:#d97706;">دەستکاریکردنی ستایل و نووسینی وەسڵ (بۆ هەمووان)</span></div>
+                <div class="rc-editor-grid">
+                    <div class="rc-field"><label>ناوی مارکێت</label><input type="text" id="rcEdStoreName" value="${escapeMoneyHtml(rc.storeName)}"></div>
+                    <div class="rc-field"><label>پێشگری ناوی شەفت</label><input type="text" id="rcEdShiftPrefix" value="${escapeMoneyHtml(rc.shiftPrefix)}"></div>
+                    <div class="rc-field"><label>نووسینی خوارەوە</label><input type="text" id="rcEdThanksText" value="${escapeMoneyHtml(rc.thanksText)}"></div>
+                    <div class="rc-field"><label>نووسینی بچووکی ئیمزا</label><input type="text" id="rcEdCreditText" value="${escapeMoneyHtml(rc.creditText)}"></div>
+                    <div class="rc-field"><label>پانی وەسڵ (mm)</label><input type="number" id="rcEdWidthMm" min="52" max="88" value="${rc.widthMm}"></div>
+                    <div class="rc-field"><label>قەبارەی فۆنت (px)</label><input type="number" id="rcEdFontSize" min="8" max="18" value="${rc.fontSize}"></div>
+                    <div class="rc-field"><label>ئەستووری نووسین</label>
+                        <select id="rcEdFontWeight">
+                            <option value="400" ${rc.fontWeight === '400' ? 'selected' : ''}>ئاسایی (Normal)</option>
+                            <option value="700" ${rc.fontWeight === '700' ? 'selected' : ''}>ئەستوور (Bold)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="rc-checks-row">
+                    <label><input type="checkbox" id="rcEdShowBorders" ${rc.showBorders ? 'checked' : ''}> هێڵی خشتە</label>
+                    <label><input type="checkbox" id="rcEdShowTime" ${rc.showTime ? 'checked' : ''}> پیشاندانی کات</label>
+                    <label><input type="checkbox" id="rcEdShowIndex" ${rc.showIndex ? 'checked' : ''}> پیشاندانی ژمارە (#)</label>
+                </div>
+                <div class="rc-editor-actions">
+                    <button type="button" class="rc-save-btn" onclick="saveSectionReceiptStyleFromEditor()">✓ پاشەکەوتکردن بۆ هەمووان</button>
+                    <button type="button" class="data-preview-btn" onclick="saveSectionReceiptStyleFromEditor(); previewAdminOverview();">👁️ بینینی نموونە</button>
+                    <button type="button" class="rc-reset-btn" onclick="resetSectionReceiptStyle()">بنەڕەت</button>
+                    <span class="rc-save-toast" id="rcSaveToast"></span>
+                </div>
+            </div>`;
+            body.innerHTML = editorBlock + htmlOut;
         }
 
         function printAdminOverview() {
@@ -4993,7 +5445,7 @@
             const now = formatDiscountTimestamp(Date.now());
             runSectionPrint(`
                 <div class="sps-receipt-head">
-                    <div class="sps-store">Ērest grocery</div>
+                    <div class="sps-store">${escapeMoneyHtml(getSectionReceiptStyle().storeName)}</div>
                     <div class="sps-shift">ڕاپۆرتی گشتی</div>
                     <div class="sps-sec-title">ڕاپۆرتی گشتی (٢٤ کاتژمێر)</div>
                     <div class="sps-meta">${now.dateStr} · ${now.timeStr}</div>
@@ -5004,8 +5456,8 @@
                     <div class="sps-total-row"><span>Dashkan %5 (${dList.length}):</span><span class="sps-total-val">${formatMoneyValue(sumDisc)}</span></div>
                     <div class="sps-total-row is-grand"><span>ماوە (صافی):</span><span class="sps-total-val">${formatMoneyValue(sumFib - sumExp)}</span></div>
                 </div>
-                <div class="sps-thanks">زۆر سپاس</div>
-                <div class="sps-credit">by rover</div>
+                <div class="sps-thanks">${escapeMoneyHtml(getSectionReceiptStyle().thanksText)}</div>
+                <div class="sps-credit">${escapeMoneyHtml(getSectionReceiptStyle().creditText)}</div>
             `);
         }
 
