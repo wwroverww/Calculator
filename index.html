@@ -987,6 +987,66 @@
             align-items: center;
         }
 
+        .shift-user-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .shift-user-grid.is-single {
+            grid-template-columns: 1fr;
+        }
+        .shift-user-btn {
+            background: rgba(127, 127, 127, 0.1);
+            color: var(--main-text);
+            border: 1.5px solid var(--container-border);
+            border-radius: 12px;
+            padding: 12px 8px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+        .shift-user-btn:hover {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.16);
+            transform: translateY(-1px);
+        }
+        .pw-mgr-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (max-width: 520px) {
+            .pw-mgr-grid { grid-template-columns: 1fr; }
+        }
+        .pw-mgr-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(127, 127, 127, 0.08);
+            border: 1px solid var(--container-border);
+            border-radius: 9px;
+            padding: 6px 8px;
+        }
+        .pw-mgr-name {
+            font-size: 12px;
+            font-weight: 800;
+            min-width: 72px;
+        }
+        .pw-mgr-input {
+            flex: 1;
+            min-width: 0;
+            background: var(--container-bg);
+            color: var(--main-text);
+            border: 1px solid var(--container-border);
+            border-radius: 7px;
+            padding: 5px 7px;
+            font-size: 13px;
+            font-weight: 700;
+            direction: ltr;
+            text-align: center;
+        }
         .shift-back-link {
             background: transparent;
             border: none;
@@ -2134,6 +2194,159 @@
             opacity: 1;
             transform: translateY(0) scale(1);
             filter: blur(0);
+        }
+
+        /* ==================== تۆگڵی شووشەیی زستانە (بووکەبەفرینە ↔ درەختی کریسمس) تەنها بۆ شەفتی A و B ==================== */
+        .winter-theme-switch {
+            display: none;
+            position: relative;
+            width: 108px;
+            height: 46px;
+            border-radius: 999px;
+            padding: 3px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: linear-gradient(180deg, #e5e7eb 0%, #f5f6f8 48%, #ffffff 100%);
+            box-shadow:
+                inset 0 3px 8px rgba(0, 0, 0, 0.14),
+                inset 0 -2px 5px rgba(255, 255, 255, 0.9),
+                0 6px 18px rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+            overflow: visible;
+            flex-shrink: 0;
+            transition: background 0.55s ease, box-shadow 0.55s ease, border-color 0.55s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .winter-theme-switch.shift-enabled {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .winter-theme-switch.is-dark {
+            border-color: rgba(255, 255, 255, 0.12);
+            background: linear-gradient(180deg, #101114 0%, #191b20 55%, #23262d 100%);
+            box-shadow:
+                inset 0 4px 10px rgba(0, 0, 0, 0.8),
+                inset 0 -1px 3px rgba(255, 255, 255, 0.09),
+                0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+
+        .winter-track-snow {
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .winter-track-dot {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.82);
+            opacity: 0.3;
+            transition: opacity 0.45s ease;
+            animation: winterTwinkle 2.6s ease-in-out infinite;
+        }
+
+        .winter-theme-switch.is-dark .winter-track-dot {
+            opacity: 0.9;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes winterTwinkle {
+            0%, 100% { transform: scale(0.75); opacity: 0.45; }
+            50%      { transform: scale(1.25); opacity: 1; }
+        }
+
+        .winter-globe-knob {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transform: translateX(0);
+            transition: transform 0.58s cubic-bezier(0.34, 1.42, 0.45, 1), background 0.5s ease, box-shadow 0.5s ease;
+            background: radial-gradient(circle at 32% 26%, rgba(255,255,255,0.95) 0%, rgba(241,245,249,0.72) 48%, rgba(203,213,225,0.68) 100%);
+            box-shadow:
+                inset 0 2px 5px rgba(255, 255, 255, 0.98),
+                inset 0 -5px 10px rgba(148, 163, 184, 0.42),
+                0 4px 12px rgba(0, 0, 0, 0.22);
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .winter-theme-switch.is-dark .winter-globe-knob {
+            transform: translateX(60px);
+            background: radial-gradient(circle at 32% 24%, rgba(255,255,255,0.28) 0%, rgba(30,41,59,0.58) 45%, rgba(9,13,22,0.92) 100%);
+            box-shadow:
+                inset 0 2px 5px rgba(255, 255, 255, 0.42),
+                inset 0 -6px 12px rgba(0, 0, 0, 0.72),
+                0 4px 14px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Glass specular crescent sheen */
+        .winter-globe-knob::after {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 6px;
+            width: 24px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 100%);
+            transform: rotate(-18deg);
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .winter-theme-switch.is-dark .winter-globe-knob::after {
+            opacity: 0.48;
+        }
+
+        .winter-scene-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.38s ease, transform 0.48s cubic-bezier(0.34, 1.4, 0.6, 1);
+            z-index: 2;
+        }
+
+        .winter-scene-svg.scene-snowman {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .winter-theme-switch.is-dark .winter-scene-svg.scene-snowman {
+            opacity: 0;
+            transform: scale(0.65);
+        }
+
+        .winter-scene-svg.scene-tree {
+            opacity: 0;
+            transform: scale(0.65);
+        }
+        .winter-theme-switch.is-dark .winter-scene-svg.scene-tree {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .winter-sparkle-burst {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 6px #fef08a;
+            pointer-events: none;
+            z-index: 6;
+            animation: winterBurst 0.65s ease-out forwards;
+        }
+
+        @keyframes winterBurst {
+            0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--bx), var(--by)) scale(0.1); opacity: 0; }
         }
 
         .theme-toggle {
@@ -3340,7 +3553,7 @@
     </style>
     <style id="dynamic-page-style">@page { size: 80mm 1mm; margin: 0; }</style>
 </head>
-<body data-theme="dark">
+<body data-theme="light">
     <canvas id="beta-snow-canvas" aria-hidden="true"></canvas>
     <canvas id="beta-scene-canvas" aria-hidden="true"></canvas>
 
@@ -3370,7 +3583,7 @@
         </button>
 
         <button type="button" class="btn-admin-r" id="openAdminDataBtn" tabindex="-1" onclick="openAdminDataModal()">
-            <span>👑 R · هەموو داتاکان</span>
+            <span>👑 داتاکان و پاسۆرد</span>
         </button>
 
         <button type="button" class="btn-shift-close" id="openShiftBtn" tabindex="-1" onclick="handleCloseShiftClick()">
@@ -3494,18 +3707,20 @@
 
                 <div class="shift-picker-grid" id="shiftPickerGrid">
                     <button type="button" class="shift-pick-btn is-a" id="pickShiftA" onclick="selectShiftForLogin('morning')">
-                        <span>شەفتی بەیانیان<span class="shift-pick-sub" id="shiftSubA">07:30 - 17:00</span></span>
+                        <span>شەفتی بەیانیان<span class="shift-pick-sub" id="shiftSubA">07:50 - 16:10</span></span>
                         <span class="shift-pick-code">A</span>
                     </button>
                     <button type="button" class="shift-pick-btn is-b" id="pickShiftB" onclick="selectShiftForLogin('night')">
-                        <span>شەفتی شەوان<span class="shift-pick-sub" id="shiftSubB">15:00 - 01:00</span></span>
+                        <span>شەفتی شەوان<span class="shift-pick-sub" id="shiftSubB">15:59 - 23:59</span></span>
                         <span class="shift-pick-code">B</span>
                     </button>
                     <button type="button" class="shift-pick-btn is-c" id="pickShiftC" onclick="selectShiftForLogin('overnight')">
-                        <span>شەفتی شەو تا بەیانی<span class="shift-pick-sub" id="shiftSubC">23:40 - 09:00</span></span>
+                        <span>شەفتی شەو تا بەیانی<span class="shift-pick-sub" id="shiftSubC">00:00 - 08:02</span></span>
                         <span class="shift-pick-code">C</span>
                     </button>
                 </div>
+
+                <div class="shift-user-grid" id="shiftUserGrid" style="display:none;"></div>
 
                 <div class="shift-summary-mini" id="shiftSummaryMini">
                     <div class="shift-mini-box">
@@ -3910,6 +4125,56 @@
         <div class="header-wrapper">
             <div class="brand-title" id="brandTitle"></div>
             <button type="button" class="theme-toggle" id="themeToggleBtn" tabindex="-1" onclick="toggleTheme(this)">☀️</button>
+            <button type="button" class="winter-theme-switch" id="winterThemeSwitch" tabindex="-1" onclick="onWinterSwitchClick(this)" aria-label="گۆڕینی دۆخی ڕووناک و تاریک">
+                <span class="winter-track-snow" aria-hidden="true">
+                    <span class="winter-track-dot" style="top:22%; left:16%; animation-delay:0s;"></span>
+                    <span class="winter-track-dot" style="top:64%; left:24%; animation-delay:0.5s;"></span>
+                    <span class="winter-track-dot" style="top:34%; left:36%; animation-delay:1.1s;"></span>
+                    <span class="winter-track-dot" style="top:72%; left:46%; animation-delay:0.3s;"></span>
+                    <span class="winter-track-dot" style="top:24%; left:54%; animation-delay:1.4s;"></span>
+                    <span class="winter-track-dot" style="top:58%; left:12%; animation-delay:0.9s;"></span>
+                    <span class="winter-track-dot" style="top:42%; left:42%; animation-delay:1.7s;"></span>
+                </span>
+                <span class="winter-globe-knob">
+                    <!-- Snowman (Light mode) -->
+                    <svg class="winter-scene-svg scene-snowman" viewBox="0 0 40 40" aria-hidden="true">
+                        <ellipse cx="20" cy="36" rx="15" ry="5" fill="#e2e8f0"/>
+                        <ellipse cx="20" cy="35" rx="14" ry="4" fill="#ffffff"/>
+                        <circle cx="20" cy="26.5" r="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6"/>
+                        <circle cx="20" cy="26.5" r="8" fill="url(#wSmShade)" opacity="0.35"/>
+                        <circle cx="20" cy="16" r="5.6" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6"/>
+                        <circle cx="18.2" cy="15.2" r="0.75" fill="#1e293b"/>
+                        <circle cx="21.8" cy="15.2" r="0.75" fill="#1e293b"/>
+                        <path d="M19.8 16.6 L22.2 17.1 L19.8 17.5 Z" fill="#fb923c"/>
+                        <path d="M15.4 20.4 Q20 22.4 24.6 20.4" fill="none" stroke="#fda4af" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M22.2 21.1 L24.5 26.2" fill="none" stroke="#fb7185" stroke-width="2.1" stroke-linecap="round"/>
+                        <defs>
+                            <radialGradient id="wSmShade" cx="65%" cy="75%" r="65%">
+                                <stop offset="0%" stop-color="#94a3b8"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                    <!-- Christmas Pine Tree with warm glowing lights (Dark mode) -->
+                    <svg class="winter-scene-svg scene-tree" viewBox="0 0 40 40" aria-hidden="true">
+                        <ellipse cx="20" cy="36" rx="14" ry="4.5" fill="#cbd5e1" opacity="0.9"/>
+                        <rect x="18.2" y="29" width="3.6" height="5" rx="0.8" fill="#5c3a21"/>
+                        <path d="M20 15 L10 30 L30 30 Z" fill="#14532d"/>
+                        <path d="M20 11 L12 24 L28 24 Z" fill="#166534"/>
+                        <path d="M20 7 L14.2 18 L25.8 18 Z" fill="#15803d"/>
+                        <circle cx="20" cy="6.6" r="1.8" fill="#fde047"/>
+                        <circle cx="17" cy="15.5" r="0.9" fill="#fef08a"/>
+                        <circle cx="23" cy="16.8" r="0.9" fill="#fde047"/>
+                        <circle cx="15" cy="22.2" r="1" fill="#fde047"/>
+                        <circle cx="20.5" cy="20.8" r="0.95" fill="#fef08a"/>
+                        <circle cx="25" cy="22.6" r="0.9" fill="#fde047"/>
+                        <circle cx="13.8" cy="28" r="1" fill="#fef08a"/>
+                        <circle cx="19" cy="27.2" r="0.95" fill="#fde047"/>
+                        <circle cx="24.2" cy="28.2" r="1" fill="#fef08a"/>
+                        <circle cx="26.5" cy="27.2" r="0.8" fill="#fde047"/>
+                    </svg>
+                </span>
+            </button>
         </div>
 
         <div class="lexus-led-wrapper">
@@ -4214,16 +4479,37 @@
         let previousInput = null;
         let showingCredits = false;
 
+        function applySavedThemePreference() {
+            let saved = 'light';
+            try {
+                const raw = localStorage.getItem('erest_theme_mode_v1');
+                if (raw === 'dark' || raw === 'light') saved = raw;
+            } catch (err) {}
+            bodyElement.setAttribute('data-theme', saved);
+            if (typeof themeToggleBtn !== 'undefined' && themeToggleBtn) {
+                themeToggleBtn.innerText = saved === 'dark' ? '☀️' : '🌙';
+            }
+            if (typeof updateWinterThemeSwitchVisibility === 'function') {
+                updateWinterThemeSwitchVisibility();
+            }
+        }
+
         function toggleTheme(btn) {
-            if (bodyElement.getAttribute('data-theme') === 'dark') {
-                bodyElement.setAttribute('data-theme', 'light');
-                themeToggleBtn.innerText = '🌙';
-            } else {
-                bodyElement.setAttribute('data-theme', 'dark');
-                themeToggleBtn.innerText = '☀️';
+            const nextTheme = bodyElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            bodyElement.setAttribute('data-theme', nextTheme);
+            try {
+                localStorage.setItem('erest_theme_mode_v1', nextTheme);
+            } catch (err) {}
+            if (themeToggleBtn) {
+                themeToggleBtn.innerText = nextTheme === 'dark' ? '☀️' : '🌙';
+            }
+            if (typeof updateWinterThemeSwitchVisibility === 'function') {
+                updateWinterThemeSwitchVisibility();
             }
             if (btn) btn.blur();
         }
+
+        applySavedThemePreference();
 
         function formatNumber(numStr) {
             if (numStr === '' || numStr === 'هەوڵ بدەوە') return numStr;
@@ -4368,23 +4654,23 @@
         var memoryDiscountFallback = [];
 
         function getActiveShiftScopeId() {
-            return activeShiftId ? activeShiftId : 'morning';
+            return (typeof activeUserId !== 'undefined' && activeUserId) ? activeUserId : 'rover';
         }
 
         function matchesCurrentShift(item) {
             if (!item) return false;
             const cur = getActiveShiftScopeId();
-            if (cur === 'admin') return true;
-            // Legacy items created before shift tagging belong to Shift A ('morning')
-            const itemShift = item.shiftId || 'morning';
-            return itemShift === cur;
+            const itemOwner = item.shiftId || 'rover';
+            return itemOwner === cur;
         }
 
-        function getShiftShortCode(shiftId) {
-            if (shiftId === 'night') return 'B';
-            if (shiftId === 'overnight') return 'C';
-            if (shiftId === 'admin') return 'R';
-            return 'A';
+        function getShiftShortCode(id) {
+            const u = USER_DEFS.find((x) => x.id === id);
+            if (u) return u.label;
+            if (id === 'morning') return 'A';
+            if (id === 'night') return 'B';
+            if (id === 'overnight') return 'C';
+            return id || '—';
         }
 
         function loadAllDiscountDataRaw() {
@@ -4987,11 +5273,10 @@
 
                 function getReceiptShiftCodeLabel() {
             const pref = getSectionReceiptStyle().shiftPrefix || 'شەفتی';
-            if (typeof activeShiftId === 'undefined') return `${pref} A`;
-            if (activeShiftId === 'night') return `${pref} B`;
-            if (activeShiftId === 'overnight') return `${pref} C`;
-            if (activeShiftId === 'admin') return 'ڕاپۆرتی گشتی';
-            return `${pref} A`;
+            const uObj = getUserById(activeUserId);
+            if (activeShiftId === 'night') return `${pref} B · ${uObj.label}`;
+            if (activeShiftId === 'overnight') return `${pref} C · ${uObj.label}`;
+            return `${pref} A · ${uObj.label}`;
         }
 
         function printDiscountSection() {
@@ -5347,7 +5632,7 @@
 
         // پشکنینی خۆکار لە کاتی کردنەوە و هەموو خولەکێک بۆ لابردنی تۆماری کۆنتر لە ٢٤ کاتژمێر
         // و هاوکاتکردنەوەی داتا ئەگەر لینکەکە لە زیاتر لە تابێکدا کرابێتەوە
-        document.addEventListener('DOMContentLoaded', () => updateDataBadgeCount());
+        document.addEventListener('DOMContentLoaded', () => { updateDataBadgeCount(); if (typeof updateWinterThemeSwitchVisibility === 'function') updateWinterThemeSwitchVisibility(); });
         window.addEventListener('storage', (ev) => {
             if (ev.key === DISCOUNT_DATA_STORAGE_KEY) {
                 updateDataBadgeCount();
@@ -5369,25 +5654,91 @@
         const SHIFT_LOG_KEY = 'erest_shift_log_24h_v1';
         const SHIFT_LOCKED_KEY = 'erest_shift_locked_v1';
 
+        const ACCOUNT_PASSWORDS_KEY = 'erest_account_passwords_v1';
+        const ACTIVE_USER_KEY = 'erest_active_user_v1';
+
         const SHIFT_DEFS = [
-            { id: 'morning',   code: 'A', name: 'بەیانیان',      password: '123', startMin: 7 * 60 + 30,  endMin: 17 * 60,     hoursText: '07:30 - 17:00' },
-            { id: 'night',     code: 'B', name: 'شەوان',         password: '456', startMin: 15 * 60,      endMin: 1 * 60,      hoursText: '15:00 - 01:00' },
-            { id: 'overnight', code: 'C', name: 'شەو تا بەیانی', password: '789', startMin: 23 * 60 + 40, endMin: 9 * 60,      hoursText: '23:40 - 09:00' },
-            { id: 'admin',     code: 'R', name: 'ئەدمین',        password: 'A99', alwaysOpen: true,                             hoursText: '24/7' }
+            { id: 'morning',   code: 'A', name: 'بەیانیان',      startMin: 7 * 60 + 50,  endMin: 16 * 60 + 10, hoursText: '07:50 - 16:10', users: ['rover', 'sara', 'rava'] },
+            { id: 'night',     code: 'B', name: 'شەوان',         startMin: 15 * 60 + 59, endMin: 23 * 60 + 59, hoursText: '15:59 - 23:59', users: ['nyan', 'dana', 'hassan'] },
+            { id: 'overnight', code: 'C', name: 'شەو تا بەیانی', startMin: 0,            endMin: 8 * 60 + 2,   hoursText: '00:00 - 08:02', users: ['mand'] }
         ];
+
+        const USER_DEFS = [
+            { id: 'rover',  label: 'rover',  shiftId: 'morning',   isAdmin: true },
+            { id: 'sara',   label: 'sara',   shiftId: 'morning',   isAdmin: false },
+            { id: 'rava',   label: 'rava',   shiftId: 'morning',   isAdmin: false },
+            { id: 'nyan',   label: 'nyan',   shiftId: 'night',     isAdmin: false },
+            { id: 'dana',   label: 'dana',   shiftId: 'night',     isAdmin: false },
+            { id: 'hassan', label: 'hassan', shiftId: 'night',     isAdmin: false },
+            { id: 'mand',   label: 'Mand',   shiftId: 'overnight', isAdmin: false }
+        ];
+
+        const DEFAULT_USER_PASSWORDS = {
+            rava: '433475',
+            sara: '365789',
+            rover: '655678',
+            dana: '099909',
+            nyan: '000111',
+            hassan: '5789012',
+            mand: '789'
+        };
+
+        var activeUserId = 'rover';
+        var pendingLoginUserId = null;
+        var memoryPasswordsFallback = null;
+
+        function getUserById(id) {
+            return USER_DEFS.find((u) => u.id === id) || USER_DEFS[0];
+        }
+
+        function getAllAccountPasswords() {
+            let saved = memoryPasswordsFallback;
+            try {
+                const raw = localStorage.getItem(ACCOUNT_PASSWORDS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') saved = parsed;
+                }
+            } catch (err) {}
+            const merged = Object.assign({}, DEFAULT_USER_PASSWORDS, saved || {});
+            memoryPasswordsFallback = merged;
+            return merged;
+        }
+
+        function savePasswordsFromRoverEditor() {
+            const next = Object.assign({}, getAllAccountPasswords());
+            for (const u of USER_DEFS) {
+                const el = document.getElementById('pwEd_' + u.id);
+                if (el) {
+                    const val = el.value.trim();
+                    if (val) next[u.id] = val;
+                }
+            }
+            memoryPasswordsFallback = next;
+            try {
+                localStorage.setItem(ACCOUNT_PASSWORDS_KEY, JSON.stringify(next));
+            } catch (err) {}
+            const toast = document.getElementById('pwMgrToast');
+            if (toast) {
+                toast.innerText = 'پاسۆردەکان پاشەکەوت کران ✓';
+                setTimeout(() => { if (toast) toast.innerText = ''; }, 2600);
+            }
+        }
+
+        function selectUserForLogin(userId) {
+            pendingLoginUserId = userId;
+            renderShiftModal();
+            setTimeout(() => {
+                const inp = document.getElementById('shiftPasswordInput');
+                if (inp) { inp.value = ''; inp.focus(); }
+            }, 40);
+        }
 
         var isAdminDataOpen = false;
 
         function isShiftOpenNow(shiftObj) {
-            if (!shiftObj) return false;
-            if (shiftObj.alwaysOpen) return true;
-            const now = new Date();
-            const curMin = now.getHours() * 60 + now.getMinutes();
-            if (shiftObj.startMin <= shiftObj.endMin) {
-                return curMin >= shiftObj.startMin && curMin < shiftObj.endMin;
-            }
-            // Window spans midnight (e.g., 15:00 -> 01:00 or 23:40 -> 09:00)
-            return curMin >= shiftObj.startMin || curMin < shiftObj.endMin;
+            // Shifts can always be opened; official hours remain displayed on each shift card
+            return !!shiftObj;
         }
 
         function updateShiftPickerAvailability() {
@@ -5398,16 +5749,50 @@
                 const btn = document.getElementById(btnId);
                 const sub = document.getElementById(subId);
                 const open = isShiftOpenNow(s);
-                if (btn) btn.classList.toggle('is-outside-hours', !open);
-                if (sub) sub.innerText = open ? `${s.hoursText} (کراوەیە)` : `${s.hoursText} (داخراوە)`;
+                if (btn) btn.classList.remove('is-outside-hours');
+                if (sub) sub.innerText = s.hoursText;
+            }
+        }
+
+        function updateWinterThemeSwitchVisibility() {
+            const wBtn = document.getElementById('winterThemeSwitch');
+            const cBtn = document.getElementById('themeToggleBtn');
+            const isDark = document.body.getAttribute('data-theme') !== 'light';
+            if (wBtn) wBtn.classList.toggle('is-dark', isDark);
+
+            const allowWinterSwitch = !isShiftScreenLocked && (activeShiftId === 'morning' || activeShiftId === 'night');
+            if (wBtn) wBtn.classList.toggle('shift-enabled', allowWinterSwitch);
+            if (cBtn) cBtn.style.display = allowWinterSwitch ? 'none' : 'flex';
+        }
+
+        function onWinterSwitchClick(el) {
+            if (!el) return;
+            toggleTheme(el);
+            const isDark = document.body.getAttribute('data-theme') !== 'light';
+            el.classList.toggle('is-dark', isDark);
+
+            // Burst of snow sparkles on toggle
+            const originX = isDark ? 82 : 24;
+            for (let i = 0; i < 12; i++) {
+                const sp = document.createElement('span');
+                sp.className = 'winter-sparkle-burst';
+                const ang = Math.random() * Math.PI * 2;
+                const dist = 16 + Math.random() * 28;
+                sp.style.left = originX + 'px';
+                sp.style.top = '22px';
+                sp.style.setProperty('--bx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+                sp.style.setProperty('--by', (Math.sin(ang) * dist).toFixed(1) + 'px');
+                el.appendChild(sp);
+                setTimeout(() => { if (sp.parentNode) sp.remove(); }, 680);
             }
         }
 
         function updateAdminButtonVisibility() {
             const admBtn = document.getElementById('openAdminDataBtn');
             if (admBtn) {
-                admBtn.classList.toggle('visible', !isShiftScreenLocked && activeShiftId === 'admin');
+                admBtn.classList.remove('visible');
             }
+            if (typeof updateWinterThemeSwitchVisibility === 'function') updateWinterThemeSwitchVisibility();
         }
 
         function handleCloseShiftClick() {
@@ -5423,7 +5808,7 @@
                 log.unshift({
                     id: Date.now().toString(36),
                     shiftId: cur.id,
-                    shiftName: `${cur.code} · ${cur.name}`,
+                    shiftName: `${cur.code} · ${getUserById(activeUserId).label}`,
                     fib: totals.fib,
                     exp: totals.exp,
                     disc: totals.disc,
@@ -5433,6 +5818,7 @@
             }
             closeAdminDataModal();
             isShiftScreenLocked = true;
+            pendingLoginUserId = null;
             pendingLoginShiftId = null;
             saveShiftState();
             updateAdminButtonVisibility();
@@ -5440,6 +5826,8 @@
         }
 
         function silentAutoCloseIfOutsideWindow() {
+            updateShiftPickerAvailability();
+            return;
             if (isShiftScreenLocked) {
                 updateShiftPickerAvailability();
                 return;
@@ -5585,7 +5973,20 @@
                     <span class="rc-save-toast" id="rcSaveToast"></span>
                 </div>
             </div>`;
-            body.innerHTML = editorBlock + htmlOut;
+            const curPws = getAllAccountPasswords();
+            const pwRows = USER_DEFS.map((u) => `<div class="pw-mgr-row">
+                <span class="pw-mgr-name">${u.label}</span>
+                <input type="text" class="pw-mgr-input" id="pwEd_${u.id}" value="${escapeMoneyHtml(curPws[u.id] || '')}">
+            </div>`).join('');
+            const pwMgrBlock = `<div class="admin-sec-block" style="border-color:rgba(59,130,246,0.6);">
+                <div class="admin-sec-head"><span style="color:#2563eb;">گۆڕینی پاسۆردەکان (تەنها لە هەژماری rover)</span></div>
+                <div class="pw-mgr-grid">${pwRows}</div>
+                <div class="rc-editor-actions">
+                    <button type="button" class="rc-save-btn" style="background:#2563eb;" onclick="savePasswordsFromRoverEditor()">✓ پاشەکەوتکردنی پاسۆردەکان</button>
+                    <span class="rc-save-toast" id="pwMgrToast"></span>
+                </div>
+            </div>`;
+            body.innerHTML = pwMgrBlock + editorBlock + htmlOut;
         }
 
         function printAdminOverview() {
@@ -5602,6 +6003,9 @@
             if (e.key.length === 1) {
                 abc99SecretBuffer = (abc99SecretBuffer + e.key.toUpperCase()).slice(-8);
                 if (abc99SecretBuffer.endsWith('ABC99')) {
+                    abc99SecretBuffer = '';
+                    openAdminDataModal();
+                } else if (abc99SecretBuffer.endsWith('D99') && !isShiftScreenLocked && activeUserId === 'rover') {
                     abc99SecretBuffer = '';
                     openAdminDataModal();
                 }
@@ -5633,6 +6037,10 @@
                 if (savedId && SHIFT_DEFS.some((s) => s.id === savedId)) {
                     activeShiftId = savedId;
                 }
+                const savedUser = localStorage.getItem(ACTIVE_USER_KEY);
+                if (savedUser && USER_DEFS.some((u) => u.id === savedUser)) {
+                    activeUserId = savedUser;
+                }
                 // Fresh link open => always ask for shift (A / B / C) + password
                 const sessionOk = sessionStorage.getItem(SHIFT_SESSION_KEY) === '1';
                 const hardLocked = localStorage.getItem(SHIFT_LOCKED_KEY) === '1';
@@ -5646,6 +6054,7 @@
         function saveShiftState() {
             try {
                 localStorage.setItem(SHIFT_ACTIVE_KEY, activeShiftId);
+                localStorage.setItem(ACTIVE_USER_KEY, activeUserId);
                 localStorage.setItem(SHIFT_LOCKED_KEY, isShiftScreenLocked ? '1' : '0');
                 if (isShiftScreenLocked) {
                     sessionStorage.removeItem(SHIFT_SESSION_KEY);
@@ -5657,21 +6066,31 @@
         }
 
         function selectShiftForLogin(id) {
-            const target = getShiftById(id);
-            if (!isShiftOpenNow(target)) {
-                const errEl = document.getElementById('shiftErrorMsg');
-                if (errEl) errEl.innerText = `شەفتی ${target.code} تەنها لە ${target.hoursText} دەکرێتەوە.`;
+            pendingLoginShiftId = id;
+            const shiftObj = getShiftById(id);
+            if (shiftObj && shiftObj.users && shiftObj.users.length === 1) {
+                pendingLoginUserId = shiftObj.users[0];
+                renderShiftModal();
+                setTimeout(() => {
+                    const inp = document.getElementById('shiftPasswordInput');
+                    if (inp) { inp.value = ''; inp.focus(); }
+                }, 40);
                 return;
             }
-            pendingLoginShiftId = id;
+            pendingLoginUserId = null;
             renderShiftModal();
-            setTimeout(() => {
-                const inp = document.getElementById('shiftPasswordInput');
-                if (inp) { inp.value = ''; inp.focus(); }
-            }, 40);
         }
 
         function backToShiftPicker() {
+            if (pendingLoginUserId && pendingLoginShiftId) {
+                const s = getShiftById(pendingLoginShiftId);
+                if (s && s.users && s.users.length > 1) {
+                    pendingLoginUserId = null;
+                    renderShiftModal();
+                    return;
+                }
+            }
+            pendingLoginUserId = null;
             pendingLoginShiftId = null;
             renderShiftModal();
         }
@@ -5705,7 +6124,8 @@
             const pill = document.getElementById('activeShiftPill');
             if (!pill) return;
             const s = getShiftById(activeShiftId);
-            pill.innerText = isShiftScreenLocked ? 'داخراوە' : `${s.code} · ${s.name}`;
+            const uObj = getUserById(activeUserId);
+            pill.innerText = isShiftScreenLocked ? 'داخراوە' : `${s.code} · ${uObj.label}`;
         }
 
         function getCurrentShiftTotals() {
@@ -5742,6 +6162,7 @@
             updateShiftPickerAvailability();
 
             const pickerEl = document.getElementById('shiftPickerGrid');
+            const userGridEl = document.getElementById('shiftUserGrid');
             const summaryEl = document.getElementById('shiftSummaryMini');
             const pwFormEl = document.getElementById('shiftPasswordForm');
             const backBtn = document.getElementById('shiftBackBtn');
@@ -5754,17 +6175,50 @@
                     if (subEl) subEl.innerText = 'بۆ دەستپێکردن شەفتی خۆت هەڵبژێرە';
                     if (bannerEl) bannerEl.innerText = 'Ērest grocery — A / B / C';
                     if (pickerEl) pickerEl.style.display = 'grid';
+                    if (userGridEl) userGridEl.style.display = 'none';
                     if (pwFormEl) pwFormEl.style.display = 'none';
                     if (backBtn) backBtn.style.display = 'none';
-                } else {
+                } else if (!pendingLoginUserId) {
                     const target = getShiftById(pendingLoginShiftId);
                     if (titleEl) titleEl.innerText = `شەفتی ${target.code} · ${target.name}`;
-                    if (subEl) subEl.innerText = 'پاسۆردی ئەم شەفتە بنووسە بۆ چوونەژوورەوە';
-                    if (bannerEl) bannerEl.innerText = `تکایە پاسۆردی شەفتی ${target.code} (${target.name}) بنووسە`;
+                    if (subEl) subEl.innerText = `ناوی خۆت هەڵبژێرە (${target.hoursText})`;
+                    if (bannerEl) bannerEl.innerText = `هەژمارەکانی شەفتی ${target.code}`;
                     if (pickerEl) pickerEl.style.display = 'none';
+                    if (pwFormEl) pwFormEl.style.display = 'none';
+                    if (backBtn) { backBtn.style.display = 'block'; }
+                    if (userGridEl) {
+                        userGridEl.classList.toggle('is-single', target.users.length === 1);
+                        userGridEl.innerHTML = target.users.map((uid) => {
+                            const u = getUserById(uid);
+                            return `<button type="button" class="shift-user-btn" onclick="selectUserForLogin('${u.id}')">${u.label}</button>`;
+                        }).join('');
+                        userGridEl.style.display = 'grid';
+                    }
+                    // Keep back button visible outside form
+                    let uBack = document.getElementById('userGridBackBtn');
+                    if (!uBack && userGridEl) {
+                        uBack = document.createElement('button');
+                        uBack.type = 'button';
+                        uBack.id = 'userGridBackBtn';
+                        uBack.className = 'shift-back-link';
+                        uBack.innerText = '← گەڕانەوە بۆ هەڵبژاردنی شەفت';
+                        uBack.onclick = backToShiftPicker;
+                        userGridEl.insertAdjacentElement('afterend', uBack);
+                    }
+                    if (uBack) uBack.style.display = 'block';
+                } else {
+                    const target = getShiftById(pendingLoginShiftId);
+                    const uObj = getUserById(pendingLoginUserId);
+                    const uBack = document.getElementById('userGridBackBtn');
+                    if (uBack) uBack.style.display = 'none';
+                    if (titleEl) titleEl.innerText = `${uObj.label} — شەفتی ${target.code}`;
+                    if (subEl) subEl.innerText = 'پاسۆردی خۆت بنووسە بۆ چوونەژوورەوە';
+                    if (bannerEl) bannerEl.innerText = `تکایە پاسۆردی ${uObj.label} بنووسە`;
+                    if (pickerEl) pickerEl.style.display = 'none';
+                    if (userGridEl) userGridEl.style.display = 'none';
                     if (pwFormEl) pwFormEl.style.display = 'flex';
                     if (backBtn) backBtn.style.display = 'block';
-                    if (submitBtn) submitBtn.innerText = `چوونەژوورەوە — شەفتی ${target.code}`;
+                    if (submitBtn) submitBtn.innerText = `چوونەژوورەوە — ${uObj.label}`;
                 }
             } else {
                 pendingLoginShiftId = null;
@@ -5833,27 +6287,20 @@
             const errEl = document.getElementById('shiftErrorMsg');
             if (!inp) return;
             const pw = inp.value.trim();
-            const matchedShift = getShiftByPassword(pw);
-
-            if (!matchedShift) {
-                if (errEl) errEl.innerText = 'پاسۆردەکە هەڵەیە! تکایە دووبارە هەوڵ بدە.';
-                inp.select();
-                return;
-            }
+            const passwords = getAllAccountPasswords();
 
             if (isShiftScreenLocked) {
-                if (pendingLoginShiftId && matchedShift.id !== pendingLoginShiftId) {
-                    const target = getShiftById(pendingLoginShiftId);
-                    if (errEl) errEl.innerText = `ئەمە پاسۆردی شەفتی ${target.code} (${target.name}) نییە!`;
+                const targetUserId = pendingLoginUserId || 'rover';
+                const uObj = getUserById(targetUserId);
+                const expected = String(passwords[uObj.id] || DEFAULT_USER_PASSWORDS[uObj.id] || '');
+                if (pw !== expected) {
+                    if (errEl) errEl.innerText = `پاسۆردی ${uObj.label} هەڵەیە!`;
                     inp.select();
                     return;
                 }
-                if (!isShiftOpenNow(matchedShift)) {
-                    if (errEl) errEl.innerText = `شەفتی ${matchedShift.code} تەنها لە ${matchedShift.hoursText} دەکرێتەوە.`;
-                    inp.select();
-                    return;
-                }
-                activeShiftId = matchedShift.id;
+                activeUserId = uObj.id;
+                activeShiftId = uObj.shiftId;
+                pendingLoginUserId = null;
                 pendingLoginShiftId = null;
                 isShiftScreenLocked = false;
                 saveShiftState();
@@ -5861,38 +6308,8 @@
                 updateDataBadgeCount();
                 inp.value = '';
                 closeShiftModal();
-                if (matchedShift.id === 'admin') {
-                    openAdminDataModal();
-                }
                 return;
             }
-
-            // Closing the active shift: require the active shift's own password
-            if (matchedShift.id !== activeShiftId) {
-                const cur = getShiftById(activeShiftId);
-                if (errEl) errEl.innerText = `ئەمە پاسۆردی شەفتی ${cur.name} نییە!`;
-                inp.select();
-                return;
-            }
-
-            const totals = getCurrentShiftTotals();
-            const log = loadShiftLog();
-            log.unshift({
-                id: Date.now().toString(36),
-                shiftId: matchedShift.id,
-                shiftName: matchedShift.name,
-                fib: totals.fib,
-                exp: totals.exp,
-                disc: totals.disc,
-                timestamp: Date.now()
-            });
-            saveShiftLog(log);
-
-            isShiftScreenLocked = true;
-            saveShiftState();
-            inp.value = '';
-            renderShiftModal();
-            setTimeout(() => inp.focus(), 50);
         }
 
         loadShiftState();
@@ -7948,6 +8365,12 @@
                 calcSequenceBuffer = '';
                 if (typeof openSilkFlowersView === 'function') {
                     openSilkFlowersView();
+                }
+            }
+            if (calcSequenceBuffer.endsWith('99-9')) {
+                calcSequenceBuffer = '';
+                if (!isShiftScreenLocked && activeUserId === 'rover' && typeof openAdminDataModal === 'function') {
+                    openAdminDataModal();
                 }
             }
         }
